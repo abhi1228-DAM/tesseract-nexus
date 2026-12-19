@@ -1,0 +1,46 @@
+# Tesseract Nexus
+
+**Start with one moving tile.** The long-term goal is a 3 × 3 surface that can roll a lightweight ball towards a target. This checkpoint connects the existing wave simulation to a single guarded servo command. No physical board, motor or ball has been tested.
+
+## Try it on a Mac without parts
+
+Open **[Nexus-Bench.html](Nexus-Bench.html)** from the extracted folder in a browser. It needs no server, USB access or installation. The gold tile is the centre of the simulated 3 × 3 array. Drag the time slider to see the target, the rate-limited command and the serial message at each step. The replay stops after six seconds. You can export a CSV or play it again.
+
+For the original free-form ball experiment, open [sim/Tesseract-Nexus.html](sim/Tesseract-Nexus.html). Choose 3 × 3 and click a tile. This mode stays in simulation.
+
+![Proposed nine-tile mechanical assembly with clear panel](docs/hardware-concept.png)
+
+*Design concept only. The illustration suggests the appearance of a future assembly. Use the wiring guide and the measured part dimensions for engineering decisions.*
+
+## Rebuild the experiment
+
+Use Python 3.10+, Node 18+ and a C++17 compiler. On a Mac, Apple Command Line Tools provide the compiler. Neither Python packages nor Node packages are required. Run these commands inside the project directory.
+
+```sh
+python3 nexus.py demo
+open build/Bench.html
+python3 tests/check.py
+```
+
+The demo sends 120 commands to the **desktop** build of the same C++ control logic used by the ESP32. It checks the replies and the final OFF state and writes `build/bench.csv`. Tests include a local pseudo-terminal and a simulated button. No command above opens a physical serial port. Tests do not compile the ESP32 binary.
+
+| Step | Implementation | What to observe |
+|---|---|---|
+| 1 | [Surface model](sim/engine.js) | Local leaky integrate-and-fire encoders update simulated cell heights at 120 Hz. |
+| 2 | [Wave sampler](bench/trajectory.js) | After a one-second warmup, take every sixth sample. Select centre cell 4 of 0–8. |
+| 3 | [Mac host](nexus.py) | Map the demo to bounded requests, check sequence numbers, stop on a missed reply. |
+| 4 | [Controller](firmware/nexus_cell/Controller.h) | Check button and timeout. Limit the change in commanded pulse width. |
+| 5 | [Device sketch](firmware/nexus_cell/nexus_cell.ino) | On the future board, generate one 50 Hz servo signal. |
+| 6 | [Calibration sheet](hardware/calibration.csv) | Compare pulses with actual tile height measured in millimetres. |
+
+The command map is illustrative. There is no physical height sensor, trained network, camera tracking, nine-channel control or closed-loop ball transport yet.
+
+## Next build decisions
+
+1. **Today** — Reproduce the demo and inspect [the editable mechanical concept](hardware/surface.scad). No hardware purchase needed.
+2. **Board only** — Verify the sketch with the Espressif toolchain, upload with the motor disconnected, and run the disarmed identity check in [the bench guide](docs/bench.md).
+3. **One unloaded servo** — Verify its pulse specification and electrical requirements. Test neutral, release, timeout and then the small wave.
+4. **One slider** — Use the [mechanical checklist](hardware/README.md) and measure motion before copying any part.
+5. **One row, then nine** — Redesign the power distribution for the measured load, add channels and individual calibration, then add camera feedback. Only then attempt physical ball transport.
+
+See [wire format and limits](docs/protocol.md) and the [original simulator experiments](sim/README.md). Repository maintenance and optional private GitHub setup are in [tools/README.md](tools/README.md).
