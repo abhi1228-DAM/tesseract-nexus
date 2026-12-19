@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus • One-cell bench</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#08141c;--muted:#a6b9c1;--line:#2b424c;--a:#78f3d1;--b:#ffbf70}
+body{margin:0;background:var(--bg);color:#eff8f9;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1180px,94%);margin:auto;padding:2.5vh 0}
+header,footer,.flex,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{border-bottom:1px solid var(--line);padding:0 0 18px;font-weight:750;letter-spacing:.16em}
+em{color:var(--a);font-style:normal}small,.meta,output{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--muted)}
+header small{border:1px solid #335960;border-radius:30px;padding:6px 14px;color:var(--a)}
+h1{font-size:clamp(28px,3.6vw,48px);margin:20px 0 4px;line-height:1.15;letter-spacing:-.04em}
+p{margin:7px 0 22px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}section,article,.controls{border:1px solid var(--line);border-radius:18px;background:#0e202b;padding:23px}
+section{background:radial-gradient(ellipse at center,#123744,#0c1d28 75%);display:flex;flex-direction:column;justify-content:space-between}
+h2{font-size:17px;margin:0;font-weight:560}svg{display:block;width:100%;overflow:visible}
+#model{max-height:390px;margin:4px auto}
+.legend{justify-content:flex-start;gap:10px;color:var(--muted);font-size:13px}
+.dot{width:9px;height:9px;display:inline-block;background:var(--a);border-radius:50%}
+.amber{color:var(--b)}.mono{font:14px ui-monospace,monospace}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.numbers>div{background:#091921;border-radius:12px; padding:14px}
+b{font-size:clamp(24px,3.1vw,37px);font-variant-numeric:tabular-nums;display:block;letter-spacing:-.04em}
+#plot{margin:15px 0}
+.wire{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.wire .flex{margin:5px 0}
+.controls{margin-top:16px;padding:15px 20px}
+button{font:inherit;cursor:pointer;padding:10px 17px;border-radius:10px;border:1px solid #43626b;background:#153141;color:inherit;white-space:nowrap}
+button:hover{border-color:var(--a)}#play{color:var(--bg);background:var(--a);font-weight:600;min-width:104px}
+input{flex:1;min-width:40px;accent-color:var(--a);cursor:pointer}
+footer{margin:14px 0;color:var(--muted);font-size:13px}
+output{white-space:nowrap}
+@media(max-width:825px){.layout{grid-template-columns:1fr}section,article{padding:17px}#model{max-height:260px}.controls{flex-wrap:wrap;gap:10px}.controls input{order:4;flex-basis:100%}header{letter-spacing:.07em;font-size:13px}header small{font-size:10px}footer{flex-wrap:wrap;gap:5px}button{font-size:13px;padding:8px}#play{min-width:76px}}
+</style></head>
+<body><main>
+<header><div>◈ &nbsp; TESSERACT <em>NEXUS</em></div><small>OFFLINE REPLAY</small></header>
+<h1>From surface to servo</h1>
+<p>Follow the centre tile through six seconds of a radial wave. This replay uses a desktop controller with a simulated enable button.</p>
+<div class="layout">
+<section><div class="flex"><h2>01 &nbsp; Virtual surface</h2><small>3 × 3 &nbsp; / &nbsp; LIF</small></div>
+<svg id="model" viewBox="0 0 530 365" role="img" aria-label="Nine moving tiles. The centre tile in gold drives the only servo channel."></svg>
+<div class="flex"><span class="legend"><i class="dot" style="background:var(--b)"></i>Centre tile</span><span class="mono amber" id="height"></span></div></section>
+<article>
+<div class="flex"><h2>02 &nbsp; Pulse command</h2><small>CH 01</small></div>
+<div class="numbers">
+<div><small class="amber">Request · µs</small><b id="request" class="amber"></b></div>
+<div><small style="color:var(--a)">Controller · µs</small><b id="output" style="color:var(--a)"></b></div>
+</div>
+<svg id="plot" viewBox="0 0 420 150" role="img" aria-label="Target pulses in amber, rate-limited output in green"></svg>
+<div class="wire">
+<div class="flex"><small>Mac sends</small><span class="mono amber" id="tx"></span></div>
+<div class="flex"><small>Controller replies</small><span class="mono" style="color:var(--a)" id="rx"></span></div>
+</div>
+</article>
+</div>
+<div class="controls"><button id="play">Pause</button><input id="scrub" aria-label="Replay time" type="range" value="0" min="0" max="120"><output id="clock"></output><button id="export">Export CSV</button></div>
+<footer><span>The controller limits changes to 5 µs every 20 ms. The reply reports a command, not measured travel.</span><small>120 FRAMES · 20 HZ</small></footer>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+</main>
+<script>
+const frames=[{"ms":0,"heights":[1.104,0.768,1.104,0.768,0.144,0.768,1.104,0.768,1.104],"target":1467,"output":1500},{"ms":50,"heights":[0.984,0.648,0.984,0.648,0.12,0.648,0.984,0.648,0.984],"target":1465,"output":1490},{"ms":100,"heights":[0.888,0.552,0.888,0.552,0.096,0.552,0.888,0.552,0.888],"target":1464,"output":1475},{"ms":150,"heights":[0.768,0.456,0.768,0.456,0.096,0.456,0.768,0.456,0.768],"target":1464,"output":1465},{"ms":200,"heights":[0.672,0.36,0.672,0.36,0.096,0.36,0.672,0.36,0.672],"target":1464,"output":1464},{"ms":250,"heights":[0.552,0.288,0.552,0.288,0.12,0.288,0.552,0.288,0.552],"target":1465,"output":1464},{"ms":300,"heights":[0.456,0.216,0.456,0.216,0.168,0.216,0.456,0.216,0.456],"target":1468,"output":1465},{"ms":350,"heights":[0.36,0.168,0.36,0.168,0.24,0.168,0.36,0.168,0.36],"target":1471,"output":1468},{"ms":400,"heights":[0.288,0.12,0.288,0.12,0.312,0.12,0.288,0.12,0.288],"target":1474,"output":1471},{"ms":450,"heights":[0.216,0.096,0.216,0.096,0.408,0.096,0.216,0.096,0.216],"target":1479,"output":1474},{"ms":500,"heights":[0.168,0.096,0.168,0.096,0.504,0.096,0.168,0.096,0.168],"target":1483,"output":1479},{"ms":550,"heights":[0.12,0.096,0.12,0.096,0.6,0.096,0.12,0.096,0.12],"target":1487,"output":1483},{"ms":600,"heights":[0.096,0.12,0.096,0.12,0.72,0.12,0.096,0.12,0.096],"target":1493,"output":1487},{"ms":650,"heights":[0.096,0.168,0.096,0.168,0.816,0.168,0.096,0.168,0.096],"target":1497,"output":1493},{"ms":700,"heights":[0.096,0.216,0.096,0.216,0.936,0.216,0.096,0.216,0.096],"target":1503,"output":1497},{"ms":750,"heights":[0.12,0.288,0.12,0.288,1.032,0.288,0.12,0.288,0.12],"target":1507,"output":1503},{"ms":800,"heights":[0.168,0.384,0.168,0.384,1.152,0.384,0.168,0.384,0.168],"target":1513,"output":1507},{"ms":850,"heights":[0.216,0.48,0.216,0.48,1.248,0.48,0.216,0.48,0.216],"target":1517,"output":1513},{"ms":900,"heights":[0.288,0.576,0.288,0.576,1.32,0.576,0.288,0.576,0.288],"target":1520,"output":1517},{"ms":950,"heights":[0.384,0.672,0.384,0.672,1.392,0.672,0.384,0.672,0.384],"target":1524,"output":1520},{"ms":1000,"heights":[0.456,0.792,0.456,0.792,1.464,0.792,0.456,0.792,0.456],"target":1527,"output":1524},{"ms":1050,"heights":[0.576,0.888,0.576,0.888,1.512,0.888,0.576,0.888,0.576],"target":1529,"output":1527},{"ms":1100,"heights":[0.672,1.008,0.672,1.008,1.536,1.008,0.672,1.008,0.672],"target":1530,"output":1529},{"ms":1150,"heights":[0.792,1.104,0.792,1.104,1.56,1.104,0.792,1.104,0.792],"target":1531,"output":1530},{"ms":1200,"heights":[0.888,1.2,0.888,1.2,1.56,1.2,0.888,1.2,0.888],"target":1531,"output":1531},{"ms":1250,"heights":[1.008,1.296,1.008,1.296,1.56,1.296,1.008,1.296,1.008],"target":1531,"output":1531},{"ms":1300,"heights":[1.104,1.368,1.104,1.368,1.536,1.368,1.104,1.368,1.104],"target":1530,"output":1531},{"ms":1350,"heights":[1.2,1.44,1.2,1.44,1.488,1.44,1.2,1.44,1.2],"target":1528,"output":1530},{"ms":1400,"heights":[1.296,1.488,1.296,1.488,1.416,1.488,1.296,1.488,1.296],"target":1525,"output":1528},{"ms":1450,"heights":[1.368,1.536,1.368,1.536,1.344,1.536,1.368,1.536,1.368],"target":1521,"output":1525},{"ms":1500,"heights":[1.44,1.56,1.44,1.56,1.248,1.56,1.44,1.56,1.44],"target":1517,"output":1521},{"ms":1550,"heights":[1.488,1.56,1.488,1.56,1.152,1.56,1.488,1.56,1.488],"target":1513,"output":1517},{"ms":1600,"heights":[1.536,1.56,1.536,1.56,1.056,1.56,1.536,1.56,1.536],"target":1508,"output":1513},{"ms":1650,"heights":[1.56,1.536,1.56,1.536,0.936,1.536,1.56,1.536,1.56],"target":1503,"output":1508},{"ms":1700,"heights":[1.56,1.488,1.56,1.488,0.84,1.488,1.56,1.488,1.56],"target":1498,"output":1503},{"ms":1750,"heights":[1.56,1.44,1.56,1.44,0.72,1.44,1.56,1.44,1.56],"target":1493,"output":1498},{"ms":1800,"heights":[1.536,1.368,1.536,1.368,0.6,1.368,1.536,1.368,1.536],"target":1487,"output":1493},{"ms":1850,"heights":[1.488,1.272,1.488,1.272,0.504,1.272,1.488,1.272,1.488],"target":1483,"output":1487},{"ms":1900,"heights":[1.44,1.176,1.44,1.176,0.408,1.176,1.44,1.176,1.44],"target":1479,"output":1483},{"ms":1950,"heights":[1.368,1.08,1.368,1.08,0.336,1.08,1.368,1.08,1.368],"target":1475,"output":1479},{"ms":2000,"heights":[1.272,0.984,1.272,0.984,0.264,0.984,1.272,0.984,1.272],"target":1472,"output":1475},{"ms":2050,"heights":[1.2,0.864,1.2,0.864,0.192,0.864,1.2,0.864,1.2],"target":1469,"output":1472},{"ms":2100,"heights":[1.08,0.744,1.08,0.744,0.144,0.744,1.08,0.744,1.08],"target":1467,"output":1469},{"ms":2150,"heights":[0.984,0.648,0.984,0.648,0.12,0.648,0.984,0.648,0.984],"target":1465,"output":1467},{"ms":2200,"heights":[0.864,0.552,0.864,0.552,0.096,0.552,0.864,0.552,0.864],"target":1464,"output":1465},{"ms":2250,"heights":[0.768,0.456,0.768,0.456,0.096,0.456,0.768,0.456,0.768],"target":1464,"output":1464},{"ms":2300,"heights":[0.648,0.36,0.648,0.36,0.096,0.36,0.648,0.36,0.648],"target":1464,"output":1464},{"ms":2350,"heights":[0.552,0.288,0.552,0.288,0.144,0.288,0.552,0.288,0.552],"target":1467,"output":1464},{"ms":2400,"heights":[0.456,0.216,0.456,0.216,0.192,0.216,0.456,0.216,0.456],"target":1469,"output":1467},{"ms":2450,"heights":[0.36,0.168,0.36,0.168,0.24,0.168,0.36,0.168,0.36],"target":1471,"output":1469},{"ms":2500,"heights":[0.288,0.12,0.288,0.12,0.336,0.12,0.288,0.12,0.288],"target":1475,"output":1471},{"ms":2550,"heights":[0.216,0.096,0.216,0.096,0.408,0.096,0.216,0.096,0.216],"target":1479,"output":1475},{"ms":2600,"heights":[0.168,0.096,0.168,0.096,0.504,0.096,0.168,0.096,0.168],"target":1483,"output":1479},{"ms":2650,"heights":[0.12,0.096,0.12,0.096,0.624,0.096,0.12,0.096,0.12],"target":1489,"output":1483},{"ms":2700,"heights":[0.096,0.12,0.096,0.12,0.72,0.12,0.096,0.12,0.096],"target":1493,"output":1489},{"ms":2750,"heights":[0.096,0.168,0.096,0.168,0.84,0.168,0.096,0.168,0.096],"target":1498,"output":1493},{"ms":2800,"heights":[0.096,0.24,0.096,0.24,0.936,0.24,0.096,0.24,0.096],"target":1503,"output":1498},{"ms":2850,"heights":[0.12,0.312,0.12,0.312,1.056,0.312,0.12,0.312,0.12],"target":1508,"output":1503},{"ms":2900,"heights":[0.168,0.384,0.168,0.384,1.152,0.384,0.168,0.384,0.168],"target":1513,"output":1508},{"ms":2950,"heights":[0.216,0.48,0.216,0.48,1.248,0.48,0.216,0.48,0.216],"target":1517,"output":1513},{"ms":3000,"heights":[0.288,0.576,0.288,0.576,1.344,0.576,0.288,0.576,0.288],"target":1521,"output":1517},{"ms":3050,"heights":[0.384,0.696,0.384,0.696,1.416,0.696,0.384,0.696,0.384],"target":1525,"output":1521},{"ms":3100,"heights":[0.48,0.792,0.48,0.792,1.464,0.792,0.48,0.792,0.48],"target":1527,"output":1525},{"ms":3150,"heights":[0.576,0.912,0.576,0.912,1.512,0.912,0.576,0.912,0.576],"target":1529,"output":1527},{"ms":3200,"heights":[0.696,1.008,0.696,1.008,1.536,1.008,0.696,1.008,0.696],"target":1530,"output":1529},{"ms":3250,"heights":[0.792,1.128,0.792,1.128,1.56,1.128,0.792,1.128,0.792],"target":1531,"output":1530},{"ms":3300,"heights":[0.912,1.224,0.912,1.224,1.56,1.224,0.912,1.224,0.912],"target":1531,"output":1531},{"ms":3350,"heights":[1.008,1.32,1.008,1.32,1.56,1.32,1.008,1.32,1.008],"target":1531,"output":1531},{"ms":3400,"heights":[1.128,1.392,1.128,1.392,1.512,1.392,1.128,1.392,1.128],"target":1529,"output":1531},{"ms":3450,"heights":[1.224,1.44,1.224,1.44,1.464,1.44,1.224,1.44,1.224],"target":1527,"output":1529},{"ms":3500,"heights":[1.296,1.512,1.296,1.512,1.416,1.512,1.296,1.512,1.296],"target":1525,"output":1527},{"ms":3550,"heights":[1.392,1.536,1.392,1.536,1.32,1.536,1.392,1.536,1.392],"target":1520,"output":1525},{"ms":3600,"heights":[1.44,1.56,1.44,1.56,1.248,1.56,1.44,1.56,1.44],"target":1517,"output":1520},{"ms":3650,"heights":[1.488,1.56,1.488,1.56,1.152,1.56,1.488,1.56,1.488],"target":1513,"output":1517},{"ms":3700,"heights":[1.536,1.56,1.536,1.56,1.032,1.56,1.536,1.56,1.536],"target":1507,"output":1513},{"ms":3750,"heights":[1.56,1.536,1.56,1.536,0.936,1.536,1.56,1.536,1.56],"target":1503,"output":1507},{"ms":3800,"heights":[1.56,1.488,1.56,1.488,0.816,1.488,1.56,1.488,1.56],"target":1497,"output":1503},{"ms":3850,"heights":[1.56,1.44,1.56,1.44,0.696,1.44,1.56,1.44,1.56],"target":1492,"output":1497},{"ms":3900,"heights":[1.536,1.344,1.536,1.344,0.6,1.344,1.536,1.344,1.536],"target":1487,"output":1492},{"ms":3950,"heights":[1.488,1.272,1.488,1.272,0.504,1.272,1.488,1.272,1.488],"target":1483,"output":1487},{"ms":4000,"heights":[1.44,1.176,1.44,1.176,0.408,1.176,1.44,1.176,1.44],"target":1479,"output":1483},{"ms":4050,"heights":[1.368,1.08,1.368,1.08,0.312,1.08,1.368,1.08,1.368],"target":1474,"output":1479},{"ms":4100,"heights":[1.272,0.96,1.272,0.96,0.24,0.96,1.272,0.96,1.272],"target":1471,"output":1474},{"ms":4150,"heights":[1.176,0.864,1.176,0.864,0.192,0.864,1.176,0.864,1.176],"target":1469,"output":1471},{"ms":4200,"heights":[1.08,0.744,1.08,0.744,0.144,0.744,1.08,0.744,1.08],"target":1467,"output":1469},{"ms":4250,"heights":[0.96,0.624,0.96,0.624,0.12,0.624,0.96,0.624,0.96],"target":1465,"output":1467},{"ms":4300,"heights":[0.864,0.528,0.864,0.528,0.096,0.528,0.864,0.528,0.864],"target":1464,"output":1465},{"ms":4350,"heights":[0.744,0.432,0.744,0.432,0.096,0.432,0.744,0.432,0.744],"target":1464,"output":1464},{"ms":4400,"heights":[0.648,0.336,0.648,0.336,0.096,0.336,0.648,0.336,0.648],"target":1464,"output":1464},{"ms":4450,"heights":[0.528,0.264,0.528,0.264,0.144,0.264,0.528,0.264,0.528],"target":1467,"output":1464},{"ms":4500,"heights":[0.432,0.216,0.432,0.216,0.192,0.216,0.432,0.216,0.432],"target":1469,"output":1467},{"ms":4550,"heights":[0.36,0.168,0.36,0.168,0.264,0.168,0.36,0.168,0.36],"target":1472,"output":1469},{"ms":4600,"heights":[0.264,0.12,0.264,0.12,0.336,0.12,0.264,0.12,0.264],"target":1475,"output":1472},{"ms":4650,"heights":[0.216,0.096,0.216,0.096,0.432,0.096,0.216,0.096,0.216],"target":1480,"output":1475},{"ms":4700,"heights":[0.168,0.096,0.168,0.096,0.528,0.096,0.168,0.096,0.168],"target":1484,"output":1480},{"ms":4750,"heights":[0.12,0.096,0.12,0.096,0.624,0.096,0.12,0.096,0.12],"target":1489,"output":1484},{"ms":4800,"heights":[0.096,0.12,0.096,0.12,0.744,0.12,0.096,0.12,0.096],"target":1494,"output":1489},{"ms":4850,"heights":[0.096,0.168,0.096,0.168,0.84,0.168,0.096,0.168,0.096],"target":1498,"output":1494},{"ms":4900,"heights":[0.096,0.24,0.096,0.24,0.96,0.24,0.096,0.24,0.096],"target":1504,"output":1498},{"ms":4950,"heights":[0.12,0.312,0.12,0.312,1.056,0.312,0.12,0.312,0.12],"target":1508,"output":1504},{"ms":5000,"heights":[0.168,0.408,0.168,0.408,1.176,0.408,0.168,0.408,0.168],"target":1514,"output":1508},{"ms":5050,"heights":[0.24,0.48,0.24,0.48,1.272,0.48,0.24,0.48,0.24],"target":1518,"output":1514},{"ms":5100,"heights":[0.312,0.6,0.312,0.6,1.344,0.6,0.312,0.6,0.312],"target":1521,"output":1518},{"ms":5150,"heights":[0.384,0.696,0.384,0.696,1.416,0.696,0.384,0.696,0.384],"target":1525,"output":1521},{"ms":5200,"heights":[0.48,0.816,0.48,0.816,1.464,0.816,0.48,0.816,0.48],"target":1527,"output":1525},{"ms":5250,"heights":[0.6,0.912,0.6,0.912,1.512,0.912,0.6,0.912,0.6],"target":1529,"output":1527},{"ms":5300,"heights":[0.696,1.032,0.696,1.032,1.536,1.032,0.696,1.032,0.696],"target":1530,"output":1529},{"ms":5350,"heights":[0.816,1.128,0.816,1.128,1.56,1.128,0.816,1.128,0.816],"target":1531,"output":1530},{"ms":5400,"heights":[0.912,1.224,0.912,1.224,1.56,1.224,0.912,1.224,0.912],"target":1531,"output":1531},{"ms":5450,"heights":[1.032,1.32,1.032,1.32,1.56,1.32,1.032,1.32,1.032],"target":1531,"output":1531},{"ms":5500,"heights":[1.128,1.392,1.128,1.392,1.512,1.392,1.128,1.392,1.128],"target":1529,"output":1531},{"ms":5550,"heights":[1.224,1.464,1.224,1.464,1.464,1.464,1.224,1.464,1.224],"target":1527,"output":1529},{"ms":5600,"heights":[1.32,1.512,1.32,1.512,1.392,1.512,1.32,1.512,1.32],"target":1524,"output":1527},{"ms":5650,"heights":[1.392,1.536,1.392,1.536,1.32,1.536,1.392,1.536,1.392],"target":1520,"output":1524},{"ms":5700,"heights":[1.464,1.56,1.464,1.56,1.224,1.56,1.464,1.56,1.464],"target":1516,"output":1520},{"ms":5750,"heights":[1.512,1.56,1.512,1.56,1.128,1.56,1.512,1.56,1.512],"target":1512,"output":1516},{"ms":5800,"heights":[1.536,1.56,1.536,1.56,1.032,1.56,1.536,1.56,1.536],"target":1507,"output":1512},{"ms":5850,"heights":[1.56,1.536,1.56,1.536,0.912,1.536,1.56,1.536,1.56],"target":1502,"output":1507},{"ms":5900,"heights":[1.56,1.488,1.56,1.488,0.816,1.488,1.56,1.488,1.56],"target":1497,"output":1502},{"ms":5950,"heights":[1.56,1.416,1.56,1.416,0.696,1.416,1.56,1.416,1.56],"target":1492,"output":1497}]
+const el=id=>document.getElementById(id)
+const f4=n=>String(n).padStart(4,'0')
+function tile(x,y,z,bottom,r,colors,mark=false){
+ const X=265+(x-y)*74,Y=178+(x+y)*37
+ const w=74*r,h=37*r
+ const points=(p,c,s)=>'<polygon points="'+p.map(([i,j])=>[X+i,Y+j].join(',')).join(' ')+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.2" stroke-linejoin="round"/>'
+ return points([[-w,-z],[0,h-z],[0,h-bottom],[-w,-bottom]],colors[0],'#071b25')+
+ points([[0,h-z],[w,-z],[w,-bottom],[0,h-bottom]],colors[1],'#071b25')+
+ points([[0,-h-z],[w,-z],[0,h-z],[-w,-z]],colors[2],colors[3])+
+ (mark?'<ellipse cx="'+X+'" cy="'+(Y-z)+'" rx="14" ry="7" fill="none" stroke="#6c4318" stroke-width="2.4"/>':'')
+}
+function field(row){
+ let svg=tile(0,0,-37,-57,3.13,['#182f3d','#102733','#102531','#387082'])+
+ tile(0,0,-29,-35,3.10,['#2f9d9a','#2c808d','#0b1821','#1c4151'])
+ for(let i of [0,1,3,2,4,6,5,7,8]){
+  let x=i%3-1,y=Math.floor(i/3)-1,z=9+row.heights[i]*43
+  svg+=tile(x,y,z-12,-29,.50,['#527082','#334c5b','#5f787f','#527082'])
+  svg+=tile(x,y,z,z-19,.95,i===4?['#ca792e','#90461b','#ffbf70','#ffdfa8']:['#176973','#134761','#42c7bf','#87eddb'],i===4)
+ }
+ el('model').innerHTML=svg
+}
+const x=i=>44+i*3, y=v=>66-(v-1500)*1.22
+let chart=''
+for(const v of [1460,1500,1540])chart+='<text x="0" y="'+(y(v)+4)+'" fill="#a6b9c1" font-size="12">'+v+'</text><path d="M44 '+y(v)+' h360" stroke="#315060"/>'
+for(const t of [0,2,4,6])chart+='<text x="'+x(20*t)+'" y="142" fill="#a6b9c1" font-size="12" text-anchor="middle">'+t+'s</text>'
+for(const k of ['target','output'])chart+='<polyline fill="none" stroke="'+(k==='target'?'#ffbf70':'#78f3d1')+'" stroke-width="2.3" points="'+frames.map((f,i)=>x(i)+','+y(f[k])).join(' ')+'"/>'
+el('plot').innerHTML=chart+'<path id="cursor" stroke="white" d="M0 5 v120"/>'
+let idx=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,start=performance.now()
+function update(n){
+ idx=n
+ const end=n===frames.length,r=frames[Math.min(n,frames.length-1)]
+ if(end)playing=false
+ field(r)
+ el('height').textContent=r.heights[4].toFixed(3)+' sim units'
+ el('request').textContent=end?'—':r.target
+ el('output').textContent=end?'OFF':r.output
+ el('tx').textContent=end?'STOP':'SET '+f4(n)+' '+r.target
+ el('rx').textContent=end?'OFF':'ACK '+f4(n)+' '+r.output
+ el('clock').textContent=(n/20).toFixed(2)+' / 6.00 s'
+ el('play').textContent=playing?'Pause':end?'Replay':'Play'
+ el('scrub').value=n
+ el('cursor').setAttribute('transform','translate('+x(n)+' 0)')
+}
+el('scrub').oninput=e=>{playing=false;update(+e.target.value)}
+el('play').onclick=()=>{playing=!playing;update(idx===frames.length?0:idx);start=performance.now()-idx*50}
+el('export').onclick=()=>{
+ const csv=['time_ms,centre_sim_units,request_us,controller_us',...frames.map(r=>[r.ms,r.heights[4],r.target,r.output].join(','))].join('\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='nexus-bench.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function loop(now){
+ const n=Math.min(frames.length,Math.max(0,Math.floor((now-start)/50)))
+ if(playing&&n!==idx)update(n)
+ requestAnimationFrame(loop)
+}
+update(0);requestAnimationFrame(loop)
+</script></body></html>
