@@ -62,3 +62,9 @@ The command map is illustrative. There is no physical height sensor, trained net
 5. **One row, then nine** — Redesign the power distribution for the measured load, add channels and individual calibration, then add camera feedback. Only then attempt physical ball transport.
 
 See [wire format and limits](docs/protocol.md) and the [original simulator experiments](sim/README.md). Repository maintenance and optional private GitHub setup are in [tools/README.md](tools/README.md).
+
+## V0.4 — Vision Lab
+
+Open `Nexus-Vision.html` for the synthetic overhead camera, pixel segmentation, predictive pose estimator, adaptive surface control and camera-loss guard. The paired 144-trial experiment compares ideal, raw visual and predictive visual feedback. Predictive vision settled in 44/48 trials, raw visual feedback in 3/48, and the ideal reference in 48/48. Four delayed-camera predictive trials failed the final settling criterion. All results are synthetic and exploratory.
+
+Reproduce: `node vision/benchmark.js`, `python3 vision/build.py`, `node tests/vision.js`. See [Vision Lab methods and limitations](docs/vision-lab.md).

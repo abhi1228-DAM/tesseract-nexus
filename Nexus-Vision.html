@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesseract Nexus · Vision Lab</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0b1118;--panel:#101c25;--border:#263946;--ink:#ebf2f5;--sub:#9baeb9;--mint:#70e8cc;--amber:#ffc578}
+body{margin:0;background:var(--bg);font:14px/1.5 system-ui,sans-serif;color:var(--ink)}button,select{font:inherit;color:var(--ink);background:#182935;border:1px solid #34505f;padding:9px 13px;border-radius:7px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button.on{background:#164338;border-color:#399982;color:#a8ffe2}button.primary{background:var(--mint);border-color:var(--mint);color:#0a2929;font-weight:650}small,label,output{font:11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.035em;color:var(--sub)}main{max-width:1700px;margin:auto;padding:18px 26px 30px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:15px;gap:10px}strong.brand{font-size:16px;letter-spacing:.14em}strong.brand em{font-style:normal;color:var(--mint)}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.035em;margin:22px 0 2px}p{color:var(--sub);margin:5px 0 14px}h2{margin:0;font-size:17px;font-weight:560}h3{font-size:14px;margin:0 0 12px;color:var(--sub);font-weight:520}.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px}.viewport{background:#121c28;border:1px solid var(--border);border-radius:15px;position:relative;min-width:0;min-height:585px;overflow:hidden;display:flex;flex-direction:column}.viewport canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair}.overlay,.bottom{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}.overlay{top:18px}.bottom{bottom:18px}.overlay small,.bottom small,.chip{padding:6px 10px;background:#0b1721e0;border:1px solid #376071;border-radius:8px;color:#c8e0e5}.overlay .chip{color:var(--mint)}.right{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:15px;min-width:0}.group{margin:14px 0}.group label{display:block;margin:0 0 7px;font-size:12px}.seg{display:flex;gap:4px}.seg button{flex:1;padding:8px 5px;font-size:12px}hr{border:0;border-top:1px solid var(--border);margin:14px 0}.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.metric{padding:10px;background:#0b151e;border:1px solid #22343e;border-radius:9px}.metric b{display:block;font-size:23px;font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.metric label{font-size:10px}.plot{height:80px;width:100%;display:block}.result{background:var(--panel);border:1px solid var(--border);border-radius:15px;margin-top:16px;padding:20px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}th{font-weight:500;color:var(--sub);font-size:12px}td,th{border-bottom:1px solid #253944;padding:10px 12px;white-space:nowrap}.bar{height:6px;border-radius:3px;background:#31404b;width:90px;display:inline-block;margin-left:8px;vertical-align:middle}.bar i{display:block;background:var(--mint);height:100%;border-radius:3px}.foot{font-size:12px;color:var(--sub);margin:16px 0}#err{position:absolute;inset:15px;display:none;padding:20px;background:#192329;z-index:2}#err a{color:var(--mint)}body.present .right,body.present .result,body.present .heading,body.present .foot{display:none}body.present .layout{display:block}body.present .viewport{height:calc(100dvh - 90px);min-height:300px}body.present main{padding:10px 14px}.dot{font-size:10px;color:var(--mint)}#state.fail{color:var(--amber)}.muted{color:var(--sub)}
+@media(max-width:950px){main{padding:14px}.layout{grid-template-columns:1fr}.viewport{min-height:500px}.right{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.right hr{grid-column:1/-1}.right h2{grid-column:1/-1}.stat{grid-column:1/-1}.plot{grid-column:1/-1}.right>.flex{grid-column:1/-1}}@media(max-width:550px){.viewport{min-height:385px}.right{display:block}.bottom small{font-size:9px}header strong.brand{font-size:12px}}
+#health{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:12px 0 6px}#health button{padding:0;min-width:0;aspect-ratio:1;border-radius:4px;font:10px ui-monospace,monospace;color:#d2e3e9;background:#24444d;border:1px solid #3c6470}#health button.detected{background:#773b38;border-color:#f19b89}#health button.selected{outline:2px solid #82edd2;outline-offset:1px}#health button.actual{box-shadow:inset 0 0 0 2px #ffc578}.healthlegend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:11px;color:var(--sub)}.legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;background:#773b38;margin-right:4px}.legend-dot.true{background:#24444d;border:2px solid #ffc578}.data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.data-grid .metric b{font-size:24px}#timeline{font:12px ui-monospace,monospace;max-height:160px;overflow:auto;background:#0b151e;padding:9px 10px;border-radius:7px;white-space:pre-wrap;line-height:1.8}.notice{border-left:3px solid #70e8cc;padding:8px 12px;background:#13282e;margin:10px 0 16px;color:#b7d4dc}.progress{height:5px;border-radius:4px;background:#334653;overflow:hidden}.progress span{display:block;background:var(--mint);height:100%}@media(max-width:950px){.right{display:block}}
+
+.camera-panel{padding:16px 18px;border:1px solid var(--border);border-radius:15px;background:var(--panel);margin-top:12px;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center}.camera-panel canvas{width:100%;image-rendering:pixelated;border-radius:6px;border:1px solid #3b5361}.camera-panel h2{margin:0 0 10px}.camera-panel p{margin:0 0 8px}.camera-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.camera-stats small{display:block}.camera-stats b{font-size:20px;font-variant-numeric:tabular-nums}.layout{grid-template-columns:minmax(0,1fr) 300px}.viewport{min-height:480px}.plot{height:115px}.statehold{color:var(--amber)}.legend{display:flex;gap:16px;font:11px ui-monospace,Menlo,monospace;color:var(--sub)}.legend span:first-child{color:#ffc578}.legend span:last-child{color:var(--mint)}@media(max-width:950px){.layout{grid-template-columns:1fr}.camera-panel{grid-template-columns:140px 1fr}}@media(max-width:500px){.camera-panel{grid-template-columns:105px 1fr}.camera-stats b{font-size:14px}.viewport{min-height:350px}}
+</style></head><body><main>
+<header><strong class="brand">◈ TESSERACT <em>NEXUS</em></strong><small>V0.4 · VISION LAB · OFFLINE SIMULATION</small></header>
+<div class="heading flex"><div><h1>Visual feedback control</h1><p>Camera pixels → object detection → state estimation → adaptive robotic surface.</p></div><div class="flex"><button id="reset">Reset</button><button id="run" class="primary">Pause</button></div></div>
+<div class="layout"><div>
+<section class="viewport"><canvas id="scene" aria-label="3D programmable surface"></canvas><div class="overlay"><small class="chip" id="status">AWAITING CAMERA</small><small>81 cells · 40 mm pitch</small></div><div class="bottom"><small>Drag to orbit · Scroll to zoom · Click to target</small><small id="simTime">0.00 s</small></div><div id="err"><h2>3D renderer unavailable</h2><p id="errorText"></p></div></section>
+<section class="camera-panel"><canvas id="camera" width="80" height="80" aria-label="Received synthetic RGB camera frame"></canvas><div><h2>Overhead camera</h2><p>80 × 80 RGB · 20 Hz · affine calibration</p><div class="camera-stats"><div><small>Frame age</small><b id="age">—</b></div><div><small>Accepted / received</small><b id="frames">0 / 0</b></div><div><small>Estimated position</small><b id="estimate">—</b></div><div><small>Detection</small><b id="blob">—</b></div></div></div></section></div>
+<aside class="right"><h2>Experiment</h2>
+<div class="group"><label for="policy">State feedback</label><select id="policy"><option value="filtered">Predictive α–β filter</option><option value="raw">Raw centroid + velocity</option><option value="ideal">Ideal pose (reference)</option></select></div>
+<div class="group"><label for="condition">Camera condition</label><select id="condition"><option value="clear">Clear · 60 ms latency</option><option value="latency">Delayed · 180 ms + clutter</option><option value="occluded">Occlusion · 120 ms + clutter</option></select></div>
+<div class="group"><label for="scenario">Actuator condition</label><select id="scenario"><option value="mixed">Mixed faults</option><option value="healthy">Healthy</option></select></div>
+<div class="group"><label>View</label><div class="seg" id="views"><button data-view="assembled" class="on">Assembled</button><button data-view="exploded">Exploded</button><button data-view="signals">Activity</button></div></div>
+<div class="group flex"><button id="cover">Cover camera</button><button id="jam">Toggle centre jam</button></div>
+<hr><h2>Closed-loop telemetry</h2><div class="stat">
+<div class="metric"><label>Target error (truth)</label><b id="error">—</b><small>mm</small></div><div class="metric"><label>Tracking error (truth)</label><b id="tracking">—</b><small>mm</small></div><div class="metric"><label>Guard time</label><b id="guard">0.0</b><small>seconds</small></div><div class="metric"><label>Detected / injected</label><b id="faults">0 / 0</b><small id="route">Awaiting vision</small></div></div>
+<div class="group"><label>Recent estimated and true X position</label><canvas id="plot" class="plot" width="540" height="230" aria-label="Tracking plot"></canvas><div class="legend"><span>● True X</span><span>● Estimated X</span></div></div>
+<div class="group flex"><button id="export">Run CSV</button><button id="results">Benchmark CSV</button></div>
+<p class="foot">Vision loss requests neutral pin height after 450 ms without an accepted measurement. Simulated objects can still drift.</p></aside></div>
+<section class="result"><h2>Paired transport benchmark</h2><p>144 simulated 48-second trials · eight travel directions · healthy and mixed actuator conditions · all controllers use the same event-triggered pin diagnosis.</p><div class="tablewrap"><table><thead><tr><th>Camera</th><th>State feedback</th><th>Settled</th><th>Mean final error</th><th>Mean tracking error</th><th>Mean guard time</th><th>Mean pin travel</th></tr></thead><tbody id="bench"></tbody></table></div><p class="foot">Success requires final true position within 8.8 mm and speed below 6 mm/s for at least 0.5 simulated seconds. The ideal reference reads exact virtual state, while visual controllers use pixels. Results are exploratory synthetic experiments, not physical measurements.</p></section>
+</main><script>
+/* Tesseract Nexus: fixed-step reduced-order rolling dynamics, millimetre CAD geometry.
+   Cell units for x/y; normalized 0..1 actuator stroke. This is a virtual plant. */
+'use strict';
+const PITCH_MM=40, STROKE_MM=8, DT=1/120;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const hypot=Math.hypot;
+function pivot(deg) {
+ const a=deg*Math.PI/180, x=-8+8*Math.cos(a);
+ return 21+8*Math.sin(a)+Math.sqrt(400-x*x);
+}
+const LOW=pivot(-30);
+function linkage(h) {
+ let lo=-30,hi=30;
+ for(let j=0;j<24;j++){const m=(lo+hi)/2;if(pivot(m)<LOW+STROKE_MM*clamp(h,0,1))lo=m;else hi=m;}
+ const a=(lo+hi)/2, rad=a*Math.PI/180;
+ return {angle:a,x:-8+8*Math.cos(rad),tipZ:21+8*Math.sin(rad),pivotZ:pivot(a)};
+}
+class Twin {
+ constructor({size=9,mode='adaptive',faults=[],start,target,drag=1.6,leak=.16,pulseStep=.008}={}) {
+  if(![3,5,7,9,13].includes(size)||!['analog','spike','adaptive'].includes(mode))throw Error('invalid config');
+  if(!Number.isFinite(drag)||drag<.5||drag>4||!Number.isFinite(leak)||leak<.04||leak>.6||!Number.isFinite(pulseStep)||pulseStep<.002||pulseStep>.015)throw Error('invalid dynamics');
+  this.pulseStep=pulseStep;this.size=size;this.r=(size-1)/2;this.mode=mode;this.drag=drag;this.leak=leak;
+  this.cells=Array.from({length:size*size},(_,id)=>({id,x:id%size-this.r,y:Math.floor(id/size)-this.r,h:.5,u:0,flash:0,bad:false}));
+  this.goals=[];this.reset(start,target);
+  for(const id of faults){if(!this.cells[id])throw Error('invalid fault');this.cells[id].bad=true;this.cells[id].h=0;}
+  this.plan();
+ }
+ reset(start,target) {
+  let r=this.r;
+  this.x=start?.[0]??-.8*r;this.y=start?.[1]??0;
+  this.tx=target?.[0]??.8*r;this.ty=target?.[1]??0;
+  this.vx=this.vy=this.time=this.travel=this.spikes=this.hold=this.distance=this.faultExposure=0;
+  this.arrived=null;this.trace=[];this.samples=[];this.steps=0;
+  for(const c of this.cells){c.h=c.bad?0:.5;c.u=0;c.flash=0;}
+  this.plan();
+ }
+ get error(){return hypot(this.x-this.tx,this.y-this.ty);}
+ get speed(){return hypot(this.vx,this.vy);}
+ faultDistance(x,y){let d=Infinity;for(const c of this.cells)if(c.bad)d=Math.min(d,hypot(x-c.x,y-c.y));return d;}
+ setTarget(x,y){this.tx=clamp(x,-this.r,this.r);this.ty=clamp(y,-this.r,this.r);this.hold=0;this.arrived=null;this.plan();}
+ toggle(id){const c=this.cells[id];if(!c)return;c.bad=!c.bad;c.u=0;this.hold=0;this.arrived=null;this.plan();}
+ // Find a sequence of half-pitch waypoints with a clearance penalty.
+ plan(){
+  this.goals=[];this.routeState='Direct';
+  if(this.mode!=='adaptive'||!this.cells.some(c=>c.bad))return;
+  const n=this.r*4+1,ix=x=>clamp(Math.round((x+this.r)*2),0,n-1);
+  const xy=id=>[id%n/2-this.r,Math.floor(id/n)/2-this.r];
+  const start=ix(this.y)*n+ix(this.x),end=ix(this.ty)*n+ix(this.tx);
+  const open=new Map([[start,0]]),cost=new Map([[start,0]]),parent=new Map();
+  const heuristic=id=>{const [x,y]=xy(id);return hypot(x-this.tx,y-this.ty);};
+  while(open.size){
+   let cur=-1,best=Infinity;
+   for(const [id,g] of open){let f=g+heuristic(id);if(f<best){best=f;cur=id;}}
+   if(cur===end)break;
+   open.delete(cur);
+   const cx=cur%n,cy=Math.floor(cur/n),[x,y]=xy(cur);
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+    const a=cx+dx,b=cy+dy;if(a<0||a>=n||b<0||b>=n)continue;
+    const id=b*n+a,[px,py]=xy(id),d=this.faultDistance(px,py);
+    // Permit escape when starting close to a fault, but penalize close approaches.
+    const mid=this.faultDistance((x+px)/2,(y+py)/2);
+    if((d<2.3||mid<2.3)&&id!==end&&this.faultDistance(x,y)>=2.3)continue;
+    const weight=hypot(dx,dy)*.5*(1+20*Math.exp(-(Math.min(d,mid)**2)/1.8));
+    const g=cost.get(cur)+weight;
+    if(g<(cost.get(id)??Infinity)){cost.set(id,g);open.set(id,g);parent.set(id,cur);}
+   }
+  }
+  if(start!==end&&!parent.has(end)){this.routeState='No path';return;}
+  let ids=[],c=end;while(c!==start){ids.push(c);c=parent.get(c);}
+  const pts=ids.reverse().map(xy);
+  // Drop consecutive collinear waypoints.
+  let prev=xy(start);
+  for(let i=0;i<pts.length;i++){
+   let p=pts[i],q=pts[i+1];
+   if(!q||Math.abs((p[0]-prev[0])*(q[1]-p[1])-(p[1]-prev[1])*(q[0]-p[0]))>1e-6){this.goals.push(p);prev=p;}
+  }
+  this.goals.push([this.tx,this.ty]);this.routeState='Routed';
+ }
+ // Exact gradient of a Gaussian-interpolated surface, local finite support.
+ field(x,y) {
+  let z=0,w=0,zx=0,zy=0,wx=0,wy=0;
+  for(const c of this.cells){let dx=c.x-x,dy=c.y-y,d=dx*dx+dy*dy;if(d>12)continue;
+   let a=Math.exp(-d/.85),ax=2*dx*a/.85,ay=2*dy*a/.85;
+   w+=a;z+=a*c.h;wx+=ax;wy+=ay;zx+=ax*c.h;zy+=ay*c.h;
+  }
+  return {h:z/w,gx:(zx*w-z*wx)/(w*w),gy:(zy*w-z*wy)/(w*w)};
+ }
+ tick(shape='transport'){
+  this.time+=DT;this.steps++;
+  while(this.goals.length>1&&hypot(this.x-this.goals[0][0],this.y-this.goals[0][1])<.42)this.goals.shift();
+  const [tx,ty]=this.goals[0]??[this.tx,this.ty];
+  let gx=.12*(this.x-tx)+.22*this.vx,gy=.12*(this.y-ty)+.22*this.vy;
+  if(this.routeState==='No path'&&shape==='transport'){gx=.35*this.vx;gy=.35*this.vy;}
+  const k=Math.max(1,hypot(gx,gy)/.45);
+  for(const c of this.cells){
+   const dx=c.x-this.x,dy=c.y-this.y,d=dx*dx+dy*dy;
+   let desired=.5+.48*Math.tanh((gx*dx+gy*dy)/k)*Math.exp(-d/12);
+   if(shape==='wave')desired=.5+.46*Math.cos(hypot(c.x,c.y)*1.7-3*this.time);
+   if(shape==='calibration')desired=c.id===Math.floor(this.cells.length/2)?.5+.45*Math.sin(this.time*1.4):.5;
+   if(this.mode==='adaptive'&&shape==='transport'){
+    // Lower neighbouring functioning pins slightly to soften the gradient of a locked low cell.
+    let correction=0;
+    for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
+     if(!ox&&!oy)continue;let i=c.x+ox+this.r,j=c.y+oy+this.r;
+     if(i<0||j<0||i>=this.size||j>=this.size)continue;
+     let n=this.cells[j*this.size+i];if(n.bad)correction+=(n.h-.5)*.06;
+    }
+    desired+=correction;
+   }
+   c.flash*=.88;
+   if(c.bad)continue;
+   let drive=clamp(8*(clamp(desired,0,1)-c.h),-1.8,1.8);
+   if(this.mode!=='analog'){
+    c.u=c.u*Math.exp(-DT/this.leak)+drive*DT/this.pulseStep;
+    if(Math.abs(c.u)<1)continue;
+    let sign=Math.sign(c.u);c.u-=sign;drive=sign*this.pulseStep/DT;this.spikes++;c.flash=1;
+   }
+   let h=clamp(c.h+drive*DT,0,1);this.travel+=Math.abs(h-c.h)*STROKE_MM;c.h=h;
+  }
+  if(shape==='transport'){
+   let {gx,gy}=this.field(this.x,this.y),gain=9.81/(PITCH_MM/1000)*5/7*STROKE_MM/PITCH_MM;
+   this.vx+=DT*(-gain*gx-this.drag*this.vx);this.vy+=DT*(-gain*gy-this.drag*this.vy);
+   const nx=this.x+DT*this.vx,ny=this.y+DT*this.vy;
+   const x=clamp(nx,-this.r,this.r),y=clamp(ny,-this.r,this.r);
+   this.distance+=hypot(x-this.x,y-this.y)*PITCH_MM;this.x=x;this.y=y;
+   if(x!==nx)this.vx=0;if(y!==ny)this.vy=0;
+   if(this.faultDistance(x,y)<1)this.faultExposure+=DT;
+   this.hold=this.error<.22&&this.speed<.15?this.hold+DT:0;
+   if(this.hold>=.5&&this.arrived===null)this.arrived=this.time;
+   if(this.steps%12===0){
+    this.trace.push([x,y]);if(this.trace.length>240)this.trace.shift();
+    this.samples.push([this.time,this.error*PITCH_MM,this.speed*PITCH_MM,this.spikes,this.travel,this.faultExposure,this.tx,this.ty,this.cells.filter(c=>c.bad).map(c=>c.id).join("|")]);
+    if(this.samples.length>7200)this.samples.shift();
+   }
+  }
+ }
+}
+if(typeof module!=='undefined')module.exports={Twin,linkage,pivot,DT,PITCH_MM,STROKE_MM};
+
+</script><script>
+'use strict';
+// Independent virtual actuator plant, sensor channel and temporal LIF encoder.
+const DIAG_DT=1/30, SCAN_SAMPLES=48, DCLAMP=(x,a,b)=>Math.max(a,Math.min(b,x));
+function rng(seed){
+ let s=seed>>>0;return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296;};
+}
+function normal(r){return Math.sqrt(-2*Math.log(Math.max(r(),1e-12)))*Math.cos(2*Math.PI*r());}
+function probe(k){return k<12?.78:k<30?.22:k<42?.76:.5;}
+function actuator(h,cmd,gain,dt=DIAG_DT){
+ return DCLAMP(h+DCLAMP(8*(cmd-h),-1.8,1.8)*gain*dt,0,1);
+}
+class Sensor{
+ constructor({noise=.006,bias=0,delay=2,seed=1,initial=.5}={}){
+  this.noise=noise;this.bias=bias;this.queue=Array(delay+1).fill(initial);this.rand=rng(seed);
+ }
+ read(h){this.queue.push(h);return DCLAMP(this.queue.shift()+this.bias+this.noise*normal(this.rand),0,1);}
+}
+// Fixed heterogeneous recurrent LIF network. The logistic readout learns weights
+// from firing rates. No actual lock/fault state is supplied to this network.
+class SpikeEncoder{
+ constructor(){
+  this.n=24;this.v=Array(this.n).fill(0);this.last=Array(this.n).fill(0);this.count=Array(this.n).fill(0);
+  this.t=0;this.prev=null;
+ }
+ step(cmd,measurement){
+  const r=Math.abs(cmd-measurement),mv=this.prev===null?0:Math.abs(measurement-this.prev),delta=this.prev===null?0:measurement-this.prev;
+  this.prev=measurement;
+  // Residual, responsiveness, tracking direction, and command amplitude.
+  const f=[DCLAMP(r*2.5,0,1),DCLAMP(mv*14,0,1),DCLAMP((cmd-measurement)*delta*70,-1,1),Math.abs(cmd-.5)*3];
+  const next=[];
+  for(let i=0;i<this.n;i++){
+   const group=Math.floor(i/6),threshold=.65+(i%6)*.105;
+   let input=group===0?f[0]*.8:group===1?f[1]*.95:group===2?Math.max(0,f[2])*.95:Math.max(0,f[0]-f[1])*.95;
+   input+=.09*f[3]+.10*this.last[(i+23)%24]-.08*this.last[(i+12)%24];
+   this.v[i]=Math.max(0,.80*this.v[i]+input);
+   next[i]=this.v[i]>=threshold?1:0;if(next[i]){this.v[i]-=threshold;this.count[i]++;}
+  }
+  this.last=next;this.t++;
+ }
+ vector(){return this.count.map(x=>x/Math.max(1,this.t));}
+}
+function probability(features,weights){
+ if(weights.length!==features.length+1)throw Error('invalid readout');
+ let p=weights[0];for(let i=0;i<features.length;i++)p+=weights[i+1]*features[i];
+ return 1/(1+Math.exp(-DCLAMP(p,-40,40)));
+}
+function meanWindow(a,l,h){return a.slice(l,h).reduce((s,v)=>s+v,0)/(h-l);}
+function makeExamples(seed,n,holdout=false){
+ let r=rng(seed),rows=[];
+ for(let i=0;i<n;i++){
+  let label=i%2,kind=label?(i%4===1?'stuck':'weak'):'healthy';
+  let gain=label?(kind==='stuck'?0:r()*(holdout?.16:.12)):(holdout?.62:.7)+r()*(holdout?.78:.60);
+  let h=.12+r()*.76;
+  const sensor=new Sensor({initial:h,noise:(holdout?.003:.002)+r()*(holdout?.017:.012),bias:(r()-.5)*.035,delay:1+Math.floor(r()*(holdout?5:3)),seed:Math.floor(r()*2**32)});
+  let enc=new SpikeEncoder(),residual=0,observed=[];
+  for(let k=0;k<SCAN_SAMPLES;k++){
+   const cmd=probe(k);h=actuator(h,cmd,gain);let measured=sensor.read(h);
+   enc.step(cmd,measured);observed.push(measured);residual+=Math.abs(cmd-measured)/SCAN_SAMPLES;
+  }
+  rows.push({label,kind,features:enc.vector(),residual,excursion:Math.abs(meanWindow(observed,8,12)-meanWindow(observed,26,30))});
+ }
+ return rows;
+}
+if(typeof module!=='undefined')module.exports={rng,normal,probe,actuator,Sensor,SpikeEncoder,probability,makeExamples,SCAN_SAMPLES,DIAG_DT,meanWindow};
+
+</script><script>
+'use strict';
+// V0.3 experimental virtual plant. Use only in simulation.
+const BaseTwin=typeof module!=='undefined'?require('../twin/model').Twin:Twin;
+const D=typeof module!=='undefined'?require('./diagnosis'):{rng,normal,probe,actuator,Sensor,SpikeEncoder,probability,SCAN_SAMPLES,DIAG_DT,meanWindow};
+const MODEL=typeof module!=='undefined'?require('./model.json'):{
+  "version": "0.3",
+  "features": 24,
+  "weights": [
+    0.11048026092836928,
+    0.6248409288681328,
+    0.5482349330270065,
+    0.5282906464589266,
+    0.5071680697799287,
+    0.40317078674642925,
+    0.3592314567244176,
+    -1.662758746201989,
+    -1.7775912163834282,
+    -1.6258171702523736,
+    -1.4461391378953068,
+    -1.2841594753951795,
+    -1.1424443925237986,
+    -1.55006320982326,
+    -1.460360014750819,
+    -1.3540113384292978,
+    -1.236559569414964,
+    -1.1026786496966974,
+    -0.9486497328778459,
+    1.4129649386493037,
+    1.4805323537198036,
+    1.396819187078805,
+    1.259846748798478,
+    1.0988455350518118,
+    0.9798613344376865
+  ],
+  "threshold": 0.28,
+  "residualThreshold": 0.236,
+  "excursionThreshold": 0.87,
+  "train": {
+    "seed": 617,
+    "n": 1200
+  },
+  "validation": {
+    "seed": 981,
+    "n": 300
+  },
+  "test": {
+    "seed": 2109,
+    "n": 600
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 0.693147
+    },
+    {
+      "epoch": 50,
+      "loss": 0.109611
+    },
+    {
+      "epoch": 100,
+      "loss": 0.062408
+    },
+    {
+      "epoch": 150,
+      "loss": 0.045275
+    },
+    {
+      "epoch": 200,
+      "loss": 0.03639
+    },
+    {
+      "epoch": 250,
+      "loss": 0.030951
+    },
+    {
+      "epoch": 300,
+      "loss": 0.027284
+    },
+    {
+      "epoch": 350,
+      "loss": 0.024652
+    },
+    {
+      "epoch": 400,
+      "loss": 0.022676
+    },
+    {
+      "epoch": 450,
+      "loss": 0.021144
+    },
+    {
+      "epoch": 499,
+      "loss": 0.019948
+    }
+  ],
+  "metrics": {
+    "lif": {
+      "n": 600,
+      "tp": 298,
+      "fp": 4,
+      "tn": 296,
+      "fn": 2,
+      "accuracy": 0.99,
+      "precision": 0.9867549668874173,
+      "recall": 0.9933333333333333
+    },
+    "residual": {
+      "n": 600,
+      "tp": 300,
+      "fp": 170,
+      "tn": 130,
+      "fn": 0,
+      "accuracy": 0.7166666666666667,
+      "precision": 0.6382978723404256,
+      "recall": 1
+    },
+    "excursion": {
+      "n": 600,
+      "tp": 300,
+      "fp": 2,
+      "tn": 298,
+      "fn": 0,
+      "accuracy": 0.9966666666666667,
+      "precision": 0.9933774834437086,
+      "recall": 1
+    }
+  },
+  "note": "Synthetic probe sequences only. Learned logistic readout of fixed recurrent LIF reservoir. No physical sensor validation."
+};
+const RDT=1/120,RM=40,RS=8,lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+class ResearchTwin extends BaseTwin{
+ constructor({size=9,mode='event',faults=[],seed=881,start,target,drag=1.6,noise=.009}={}){
+  super({size,mode:'adaptive',start,target,drag});
+  this.policy=mode;
+  if(!['learned','event','residual','excursion','oracle','blind'].includes(mode))throw Error('invalid policy');
+  this.seed=seed;this.rand=D.rng(seed);this.noise=noise;
+  this.actual=new Map();this.diagnosed=new Set();this.diagnoses=[];this.audit=[];this.trueFaultStart=new Map();
+  this.scanIndex=0;this.phase='Scan';this.nextScan=12;this.probeCount=0;this.controlTick=0;
+  this.gains=this.cells.map(()=>.76+this.rand()*.48);
+  this.sensors=this.cells.map((c,i)=>new D.Sensor({noise,bias:(this.rand()-.5)*.028,delay:1+Math.floor(this.rand()*4),seed:seed*173+i,initial:c.h}));
+  this.observed=this.cells.map(c=>c.h);this.risk=this.cells.map(()=>0);this.earliestScan=0;this.scanReason='Startup';
+  this.command=this.cells.map(()=>.5);this.encoders=this.cells.map(()=>new D.SpikeEncoder());this.residual=this.cells.map(()=>0);this.scanMeasurements=this.cells.map(()=>[]);
+  for(const fault of faults){if(typeof fault==='number')this.inject(fault,0);else this.inject(fault.id,fault.gain??0,fault.position);}
+  if(this.policy==='oracle'||this.policy==='blind'){this.phase='Transport';this.applyMap(this.policy==='oracle'?[...this.actual.keys()]:[]);}
+ }
+ inject(id,gain=0,position){
+  if(!this.cells[id]||!Number.isFinite(gain)||gain<0||gain>.2)throw Error('invalid injection');
+  if(position!==undefined){if(!Number.isFinite(position)||position<0||position>1||this.time!==0)throw Error('invalid initial position');this.cells[id].h=position;this.observed[id]=position;this.sensors[id].queue.fill(position);}
+  this.actual.set(id,gain);this.trueFaultStart.set(id,this.time);this.audit.push({time:this.time,kind:'injected',id,gain});
+  if(this.policy==='oracle')this.applyMap([...this.actual.keys()]);
+ }
+ toggle(id){
+  if(this.actual.has(id)){this.actual.delete(id);this.trueFaultStart.delete(id);this.audit.push({time:this.time,kind:'released',id});if(this.policy==='oracle')this.applyMap([...this.actual.keys()]);}
+  else this.inject(id,0);
+ }
+ clearFaults(){for(const id of [...this.actual.keys()])this.toggle(id);}
+ applyMap(ids){
+  this.diagnosed=new Set(ids);for(const c of this.cells)c.bad=this.diagnosed.has(c.id);
+  this.plan();
+ }
+ beginScan(reason='Manual'){
+  if(this.policy==='oracle'||this.policy==='blind')return;
+  this.phase='Scan';this.scanReason=reason;this.scanIndex=0;this.encoders=this.cells.map(()=>new D.SpikeEncoder());this.residual=this.cells.map(()=>0);this.scanMeasurements=this.cells.map(()=>[]);
+ }
+ finishScan(){
+  let ids=[],scores=[];
+  for(let i=0;i<this.cells.length;i++){
+   let p=D.probability(this.encoders[i].vector(),MODEL.weights);
+   const excursion=Math.abs(D.meanWindow(this.scanMeasurements[i],8,12)-D.meanWindow(this.scanMeasurements[i],26,30));
+   const flagged=this.policy==='residual'?this.residual[i]>=MODEL.residualThreshold:this.policy==='excursion'?1-excursion>=MODEL.excursionThreshold:p>=MODEL.threshold;
+   if(flagged)ids.push(i);
+   scores.push(p);
+  }
+  this.applyMap(ids);this.probeCount++;
+  this.diagnoses.push({time:this.time,reason:this.scanReason,predicted:ids.slice(),actual:[...this.actual.keys()].sort((a,b)=>a-b),scores});
+  for(const id of ids)this.audit.push({time:this.time,kind:'diagnosed',id,score:scores[id]});
+  this.phase='Transport';this.nextScan=this.time+(this.policy==='event'?26:12);this.earliestScan=this.time+3;this.risk.fill(0);
+ }
+ // Inverse gradient allocation. Only inferred stuck pins use sensor-derived
+ // heights; actual injection state is not available to the controller.
+ allocate(gx,gy){
+  let w=0,wx=0,wy=0,terms=[];
+  for(const c of this.cells){let dx=c.x-this.x,dy=c.y-this.y,d=dx*dx+dy*dy;
+   let a=d<=12?Math.exp(-d/.85):0,ax=2*dx*a/.85,ay=2*dy*a/.85;
+   w+=a;wx+=ax;wy+=ay;terms.push({a,ax,ay,dx,dy,d});
+  }
+  for(const t of terms){t.x=(t.ax*w-t.a*wx)/(w*w);t.y=(t.ay*w-t.a*wy)/(w*w);}
+  let mag=Math.max(1,Math.hypot(gx,gy)/.32);gx/=mag;gy/=mag;
+  let h=terms.map((t,i)=>this.cells[i].bad?this.observed[i]:lim(.5+.48*Math.tanh((gx*t.dx+gy*t.dy)*1.9)*Math.exp(-t.d/12),.04,.96));
+  for(let iter=0;iter<30;iter++){
+   let x=0,y=0;for(let i=0;i<h.length;i++){x+=terms[i].x*h[i];y+=terms[i].y*h[i];}
+   let ex=x-gx,ey=y-gy;
+   if(Math.hypot(ex,ey)<.009)break;
+   for(let i=0;i<h.length;i++)if(!this.cells[i].bad)h[i]=lim(h[i]-.72*(terms[i].x*ex+terms[i].y*ey),.03,.97);
+  }
+  return h;
+ }
+ transportCommand(shape){
+  while(this.goals.length>1&&Math.hypot(this.x-this.goals[0][0],this.y-this.goals[0][1])<.4)this.goals.shift();
+  const [tx,ty]=this.goals[0]??[this.tx,this.ty];
+  let gx=.13*(this.x-tx)+.23*this.vx,gy=.13*(this.y-ty)+.23*this.vy;
+  if(this.routeState==='No path'){gx=.35*this.vx;gy=.35*this.vy;}
+  if(shape==='wave')return this.cells.map(c=>.5+.42*Math.cos(Math.hypot(c.x,c.y)*1.7-3*this.time));
+  if(shape==='calibration')return this.cells.map(c=>c.id===Math.floor(this.cells.length/2)?.5+.42*Math.sin(this.time*1.4):.5);
+  return this.allocate(gx,gy);
+ }
+ updateActuators(shape){
+  if(this.phase==='Transport'&&shape==='transport'&&this.policy!=='oracle'&&this.policy!=='blind'){
+   if(this.time>=this.nextScan)this.beginScan('Periodic audit');
+   else if(this.policy==='event'&&this.time>=this.earliestScan&&this.risk.some((v,id)=>v>.12&&!this.diagnosed.has(id)))this.beginScan('Tracking residual');
+  }
+  const scanning=this.phase==='Scan';
+  if(scanning)this.command.fill(D.probe(this.scanIndex));else this.command=this.transportCommand(shape);
+  for(const c of this.cells){
+   const i=c.id,old=c.h,target=this.command[i];
+   // This is the virtual plant boundary; the actual fault is used only here
+   // (plus oracle experiment and outcome reporting), never in learned allocation.
+   c.h=D.actuator(c.h,target,this.actual.get(i)??this.gains[i],D.DIAG_DT);
+   this.observed[i]=this.sensors[i].read(c.h);
+   if(!scanning)this.risk[i]=.95*this.risk[i]+.05*Math.abs(target-this.observed[i]);
+   c.flash=Math.min(1,Math.abs(c.h-old)*55);this.travel+=Math.abs(c.h-old)*RS;
+   if(scanning){this.encoders[i].step(target,this.observed[i]);this.spikes+=this.encoders[i].last.reduce((a,b)=>a+b,0);this.scanMeasurements[i].push(this.observed[i]);this.residual[i]+=Math.abs(target-this.observed[i])/D.SCAN_SAMPLES;}
+  }
+  if(scanning&&++this.scanIndex===D.SCAN_SAMPLES)this.finishScan();
+ }
+ tick(shape='transport'){
+  this.steps++;this.time+=RDT;
+  if(this.steps%4===0)this.updateActuators(shape);
+  if(shape==='transport'){
+   const {gx,gy}=this.field(this.x,this.y),gain=9.81/(RM/1000)*5/7*RS/RM;
+   this.vx+=RDT*(-gain*gx-this.drag*this.vx);this.vy+=RDT*(-gain*gy-this.drag*this.vy);
+   const nx=this.x+RDT*this.vx,ny=this.y+RDT*this.vy,x=lim(nx,-this.r,this.r),y=lim(ny,-this.r,this.r);
+   this.distance+=Math.hypot(x-this.x,y-this.y)*RM;this.x=x;this.y=y;
+   if(x!==nx)this.vx=0;if(y!==ny)this.vy=0;
+   this.faultExposure+=[...this.actual].some(([id])=>Math.hypot(x-this.cells[id].x,y-this.cells[id].y)<1)?RDT:0;
+   this.hold=this.error<.22&&this.speed<.15?this.hold+RDT:0;
+   if(this.hold>=.5&&this.arrived===null)this.arrived=this.time;
+   if(this.steps%12===0){
+    this.trace.push([x,y]);if(this.trace.length>240)this.trace.shift();
+    this.samples.push([this.time,this.error*RM,this.speed*RM,this.spikes,this.travel,this.faultExposure,this.tx,this.ty,[...this.diagnosed].join('|')]);
+    if(this.samples.length>7200)this.samples.shift();
+   }
+  }
+ }
+}
+if(typeof module!=='undefined')module.exports={ResearchTwin,MODEL};
+
+</script><script>
+'use strict';
+// Synthetic raster camera: RGB data is the only input to the detector.
+// Units are cell pitches and simulation seconds, not real-world measurements.
+const VC_SIZE=80,VC_DT=.05;
+const vclamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function vcRng(seed){let s=seed>>>0;return()=>{s=(1664525*s+1013904223)>>>0;return s/4294967296;};}
+function calibrate(points){
+ const [p,q,r]=points;
+ const dx=q.x-p.x,dy=q.y-p.y,ex=r.x-p.x,ey=r.y-p.y,det=dx*ey-dy*ex;
+ if(Math.abs(det)<1e-9)throw Error('degenerate calibration');
+ const a=((q.u-p.u)*ey-(r.u-p.u)*dy)/det,b=(dx*(r.u-p.u)-ex*(q.u-p.u))/det;
+ const c=((q.v-p.v)*ey-(r.v-p.v)*dy)/det,d=(dx*(r.v-p.v)-ex*(q.v-p.v))/det;
+ const u0=p.u-a*p.x-b*p.y,v0=p.v-c*p.x-d*p.y,inv=a*d-b*c;
+ if(Math.abs(inv)<1e-9)throw Error('singular camera');
+ return {project:(x,y)=>[u0+a*x+b*y,v0+c*x+d*y],unproject:(u,v)=>[(d*(u-u0)-b*(v-v0))/inv,(-c*(u-u0)+a*(v-v0))/inv]};
+}
+class RasterCamera{
+ constructor(seed=41){
+  this.random=vcRng(seed);this.size=VC_SIZE;this.frame=null;this.seq=0;
+  const a=8.3,b=.37,c=-.28,d=8.05,u0=39.5,v0=39.5;
+  this.project=(x,y)=>[u0+a*x+b*y,v0+c*x+d*y];
+  this.calibrationPoints=[[-4,-4],[4,-4],[-4,4]].map(([x,y])=>{const [u,v]=this.project(x,y);return{x,y,u,v};});
+  this.calibration=calibrate(this.calibrationPoints);
+  this.base=new Uint8ClampedArray(this.size*this.size*4);
+  for(let y=0;y<this.size;y++)for(let x=0;x<this.size;x++){const i=4*(y*this.size+x),g=(x%8===0||y%8===0)?48:27;this.base.set([g,g+14,g+20,255],i);}
+ }
+ capture(x,y,time,{hidden=false,clutter=false,dim=false}={}){
+  const data=this.base.slice(),n=this.size,rand=this.random;
+  const disc=(u,v,r,color)=>{for(let j=Math.max(0,Math.floor(v-r));j<=Math.min(n-1,Math.ceil(v+r));j++)for(let i=Math.max(0,Math.floor(u-r));i<=Math.min(n-1,Math.ceil(u+r));i++){if((i-u)**2+(j-v)**2<=r*r)data.set(color,4*(j*n+i));}};
+  // Random pixel noise and red speckles; dimming preserves the target chromaticity.
+  for(let k=0;k<90;k++){const idx=4*Math.floor(rand()*n*n);data.set([Math.floor(rand()*256),Math.floor(rand()*.6),Math.floor(rand()*.6),255],idx);}
+  const [u,v]=this.project(x,y);
+  if(!hidden)disc(u+(rand()-.5)*.6,v+(rand()-.5)*.6,2.9,dim?[132,33,26,255]:[235,67,38,255]);
+  if(clutter){disc(13,15,1.15,[250,36,20,255]);disc(65,63,1.2,[230,40,20,255]);}
+  this.frame={data,width:n,height:n,captureTime:time,seq:++this.seq};return this.frame;
+ }
+}
+// 4-connected components; isolated red pixels and small distractors rejected.
+// Two plausible blobs are ambiguous: abstain instead of choosing a target.
+function detect(frame){
+ const {width:w,height:h,data}=frame,mask=new Uint8Array(w*h);
+ if(data.length!==w*h*4)throw Error('invalid image');
+ for(let i=0;i<mask.length;i++){const j=i*4;mask[i]=data[j]>=100&&data[j]>1.65*data[j+1]&&data[j]>1.65*data[j+2]?1:0;}
+ const candidates=[];
+ for(let i=0;i<mask.length;i++)if(mask[i]){
+  const queue=[i];mask[i]=0;let sx=0,sy=0;
+  for(let k=0;k<queue.length;k++){const p=queue[k],x=p%w,y=Math.floor(p/w);sx+=x;sy+=y;
+   for(const q of [x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1])if(q>=0&&mask[q]){mask[q]=0;queue.push(q);}
+  }
+  if(queue.length>=14&&queue.length<=47)candidates.push({u:sx/queue.length,v:sy/queue.length,area:queue.length});
+ }
+ return candidates.length===1?candidates[0]:null;
+}
+class PoseFilter{
+ constructor(mode='filtered'){this.mode=mode;this.last=null;this.rejected=0;}
+ observe(x,y,t){
+  if(![x,y,t].every(Number.isFinite))return false;
+  if(!this.last){this.last={x,y,vx:0,vy:0,t};return true;}
+  const p=this.last,dt=t-p.t;if(dt<=0)return false;
+  if(dt>.65){this.last={x,y,vx:0,vy:0,t};return true;}
+  const px=p.x+p.vx*dt,py=p.y+p.vy*dt,ex=x-px,ey=y-py;
+  if(Math.hypot(ex,ey)>.9){this.rejected++;return false;}
+  const alpha=this.mode==='raw'?1:.7,beta=this.mode==='raw'?1:.30;
+  this.last={x:px+alpha*ex,y:py+alpha*ey,vx:vclamp(p.vx+beta*ex/dt,-3,3),vy:vclamp(p.vy+beta*ey/dt,-3,3),t};return true;
+ }
+ at(t){
+  if(!this.last)return null;const p=this.last,age=t-p.t;
+  if(age<0||age>.45)return null;
+  const dt=this.mode==='raw'?0:age;
+  return {x:vclamp(p.x+p.vx*dt,-4,4),y:vclamp(p.y+p.vy*dt,-4,4),vx:p.vx,vy:p.vy,age};
+ }
+}
+if(typeof module!=='undefined')module.exports={RasterCamera,PoseFilter,detect,calibrate};
+
+</script><script>
+'use strict';
+const VisionBase=typeof module!=='undefined'?require('../intelligence/research-twin').ResearchTwin:ResearchTwin;
+const VCam=typeof module!=='undefined'?require('./camera'):{RasterCamera,PoseFilter,detect};
+const VParent=typeof module!=='undefined'?require('../twin/model').Twin:Twin;
+class VisionTwin extends VisionBase{
+ constructor({vision='filtered',condition='clear',cameraSeed=77,...opts}={}){
+  super(opts);
+  if(!['filtered','raw','ideal'].includes(vision)||!['clear','latency','occluded'].includes(condition))throw Error('invalid vision config');
+  this.vision=vision;this.condition=condition;this.camera=new VCam.RasterCamera(cameraSeed);this.filter=new VCam.PoseFilter(vision);
+  this.queue=[];this.nextFrame=0;this.lastReceived=null;this.measurement=null;this.manualOcclusion=false;this.stale=false;
+  this.frames=0;this.validFrames=0;this.guardTime=0;this.trackSum=0;this.trackN=0;this.trackMax=0;this.history=[];this.replans=0;
+  this.plan();
+ }
+ pose(){
+  if(this.vision==='ideal')return{x:this.x,y:this.y,vx:this.vx,vy:this.vy,age:0};
+  return this.filter?.at(this.time)??null;
+ }
+ plan(){
+  // Base constructor calls plan before the camera exists. Never initialize from truth.
+  const p=this.pose();if(!p){this.goals=[];this.routeState='Awaiting vision';return;}
+  const planner={x:p.x,y:p.y,tx:this.tx,ty:this.ty,r:this.r,mode:this.mode,cells:this.cells,faultDistance:VParent.prototype.faultDistance};
+  VParent.prototype.plan.call(planner);this.goals=planner.goals;this.routeState=planner.routeState;this.replans=(this.replans??0)+1;
+ }
+ allocate(gx,gy){
+  // Parent inverse allocator sees the estimated pose on a transient controller object.
+  // Plant state is never overwritten and no controller receives injected fault IDs.
+  const p=this.pose();if(!p)return this.cells.map(()=>.5);
+  const controller={x:p.x,y:p.y,cells:this.cells,observed:this.observed};
+  return VisionBase.prototype.allocate.call(controller,gx,gy);
+ }
+ transportCommand(){
+  const p=this.pose();if(!p)return this.cells.map(()=>.5);
+  while(this.goals.length>1&&Math.hypot(p.x-this.goals[0][0],p.y-this.goals[0][1])<.4)this.goals.shift();
+  const [tx,ty]=this.goals[0]??[this.tx,this.ty];
+  let gx=.07*(p.x-tx)+.12*p.vx,gy=.07*(p.y-ty)+.12*p.vy;
+  if(this.routeState==='No path'){gx=.35*p.vx;gy=.35*p.vy;}
+  return this.allocate(gx,gy);
+ }
+ cameraStep(){
+  if(this.time+1e-8>=this.nextFrame){
+   const hidden=this.manualOcclusion||(this.condition==='occluded'&&((this.time>=5&&this.time<6.5)||(this.time>=16&&this.time<18)));
+   const f=this.camera.capture(this.x,this.y,this.time,{hidden,clutter:this.condition!=='clear',dim:this.condition==='occluded'});
+   const delay=this.condition==='clear'?.06:this.condition==='latency'?.18:.12;
+   this.queue.push({f,arrival:this.time+delay});this.nextFrame+=.05;this.frames++;
+  }
+  while(this.queue.length&&this.queue[0].arrival<=this.time+1e-8){
+   const {f}=this.queue.shift();this.lastReceived=f;
+   const d=VCam.detect(f);this.measurement=d;
+   if(d){const [x,y]=this.camera.calibration.unproject(d.u,d.v);if(this.filter.observe(x,y,f.captureTime))this.validFrames++;}
+  }
+  const p=this.pose(),lost=!p;
+  if(lost){this.guardTime+=1/120;if(!this.stale){this.stale=true;this.routeState='Vision hold';if(this.phase==='Scan')this.beginScan('Reacquired vision');}}
+  else if(this.stale||this.routeState==='Awaiting vision'){this.stale=false;this.plan();}
+  if(p&&this.vision!=='ideal'){const e=Math.hypot(p.x-this.x,p.y-this.y)*40;this.trackSum+=e;this.trackN++;this.trackMax=Math.max(this.trackMax,e);}
+ }
+ updateActuators(shape){
+  if(!this.pose()){
+   // Stop differential transport/probing and request neutral height in the simulated plant.
+   // This does not guarantee that the ball stops, particularly with jammed cells.
+   this.command.fill(.5);
+   for(const c of this.cells){const i=c.id,old=c.h;c.h=VD.actuator(c.h,.5,this.actual.get(i)??this.gains[i],VD.DIAG_DT);this.observed[i]=this.sensors[i].read(c.h);c.flash=Math.min(1,Math.abs(c.h-old)*55);this.travel+=Math.abs(c.h-old)*8;}
+   return;
+  }
+  super.updateActuators(shape);
+ }
+ tick(){
+  this.cameraStep();super.tick();
+  if(this.steps%12===0){const p=this.pose();this.history.push([this.time,this.x,this.y,p?.x??'',p?.y??'',p?Math.hypot(p.x-this.x,p.y-this.y)*40:'',p?.age??'',this.error*40,this.stale?1:0,this.diagnosed.size]);if(this.history.length>7200)this.history.shift();}
+ }
+}
+const VD=typeof module!=='undefined'?require('../intelligence/diagnosis'):{actuator,DIAG_DT};
+if(typeof module!=='undefined')module.exports={VisionTwin};
+
+</script><script>
+'use strict';
+// Small WebGL renderer with true perspective, depth testing, directional lighting,
+// procedural brushed metal, orbit camera and geometry derived from the CAD study.
+const V={
+ sub:(a,b)=>a.map((v,i)=>v-b[i]),dot:(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+ norm:a=>{let l=Math.hypot(...a)||1;return a.map(v=>v/l)}
+};
+function multiply(a,b){let c=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)c[i*4+j]+=a[k*4+j]*b[i*4+k];return c;}
+function camera(eye,aspect){
+ const z=V.norm(eye),x=V.norm(V.cross([0,1,0],z)),y=V.cross(z,x);
+ const view=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,eye),-V.dot(y,eye),-V.dot(z,eye),1];
+ const f=1/Math.tan(.46),near=.05,far=300;
+ return multiply([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0],view);
+}
+const C={
+ teal:[.12,.61,.59],silver:[.54,.65,.68], dark:[.09,.14,.19],blue:[.10,.24,.40],
+ black:[.06,.09,.12],ivory:[.76,.78,.73],gold:[.93,.58,.20],fault:[.82,.19,.20],
+ cyan:[.13,.94,.82],wire:[.15,.33,.33],floor:[.11,.15,.19],white:[.90,.96,1]
+};
+class Mesh {
+ constructor(){this.a=[];}
+ triangle(a,b,c,n,color,m=0){for(let p of [a,b,c])this.a.push(...p,...n,...color,m);}
+ quad(a,b,c,d,color,m=0){let n=V.norm(V.cross(V.sub(b,a),V.sub(c,a)));this.triangle(a,b,c,n,color,m);this.triangle(a,c,d,n,color,m);}
+ box(x,y,z,w,h,d,c,m=.15){
+  const a=[x-w/2,y-h/2,z-d/2],b=[x+w/2,y-h/2,z-d/2],e=[x-w/2,y+h/2,z-d/2],f=[x+w/2,y+h/2,z-d/2],
+  g=[x-w/2,y+h/2,z+d/2],j=[x+w/2,y+h/2,z+d/2],k=[x-w/2,y-h/2,z+d/2],l=[x+w/2,y-h/2,z+d/2];
+  this.quad(e,g,j,f,c,m);this.quad(a,b,l,k,c,m);this.quad(k,l,j,g,c,m);this.quad(b,a,e,f,c,m);this.quad(a,k,g,e,c,m);this.quad(l,b,f,j,c,m);
+ }
+ rod(a,b,r,color,m=.5,segments=10){
+  const u=V.norm(V.sub(b,a)),p=V.norm(V.cross(u,Math.abs(u[1])>.95?[1,0,0]:[0,1,0])),q=V.cross(u,p);
+  function pt(origin,t){return origin.map((v,i)=>v+r*(p[i]*Math.cos(t)+q[i]*Math.sin(t)));}
+  for(let i=0;i<segments;i++){let t=i*2*Math.PI/segments,s=(i+1)*2*Math.PI/segments,A=pt(a,t),B=pt(a,s),D=pt(b,t),E=pt(b,s);
+   this.quad(A,B,E,D,color,m);this.triangle(a,B,A,u.map(v=>-v),color,m);this.triangle(b,D,E,u,color,m);}
+ }
+ sphere(x,y,z,r,c){
+  let p=(u,v)=>[Math.sin(u)*Math.cos(v),Math.cos(u),Math.sin(u)*Math.sin(v)];
+  let put=n=>this.a.push(x+r*n[0],y+r*n[1],z+r*n[2],...n,...c,.65);
+  for(let i=0;i<16;i++)for(let j=0;j<28;j++){
+   let u=i*Math.PI/16,v=2*j*Math.PI/28,U=(i+1)*Math.PI/16,W=2*(j+1)*Math.PI/28;
+   for(let n of [p(u,v),p(U,v),p(U,W),p(u,v),p(U,W),p(u,W)])put(n);
+  }
+ }
+ ring(x,y,z,r,color,width=.022){for(let i=0;i<48;i++){let a=i*Math.PI/24,b=(i+1)*Math.PI/24;
+   const p=(t,s)=>[x+s*Math.cos(t),y,z+s*Math.sin(t)];
+   this.quad(p(a,r-width),p(b,r-width),p(b,r),p(a,r),color,.1);}
+ }
+}
+class Renderer {
+ constructor(canvas){
+  this.canvas=canvas;let gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false});
+  if(!gl)throw Error('WebGL is unavailable');
+  function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+  const vs=`attribute vec3 pos,nor,col; attribute float metal;uniform mat4 vp;
+ varying vec3 p,n,c;varying float m;void main(){p=pos;n=nor;c=col;m=metal;gl_Position=vp*vec4(pos,1.);}`;
+  const fs=`precision mediump float;
+ varying vec3 p,n,c;varying float m;uniform vec3 eye;
+ void main(){vec3 N=normalize(n);vec3 L=normalize(vec3(-.55,1.,.38));vec3 B=normalize(vec3(.8,.45,-.8));vec3 H=normalize(L+normalize(eye-p));
+ float d=max(dot(N,L),0.);float b=max(dot(N,B),0.);
+ float s=pow(max(dot(N,H),0.),mix(28.,84.,min(m,1.)));
+ vec3 base=c;if(m>1.5){vec2 g=abs(fract(p.xz+.5)-.5);float line=step(.47,max(g.x,g.y));base=mix(base,vec3(.22,.30,.34),line*.4);}
+ vec3 color=base*(.45+.62*d+.18*b)+vec3(1.,.96,.87)*s*(.18+.6*min(m,1.));
+ float fog=smoothstep(14.,60.,length(eye-p));gl_FragColor=vec4(mix(color,vec3(.065,.095,.125),fog*.65),1.);}`;
+  let pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));this.pr=pr;
+  gl.useProgram(pr);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
+  for(let [name,n,off] of [['pos',3,0],['nor',3,12],['col',3,24],['metal',1,36]]){
+   let i=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,off);}
+  this.vpLoc=gl.getUniformLocation(pr,'vp');this.eyeLoc=gl.getUniformLocation(pr,'eye');
+  this.yaw=.70;this.pitch=.68;this.zoom=1;this.hits=[];
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(.055,.083,.112,1);
+ }
+ draw(t,shape,view='assembled',grid=true){
+  const gl=this.gl,canvas=this.canvas,ratio=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  const side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
+  const eye=[Math.sin(this.yaw)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.yaw)*Math.cos(this.pitch)*dist];
+  this.vp=camera(eye,w/h);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
+  const m=new Mesh(),Y=mm=>mm/40-.92;
+  m.box(0,Y(-3),0,120,.02,120,C.floor,grid?2:0);
+  m.box(0,Y(1.5),0,side,3/40,side,C.dark,.5);
+  // Rail frame and supporting posts.
+  for(let i of [-1,1]){m.box(i*(side/2-.07),Y(25),0,.14,1.1,side,C.dark,.4);
+   for(let j of [-1,1]){m.rod([i*(side/2-.12),Y(3),j*(side/2-.12)],[i*(side/2-.12),Y(50),j*(side/2-.12)],.075,C.silver,.72);
+    m.rod([i*(side/2-.12),Y(50),j*(side/2-.12)],[i*(side/2-.12),Y(52),j*(side/2-.12)],.055,C.ivory,.7);}}
+  if(view==='assembled'||view==='signals'){
+   // Horizontal guide bars between tiles with openings represented by gaps.
+   for(let k=0;k<=t.size;k++){let z=k-t.size/2;m.box(0,Y(54.5),z,side,.225,.08,C.silver,.45);m.box(z,Y(54.5),0,.08,.225,side,C.silver,.45);}
+  }
+  this.hits=[];
+  for(const c of t.cells){
+   let x=c.x,z=c.y,a=linkage(c.h),lift=view==='exploded'?.85:0,top=Y(a.pivotZ+32)+lift;
+   let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):C.teal.map(v=>v*(.78+.3*c.h));
+   // Generic servo block, shaft, crank and exact 20 mm linkage.
+   m.box(x-.1375,Y(16),z+.25,.575,.65,.30,C.blue,.32);
+   m.box(x-.138,Y(6),z+.25,.67,.09,.36,C.black,.22);
+   m.rod([x-.2,Y(21),z+.1],[x-.2,Y(21),z-.12],.075,C.silver,.7);
+   m.rod([x-.2,Y(21),z-.02],[x+a.x/40,Y(a.tipZ),z-.02],.044,C.ivory,.1);
+   m.rod([x+a.x/40,Y(a.tipZ),z-.09],[x,Y(a.pivotZ),z-.09],.033,C.silver,.72);
+   m.rod([x,Y(a.pivotZ),z-.13],[x,Y(a.pivotZ),z+.04],.035,C.gold,.6);
+   m.box(x,Y(a.pivotZ+12.5),z,.175,31/40,.175,C.silver,.72);
+   if(view==='exploded')m.rod([x,Y(a.pivotZ+27),z],[x,top-.10,z],.009,C.wire,0);
+   m.box(x,top-.055,z,.90,.11,.90,cap,.38);
+   m.box(x,top-.013,z,.86,.026,.86,cap.map(v=>v*1.08),.33);
+   if(c.flash>.22&&view==='signals')m.box(x,top+.006,z,.10,.012,.10,C.cyan,.1);
+   if(c.bad)m.box(x,top+.008,z,.15,.016,.09,C.gold,.1);
+   this.hits.push({id:c.id,point:[x,top+.02,z]});
+  }
+  if(shape==='transport'&&view!=='exploded'){
+   const base=(x,z)=>Y(LOW+STROKE_MM*t.field(x,z).h+32);
+   m.ring(t.tx,base(t.tx,t.ty)+.08,t.ty,.36,C.white,.035);
+   let route=[[t.x,t.y],...t.goals];
+   if(view==='signals'||t.mode==='adaptive')for(let i=1;i<route.length;i++){
+    const [x,z]=route[i-1],[a,b]=route[i];let n=Math.ceil(hypot(a-x,b-z)*3);
+    for(let j=0;j<n;j++){let f=j/n,px=x+(a-x)*f,pz=z+(b-z)*f;m.ring(px,base(px,pz)+.11,pz,.055,C.cyan,.018);}
+   }
+   for(let i=Math.max(0,t.trace.length-75);i<t.trace.length;i+=2){let [x,z]=t.trace[i];m.ring(x,base(x,z)+.09,z,.045,C.gold,.018);}
+   const r=.41,by=base(t.x,t.y);
+   m.ring(t.x,by+.015,t.y,.37,C.black,.065);m.sphere(t.x,by+r,t.y,r,C.gold);
+  }
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.a),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,m.a.length/10);
+ }
+ pick(x,y){
+  let best=null,d=Infinity,M=this.vp;
+  if(!M)return null;
+  for(const c of this.hits){let [a,b,z]=c.point,w=M[3]*a+M[7]*b+M[11]*z+M[15];if(w<=0)continue;
+   let X=((M[0]*a+M[4]*b+M[8]*z+M[12])/w+1)*this.canvas.clientWidth/2,
+   Y=(1-(M[1]*a+M[5]*b+M[9]*z+M[13])/w)*this.canvas.clientHeight/2;
+   let e=hypot(X-x,Y-y);if(e<d){d=e;best=c.id;}}
+  return d<Math.max(14,this.canvas.clientWidth/16)?best:null;
+ }
+}
+
+</script><script>
+'use strict';
+const vSummary=[
+  {
+    "condition": "clear",
+    "vision": "ideal",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.7,
+    "mean_tracking_mm": null,
+    "mean_guard_s": 0,
+    "mean_travel_mm": 2171.02,
+    "mean_scans": 2
+  },
+  {
+    "condition": "clear",
+    "vision": "raw",
+    "n": 16,
+    "success": 0,
+    "mean_error_mm": 4.44,
+    "mean_tracking_mm": 1.68,
+    "mean_guard_s": 0.07,
+    "mean_travel_mm": 14977.32,
+    "mean_scans": 7
+  },
+  {
+    "condition": "clear",
+    "vision": "filtered",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.97,
+    "mean_tracking_mm": 1.55,
+    "mean_guard_s": 0.07,
+    "mean_travel_mm": 4849.34,
+    "mean_scans": 2
+  },
+  {
+    "condition": "latency",
+    "vision": "ideal",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.7,
+    "mean_tracking_mm": null,
+    "mean_guard_s": 0,
+    "mean_travel_mm": 2171.02,
+    "mean_scans": 2
+  },
+  {
+    "condition": "latency",
+    "vision": "raw",
+    "n": 16,
+    "success": 1,
+    "mean_error_mm": 4.84,
+    "mean_tracking_mm": 2.9,
+    "mean_guard_s": 0.18,
+    "mean_travel_mm": 14947.54,
+    "mean_scans": 7
+  },
+  {
+    "condition": "latency",
+    "vision": "filtered",
+    "n": 16,
+    "success": 12,
+    "mean_error_mm": 1.06,
+    "mean_tracking_mm": 2.73,
+    "mean_guard_s": 0.18,
+    "mean_travel_mm": 5441.62,
+    "mean_scans": 2.38
+  },
+  {
+    "condition": "occluded",
+    "vision": "ideal",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.7,
+    "mean_tracking_mm": null,
+    "mean_guard_s": 0,
+    "mean_travel_mm": 2171.02,
+    "mean_scans": 2
+  },
+  {
+    "condition": "occluded",
+    "vision": "raw",
+    "n": 16,
+    "success": 2,
+    "mean_error_mm": 6.14,
+    "mean_tracking_mm": 2.27,
+    "mean_guard_s": 3.07,
+    "mean_travel_mm": 14152.12,
+    "mean_scans": 6.56
+  },
+  {
+    "condition": "occluded",
+    "vision": "filtered",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 1.18,
+    "mean_tracking_mm": 2.12,
+    "mean_guard_s": 3.07,
+    "mean_travel_mm": 4989.34,
+    "mean_scans": 2.25
+  }
+],vCsv="case,condition,scenario,vision,settled,error_mm,mean_tracking_mm,max_tracking_mm,guard_s,received_frames,accepted_frames,travel_mm,scans,final_detected,settle_s\n0,clear,healthy,ideal,true,0,,,0,959,959,2136.33,2,0,9.7\n0,clear,healthy,raw,false,12.991,1.643,13.003,0.067,959,959,17159.74,9,0,15.925\n0,clear,healthy,filtered,true,0.23,1.526,7.747,0.067,959,959,4957.55,2,0,10.183\n0,clear,mixed,ideal,true,0.832,,,0,959,959,2195.2,2,3,24.125\n0,clear,mixed,raw,false,4.891,1.7,7.825,0.067,959,959,15535.6,8,3,23.567\n0,clear,mixed,filtered,true,0.568,1.536,5.972,0.067,959,959,4692.98,2,3,23.075\n0,latency,healthy,ideal,true,0,,,0,957,957,2136.33,2,0,9.7\n0,latency,healthy,raw,false,9.815,2.71,29.041,0.183,957,957,17096.51,9,0,8.458\n0,latency,healthy,filtered,true,1.341,2.552,15.003,0.183,957,957,5202.94,2,0,13.55\n0,latency,mixed,ideal,true,0.832,,,0,957,957,2195.2,2,3,24.125\n0,latency,mixed,raw,false,9.076,3.171,20.654,0.183,957,957,15002.88,8,3,32.092\n0,latency,mixed,filtered,false,1.871,2.868,11.185,0.183,957,957,5185.92,2,3,22.883\n0,occluded,healthy,ideal,true,0,,,0,958,888,2136.33,2,0,9.7\n0,occluded,healthy,raw,false,3.372,2.131,20.193,3.067,958,888,14951.55,7,0,14.417\n0,occluded,healthy,filtered,true,1.12,2.043,10.752,3.067,958,888,4877.85,2,0,10.733\n0,occluded,mixed,ideal,true,0.832,,,0,958,888,2195.2,2,3,24.125\n0,occluded,mixed,raw,false,2.139,2.244,10.832,3.067,958,888,12963.64,6,3,38.575\n0,occluded,mixed,filtered,true,1.21,2.144,10.177,3.067,958,888,5694.76,3,3,29.183\n1,clear,healthy,ideal,true,0,,,0,959,959,2142.79,2,0,9.783\n1,clear,healthy,raw,false,2.95,1.635,12.508,0.067,959,959,15527.06,7,0,9.783\n1,clear,healthy,filtered,true,1.01,1.639,6.341,0.067,959,959,5135.26,2,0,10.017\n1,clear,mixed,ideal,true,0.005,,,0,959,959,2212.45,2,3,26.075\n1,clear,mixed,raw,false,3,1.733,7.729,0.067,959,959,14968.79,8,3,34.583\n1,clear,mixed,filtered,true,0.823,1.605,5.057,0.067,959,959,4791.87,2,3,25.042\n1,latency,healthy,ideal,true,0,,,0,957,957,2142.79,2,0,9.783\n1,latency,healthy,raw,false,3.418,2.575,28.082,0.183,957,957,15292,7,0,12.575\n1,latency,healthy,filtered,true,0.28,2.609,18.277,0.183,957,957,5288.02,2,0,10.625\n1,latency,mixed,ideal,true,0.005,,,0,957,957,2212.45,2,3,26.075\n1,latency,mixed,raw,false,3.419,3.201,19.779,0.183,957,957,14088.94,7,3,36.417\n1,latency,mixed,filtered,true,0.764,3.001,14.48,0.183,957,957,6772.43,4,3,29.958\n1,occluded,healthy,ideal,true,0,,,0,958,888,2142.79,2,0,9.783\n1,occluded,healthy,raw,false,5.128,2.133,20.168,3.067,958,888,14704.89,7,0,15.1\n1,occluded,healthy,filtered,true,0.582,2.19,12.022,3.067,958,888,4950.74,2,0,10.433\n1,occluded,mixed,ideal,true,0.005,,,0,958,888,2212.45,2,3,26.075\n1,occluded,mixed,raw,false,6.345,2.408,11.459,3.067,958,888,13528.53,7,3,40.775\n1,occluded,mixed,filtered,true,0.721,2.279,10.03,3.067,958,888,4774.76,2,3,26.4\n2,clear,healthy,ideal,true,0,,,0,959,959,2141.02,2,0,9.883\n2,clear,healthy,raw,false,6.803,1.66,12.508,0.067,959,959,16880.95,8,0,10.992\n2,clear,healthy,filtered,true,0.451,1.539,6.823,0.067,959,959,5100.84,2,0,10.342\n2,clear,mixed,ideal,true,0.008,,,0,959,959,2183.4,2,3,25.092\n2,clear,mixed,raw,false,2.712,1.759,7.715,0.067,959,959,13700.94,6,3,31.875\n2,clear,mixed,filtered,true,0.522,1.584,4.536,0.067,959,959,4750.04,2,3,25.983\n2,latency,healthy,ideal,true,0,,,0,957,957,2141.02,2,0,9.883\n2,latency,healthy,raw,false,1.675,2.66,26.646,0.183,957,957,15859.08,7,0,15.567\n2,latency,healthy,filtered,true,0.281,2.617,17.335,0.183,957,957,5299.65,2,0,10.683\n2,latency,mixed,ideal,true,0.008,,,0,957,957,2183.4,2,3,25.092\n2,latency,mixed,raw,false,9.913,3.208,20.609,0.183,957,957,14995.87,8,3,28.567\n2,latency,mixed,filtered,false,1.267,2.969,14.631,0.183,957,957,5962.09,3,3,26.267\n2,occluded,healthy,ideal,true,0,,,0,958,888,2141.02,2,0,9.883\n2,occluded,healthy,raw,false,5.958,2.136,19.197,3.067,958,888,13993.72,5,0,11.65\n2,occluded,healthy,filtered,true,0.555,2.055,10.221,3.067,958,888,4909.52,2,0,11.158\n2,occluded,mixed,ideal,true,0.008,,,0,958,888,2183.4,2,3,25.092\n2,occluded,mixed,raw,true,6.189,2.475,13.018,3.067,958,888,13997.65,7,3,40.442\n2,occluded,mixed,filtered,true,0.377,2.232,12.959,3.067,958,888,4616.9,2,3,30.942\n3,clear,healthy,ideal,true,0,,,0,959,959,2143.67,2,0,9.942\n3,clear,healthy,raw,false,2.287,1.637,13.923,0.067,959,959,15353.9,7,0,10.333\n3,clear,healthy,filtered,true,0.193,1.475,6.337,0.067,959,959,4918.85,2,0,10.592\n3,clear,mixed,ideal,true,0.009,,,0,959,959,2191.14,2,3,24.35\n3,clear,mixed,raw,false,1.442,1.711,8.95,0.067,959,959,12716.95,5,3,35.15\n3,clear,mixed,filtered,true,0.163,1.518,5.052,0.067,959,959,4687.99,2,3,24.533\n3,latency,healthy,ideal,true,0,,,0,957,957,2143.67,2,0,9.942\n3,latency,healthy,raw,false,1.743,2.634,28.678,0.183,957,957,14763.72,6,0,14.392\n3,latency,healthy,filtered,true,0.701,2.519,16.414,0.183,957,957,5123.68,2,0,10.958\n3,latency,mixed,ideal,true,0.009,,,0,957,957,2191.14,2,3,24.35\n3,latency,mixed,raw,false,1.631,3.085,17.207,0.183,957,957,14249.96,7,3,33.183\n3,latency,mixed,filtered,true,0.593,2.887,12.433,0.183,957,957,5784.32,3,3,29.225\n3,occluded,healthy,ideal,true,0,,,0,958,888,2143.67,2,0,9.942\n3,occluded,healthy,raw,false,2.263,2.102,20.758,3.067,958,888,14077.31,6,0,14.175\n3,occluded,healthy,filtered,true,0.693,2.046,11.232,3.067,958,888,4794.94,2,0,11.6\n3,occluded,mixed,ideal,true,0.009,,,0,958,888,2191.14,2,3,24.35\n3,occluded,mixed,raw,true,3.13,2.438,34.032,3.067,958,888,13969.31,8,3,35.8\n3,occluded,mixed,filtered,true,0.905,2.195,12.241,3.067,958,888,5451.85,3,3,28.325\n4,clear,healthy,ideal,true,0,,,0,959,959,2136.14,2,0,10.058\n4,clear,healthy,raw,false,2.713,1.615,12.817,0.067,959,959,14492.41,6,0,11.875\n4,clear,healthy,filtered,true,0.658,1.43,7.366,0.067,959,959,4745.96,2,0,10.717\n4,clear,mixed,ideal,true,4.919,,,0,959,959,2182.05,2,3,24.45\n4,clear,mixed,raw,false,1.941,1.687,7.163,0.067,959,959,14014.84,7,3,33.15\n4,clear,mixed,filtered,true,2.013,1.612,6.725,0.067,959,959,4797.5,2,3,24.308\n4,latency,healthy,ideal,true,0,,,0,957,957,2136.14,2,0,10.058\n4,latency,healthy,raw,false,7.205,2.691,27.531,0.183,957,957,16736.89,9,0,10.4\n4,latency,healthy,filtered,true,0.822,2.481,15.469,0.183,957,957,4986.55,2,0,10.583\n4,latency,mixed,ideal,true,4.919,,,0,957,957,2182.05,2,3,24.45\n4,latency,mixed,raw,true,2.5,3.147,17.977,0.183,957,957,14381.52,7,3,47.7\n4,latency,mixed,filtered,true,1.975,2.799,10.73,0.183,957,957,5058.76,2,3,23.958\n4,occluded,healthy,ideal,true,0,,,0,958,888,2136.14,2,0,10.058\n4,occluded,healthy,raw,false,16.552,2.119,20.419,3.067,958,888,15027.77,6,0,13.083\n4,occluded,healthy,filtered,true,0.308,1.943,10.622,3.067,958,888,4671.77,2,0,11.75\n4,occluded,mixed,ideal,true,4.919,,,0,958,888,2182.05,2,3,24.45\n4,occluded,mixed,raw,false,11.762,2.508,11.936,3.067,958,888,14010.14,7,3,41.117\n4,occluded,mixed,filtered,true,3.407,2.114,8.5,3.067,958,888,5519.13,3,3,27.933\n5,clear,healthy,ideal,true,0,,,0,959,959,2149.61,2,0,10.142\n5,clear,healthy,raw,false,2.338,1.639,12.785,0.067,959,959,14949.82,6,0,14.075\n5,clear,healthy,filtered,true,1.179,1.664,6.094,0.067,959,959,5166.8,2,0,10.7\n5,clear,mixed,ideal,true,5.037,,,0,959,959,2223.51,2,3,27.225\n5,clear,mixed,raw,false,4.84,1.82,8.623,0.067,959,959,14596.19,7,3,43.65\n5,clear,mixed,filtered,true,5.488,1.552,4.982,0.067,959,959,4682.67,2,3,27\n5,latency,healthy,ideal,true,0,,,0,957,957,2149.61,2,0,10.142\n5,latency,healthy,raw,false,5.158,2.679,28.026,0.183,957,957,14432.27,5,0,12.533\n5,latency,healthy,filtered,false,0.182,2.62,14.602,0.183,957,957,5218.26,2,0,10.85\n5,latency,mixed,ideal,true,5.037,,,0,957,957,2223.51,2,3,27.225\n5,latency,mixed,raw,false,0.943,3.145,19.144,0.183,957,957,13714.52,6,3,39.308\n5,latency,mixed,filtered,false,3.679,3.105,11.372,0.183,957,957,5238.76,2,3,37.375\n5,occluded,healthy,ideal,true,0,,,0,958,888,2149.61,2,0,10.142\n5,occluded,healthy,raw,false,7.79,2.14,20.931,3.067,958,888,14888.22,6,0,17.208\n5,occluded,healthy,filtered,true,0.53,2.118,9.388,3.067,958,888,5024.59,2,0,11.3\n5,occluded,mixed,ideal,true,5.037,,,0,958,888,2223.51,2,3,27.225\n5,occluded,mixed,raw,false,2.481,2.511,14.088,3.067,958,888,14044.52,7,3,30.417\n5,occluded,mixed,filtered,true,4.32,2.227,8.086,3.067,958,888,4730,2,3,29.917\n6,clear,healthy,ideal,true,0,,,0,959,959,2146.56,2,0,10.217\n6,clear,healthy,raw,false,8.828,1.652,13.238,0.067,959,959,16303.97,8,0,17.567\n6,clear,healthy,filtered,true,0.494,1.585,5.761,0.067,959,959,5025.16,2,0,10.383\n6,clear,mixed,ideal,true,0.039,,,0,959,959,2201.6,2,3,26.542\n6,clear,mixed,raw,false,8.933,1.738,7.458,0.067,959,959,14352.35,7,3,35.592\n6,clear,mixed,filtered,true,0.433,1.56,6.099,0.067,959,959,4676.17,2,3,26.458\n6,latency,healthy,ideal,true,0,,,0,957,957,2146.56,2,0,10.217\n6,latency,healthy,raw,false,7.803,2.64,26.617,0.183,957,957,14297.9,5,0,10.817\n6,latency,healthy,filtered,true,1.072,2.581,13.401,0.183,957,957,5211.23,2,0,12.233\n6,latency,mixed,ideal,true,0.039,,,0,957,957,2201.6,2,3,26.542\n6,latency,mixed,raw,false,7.727,3.039,20.313,0.183,957,957,15054.07,8,3,31.042\n6,latency,mixed,filtered,true,1.538,2.93,14.247,0.183,957,957,5968.3,3,3,26.917\n6,occluded,healthy,ideal,true,0,,,0,958,888,2146.56,2,0,10.217\n6,occluded,healthy,raw,false,8.199,2.187,20.661,3.067,958,888,13659.29,5,0,12.025\n6,occluded,healthy,filtered,true,1.23,2.109,9.291,3.067,958,888,4941.82,2,0,11.192\n6,occluded,mixed,ideal,true,0.039,,,0,958,888,2201.6,2,3,26.542\n6,occluded,mixed,raw,false,4.968,2.383,14.091,3.067,958,888,13752.39,7,3,34.442\n6,occluded,mixed,filtered,true,1.212,2.183,10.358,3.067,958,888,4667.74,2,3,28.358\n7,clear,healthy,ideal,true,0,,,0,959,959,2151.18,2,0,10.308\n7,clear,healthy,raw,false,2.818,1.547,12.628,0.067,959,959,14818.55,6,0,12.65\n7,clear,healthy,filtered,true,0.418,1.419,6.715,0.067,959,959,4816.9,2,0,10.858\n7,clear,mixed,ideal,true,0.379,,,0,959,959,2199.7,2,3,26.4\n7,clear,mixed,raw,false,1.622,1.656,8.44,0.067,959,959,14265.13,7,3,31.708\n7,clear,mixed,filtered,true,0.86,1.542,6.409,0.067,959,959,4642.84,2,3,26.375\n7,latency,healthy,ideal,true,0,,,0,957,957,2151.18,2,0,10.308\n7,latency,healthy,raw,false,1.133,2.713,24.445,0.183,957,957,14348.77,5,0,10.85\n7,latency,healthy,filtered,true,0.428,2.457,15.2,0.183,957,957,5028.15,2,0,11.158\n7,latency,mixed,ideal,true,0.379,,,0,957,957,2199.7,2,3,26.4\n7,latency,mixed,raw,false,4.245,3.084,14.546,0.183,957,957,14845.72,8,3,39.392\n7,latency,mixed,filtered,true,0.156,2.672,14.349,0.183,957,957,5736.8,3,3,25.25\n7,occluded,healthy,ideal,true,0,,,0,958,888,2151.18,2,0,10.308\n7,occluded,healthy,raw,false,5.172,2.145,17.904,3.067,958,888,15083.86,7,0,13.875\n7,occluded,healthy,filtered,true,0.799,1.947,11.656,3.067,958,888,4782.03,2,0,11.983\n7,occluded,mixed,ideal,true,0.379,,,0,958,888,2199.7,2,3,26.4\n7,occluded,mixed,raw,false,6.786,2.338,13.356,3.067,958,888,13781.16,7,3,29.217\n7,occluded,mixed,filtered,true,0.886,2.069,8.722,3.067,958,888,5421.07,3,3,29.542\n";
+const $=id=>document.getElementById(id),vLabels={ideal:'Ideal pose',raw:'Raw centroid',filtered:'Predictive filter'};
+let twin,renderer,playing=true,view='assembled',autoFault=false,lastSeq=-1;
+const pixel=$('camera').getContext('2d'),plot=$('plot').getContext('2d');
+function fresh(){
+ const mixed=$('scenario').value==='mixed';
+ twin=new VisionTwin({vision:$('policy').value,condition:$('condition').value,mode:'event',faults:mixed?[{id:30,position:.15},{id:41,gain:.10,position:.7}]:[],seed:8101,cameraSeed:771});
+ autoFault=mixed;lastSeq=-1;pixel.clearRect(0,0,80,80);metrics();
+}
+try{renderer=new Renderer($('scene'));}catch(e){$('errorText').textContent=e.message;$('err').style.display='block';}
+$('policy').onchange=$('condition').onchange=$('scenario').onchange=$('reset').onclick=fresh;
+$('run').onclick=()=>{playing=!playing;metrics();};
+$('cover').onclick=()=>{twin.manualOcclusion=!twin.manualOcclusion;metrics();};
+$('jam').onclick=()=>{twin.toggle(40);metrics();};
+for(const b of $('views').querySelectorAll('button'))b.onclick=()=>{view=b.dataset.view;for(const q of $('views').querySelectorAll('button'))q.classList.toggle('on',q===b);};
+let down,canvas=$('scene');
+canvas.onpointerdown=e=>{if(!renderer)return;canvas.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,yaw:renderer.yaw,pitch:renderer.pitch};};
+canvas.onpointermove=e=>{if(down&&renderer){renderer.yaw=down.yaw+(e.clientX-down.x)*.009;renderer.pitch=clamp(down.pitch+(e.clientY-down.y)*.006,.16,1.45);}};
+canvas.onpointerup=e=>{if(down&&renderer&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){const id=renderer.pick(e.offsetX,e.offsetY);if(id!==null)twin.setTarget(twin.cells[id].x,twin.cells[id].y);}down=null;};
+canvas.onpointercancel=()=>down=null;
+canvas.addEventListener('wheel',e=>{if(renderer){e.preventDefault();renderer.zoom=clamp(renderer.zoom*Math.exp(e.deltaY*.001),.42,2.5);}},{passive:false});
+function download(name,csv){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+$('export').onclick=()=>download('nexus-v04-run.csv','time_s,true_x_pitch,true_y_pitch,estimate_x_pitch,estimate_y_pitch,tracking_error_mm,estimate_age_s,target_error_mm,guard,diagnosed\n'+twin.history.map(r=>r.join(',')).join('\n'));
+$('results').onclick=()=>download('nexus-v04-benchmark.csv',vCsv);
+$('bench').innerHTML=vSummary.map(r=>'<tr><td>'+r.condition+'</td><td>'+vLabels[r.vision]+'</td><td>'+r.success+'/'+r.n+'</td><td>'+r.mean_error_mm.toFixed(2)+' mm</td><td>'+(r.mean_tracking_mm===null?'N/A':r.mean_tracking_mm.toFixed(2)+' mm')+'</td><td>'+r.mean_guard_s.toFixed(2)+' s</td><td>'+r.mean_travel_mm.toFixed(1)+' mm</td></tr>').join('');
+function metrics(){
+ const p=twin.pose(),f=twin.lastReceived,d=twin.measurement;
+ $('status').textContent=!playing?'PAUSED':!p?'VISION HOLD · NEUTRAL':twin.vision==='ideal'?'IDEAL STATE REFERENCE':twin.phase==='Scan'?'TRACKING · PIN PROBE':'TRACKING · TRANSPORT';
+ $('status').classList.toggle('statehold',!p);$('run').textContent=playing?'Pause':'Run';$('cover').textContent=twin.manualOcclusion?'Uncover camera':'Cover camera';
+ $('simTime').textContent=twin.time.toFixed(2)+' s';$('error').textContent=(twin.error*40).toFixed(1);$('tracking').textContent=p&&twin.vision!=='ideal'?(Math.hypot(p.x-twin.x,p.y-twin.y)*40).toFixed(1):'—';
+ $('guard').textContent=twin.guardTime.toFixed(1);$('faults').textContent=twin.diagnosed.size+' / '+twin.actual.size;$('route').textContent=twin.routeState;
+ $('age').textContent=f?Math.round((twin.time-f.captureTime)*1000)+' ms':'—';$('frames').textContent=twin.validFrames+' / '+(twin.frames-twin.queue.length);
+ $('estimate').textContent=p?(p.x*40).toFixed(0)+', '+(p.y*40).toFixed(0)+' mm':'Unavailable';$('blob').textContent=d?d.area+' px':'No unique blob';
+ if(f&&f.seq!==lastSeq){pixel.putImageData(new ImageData(f.data,f.width,f.height),0,0);if(d){pixel.strokeStyle='#70e8cc';pixel.lineWidth=.7;pixel.strokeRect(d.u-4,d.v-4,8,8);}lastSeq=f.seq;}
+ plot.clearRect(0,0,540,230);plot.strokeStyle='#2c4555';for(const y of [15,65,115,165,215]){plot.beginPath();plot.moveTo(0,y);plot.lineTo(540,y);plot.stroke();}
+ const data=twin.history.slice(-120);
+ for(const [k,color] of [[1,'#ffc578'],[3,'#70e8cc']]){plot.strokeStyle=color;plot.lineWidth=2.5;plot.beginPath();let open=false;data.forEach((r,i)=>{if(r[k]===''){open=false;return;}const x=i*540/119,y=115-25*r[k];if(open)plot.lineTo(x,y);else plot.moveTo(x,y);open=true;});plot.stroke();}
+}
+fresh();let prev=performance.now(),acc=0,lastRender=-Infinity;
+function loop(now){acc+=Math.max(0,Math.min(.2,(now-prev)/1000));prev=now;while(acc>=DT){acc-=DT;if(playing){if(autoFault&&twin.time>=8){twin.inject(49,0);autoFault=false;}twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+</script></body></html>

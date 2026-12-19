@@ -1,0 +1,101 @@
+[
+  {
+    "condition": "clear",
+    "vision": "ideal",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.7,
+    "mean_tracking_mm": null,
+    "mean_guard_s": 0,
+    "mean_travel_mm": 2171.02,
+    "mean_scans": 2
+  },
+  {
+    "condition": "clear",
+    "vision": "raw",
+    "n": 16,
+    "success": 0,
+    "mean_error_mm": 4.44,
+    "mean_tracking_mm": 1.68,
+    "mean_guard_s": 0.07,
+    "mean_travel_mm": 14977.32,
+    "mean_scans": 7
+  },
+  {
+    "condition": "clear",
+    "vision": "filtered",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.97,
+    "mean_tracking_mm": 1.55,
+    "mean_guard_s": 0.07,
+    "mean_travel_mm": 4849.34,
+    "mean_scans": 2
+  },
+  {
+    "condition": "latency",
+    "vision": "ideal",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.7,
+    "mean_tracking_mm": null,
+    "mean_guard_s": 0,
+    "mean_travel_mm": 2171.02,
+    "mean_scans": 2
+  },
+  {
+    "condition": "latency",
+    "vision": "raw",
+    "n": 16,
+    "success": 1,
+    "mean_error_mm": 4.84,
+    "mean_tracking_mm": 2.9,
+    "mean_guard_s": 0.18,
+    "mean_travel_mm": 14947.54,
+    "mean_scans": 7
+  },
+  {
+    "condition": "latency",
+    "vision": "filtered",
+    "n": 16,
+    "success": 12,
+    "mean_error_mm": 1.06,
+    "mean_tracking_mm": 2.73,
+    "mean_guard_s": 0.18,
+    "mean_travel_mm": 5441.62,
+    "mean_scans": 2.38
+  },
+  {
+    "condition": "occluded",
+    "vision": "ideal",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 0.7,
+    "mean_tracking_mm": null,
+    "mean_guard_s": 0,
+    "mean_travel_mm": 2171.02,
+    "mean_scans": 2
+  },
+  {
+    "condition": "occluded",
+    "vision": "raw",
+    "n": 16,
+    "success": 2,
+    "mean_error_mm": 6.14,
+    "mean_tracking_mm": 2.27,
+    "mean_guard_s": 3.07,
+    "mean_travel_mm": 14152.12,
+    "mean_scans": 6.56
+  },
+  {
+    "condition": "occluded",
+    "vision": "filtered",
+    "n": 16,
+    "success": 16,
+    "mean_error_mm": 1.18,
+    "mean_tracking_mm": 2.12,
+    "mean_guard_s": 3.07,
+    "mean_travel_mm": 4989.34,
+    "mean_scans": 2.25
+  }
+]
