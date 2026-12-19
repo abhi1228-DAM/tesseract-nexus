@@ -1,0 +1,11 @@
+{
+  "trials": 30,
+  "frames": 240,
+  "calibration_pass": 30,
+  "visible_frames": 180,
+  "observed": 180,
+  "mean_error_mm": 0.215,
+  "max_error_mm": 0.475,
+  "hidden_rejected": 30,
+  "ambiguous_rejected": 29
+}

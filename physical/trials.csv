@@ -1,0 +1,241 @@
+case,sample,mode,cal_rms_mm,cal_pass,status,error_mm
+0,0,visible,0.5381,true,OBSERVED,0.2264
+0,1,visible,0.5381,true,OBSERVED,0.1554
+0,2,visible,0.5381,true,OBSERVED,0.2152
+0,3,visible,0.5381,true,OBSERVED,0.1286
+0,4,visible,0.5381,true,OBSERVED,0.3174
+0,5,visible,0.5381,true,OBSERVED,0.2022
+0,6,hidden,0.5381,true,NO MARKER,
+0,7,ambiguous,0.5381,true,AMBIGUOUS,
+1,0,visible,0.5771,true,OBSERVED,0.2386
+1,1,visible,0.5771,true,OBSERVED,0.3588
+1,2,visible,0.5771,true,OBSERVED,0.4058
+1,3,visible,0.5771,true,OBSERVED,0.2032
+1,4,visible,0.5771,true,OBSERVED,0.3394
+1,5,visible,0.5771,true,OBSERVED,0.2535
+1,6,hidden,0.5771,true,NO MARKER,
+1,7,ambiguous,0.5771,true,AMBIGUOUS,
+2,0,visible,0.5761,true,OBSERVED,0.2412
+2,1,visible,0.5761,true,OBSERVED,0.2993
+2,2,visible,0.5761,true,OBSERVED,0.2569
+2,3,visible,0.5761,true,OBSERVED,0.3818
+2,4,visible,0.5761,true,OBSERVED,0.2874
+2,5,visible,0.5761,true,OBSERVED,0.2441
+2,6,hidden,0.5761,true,NO MARKER,
+2,7,ambiguous,0.5761,true,AMBIGUOUS,
+3,0,visible,0.5116,true,OBSERVED,0.1797
+3,1,visible,0.5116,true,OBSERVED,0.1355
+3,2,visible,0.5116,true,OBSERVED,0.1689
+3,3,visible,0.5116,true,OBSERVED,0.2286
+3,4,visible,0.5116,true,OBSERVED,0.1767
+3,5,visible,0.5116,true,OBSERVED,0.0693
+3,6,hidden,0.5116,true,NO MARKER,
+3,7,ambiguous,0.5116,true,AMBIGUOUS,
+4,0,visible,0.4896,true,OBSERVED,0.1216
+4,1,visible,0.4896,true,OBSERVED,0.2182
+4,2,visible,0.4896,true,OBSERVED,0.1643
+4,3,visible,0.4896,true,OBSERVED,0.1775
+4,4,visible,0.4896,true,OBSERVED,0.1308
+4,5,visible,0.4896,true,OBSERVED,0.273
+4,6,hidden,0.4896,true,NO MARKER,
+4,7,ambiguous,0.4896,true,AMBIGUOUS,
+5,0,visible,0.4866,true,OBSERVED,0.2071
+5,1,visible,0.4866,true,OBSERVED,0.014
+5,2,visible,0.4866,true,OBSERVED,0.1938
+5,3,visible,0.4866,true,OBSERVED,0.2187
+5,4,visible,0.4866,true,OBSERVED,0.1831
+5,5,visible,0.4866,true,OBSERVED,0.2099
+5,6,hidden,0.4866,true,NO MARKER,
+5,7,ambiguous,0.4866,true,AMBIGUOUS,
+6,0,visible,0.4477,true,OBSERVED,0.1202
+6,1,visible,0.4477,true,OBSERVED,0.1578
+6,2,visible,0.4477,true,OBSERVED,0.183
+6,3,visible,0.4477,true,OBSERVED,0.2774
+6,4,visible,0.4477,true,OBSERVED,0.1137
+6,5,visible,0.4477,true,OBSERVED,0.0984
+6,6,hidden,0.4477,true,NO MARKER,
+6,7,ambiguous,0.4477,true,AMBIGUOUS,
+7,0,visible,0.5196,true,OBSERVED,0.3353
+7,1,visible,0.5196,true,OBSERVED,0.2042
+7,2,visible,0.5196,true,OBSERVED,0.3058
+7,3,visible,0.5196,true,OBSERVED,0.0772
+7,4,visible,0.5196,true,OBSERVED,0.1715
+7,5,visible,0.5196,true,OBSERVED,0.2746
+7,6,hidden,0.5196,true,NO MARKER,
+7,7,ambiguous,0.5196,true,OBSERVED,4.4047
+8,0,visible,0.5879,true,OBSERVED,0.4036
+8,1,visible,0.5879,true,OBSERVED,0.3866
+8,2,visible,0.5879,true,OBSERVED,0.3
+8,3,visible,0.5879,true,OBSERVED,0.184
+8,4,visible,0.5879,true,OBSERVED,0.2829
+8,5,visible,0.5879,true,OBSERVED,0.2513
+8,6,hidden,0.5879,true,NO MARKER,
+8,7,ambiguous,0.5879,true,AMBIGUOUS,
+9,0,visible,0.5722,true,OBSERVED,0.1405
+9,1,visible,0.5722,true,OBSERVED,0.2955
+9,2,visible,0.5722,true,OBSERVED,0.4754
+9,3,visible,0.5722,true,OBSERVED,0.2243
+9,4,visible,0.5722,true,OBSERVED,0.3277
+9,5,visible,0.5722,true,OBSERVED,0.1309
+9,6,hidden,0.5722,true,NO MARKER,
+9,7,ambiguous,0.5722,true,AMBIGUOUS,
+10,0,visible,0.4905,true,OBSERVED,0.2793
+10,1,visible,0.4905,true,OBSERVED,0.2029
+10,2,visible,0.4905,true,OBSERVED,0.1459
+10,3,visible,0.4905,true,OBSERVED,0.1408
+10,4,visible,0.4905,true,OBSERVED,0.2331
+10,5,visible,0.4905,true,OBSERVED,0.2303
+10,6,hidden,0.4905,true,NO MARKER,
+10,7,ambiguous,0.4905,true,AMBIGUOUS,
+11,0,visible,0.4717,true,OBSERVED,0.1745
+11,1,visible,0.4717,true,OBSERVED,0.2552
+11,2,visible,0.4717,true,OBSERVED,0.1073
+11,3,visible,0.4717,true,OBSERVED,0.0518
+11,4,visible,0.4717,true,OBSERVED,0.2094
+11,5,visible,0.4717,true,OBSERVED,0.1856
+11,6,hidden,0.4717,true,NO MARKER,
+11,7,ambiguous,0.4717,true,AMBIGUOUS,
+12,0,visible,0.4695,true,OBSERVED,0.0171
+12,1,visible,0.4695,true,OBSERVED,0.0061
+12,2,visible,0.4695,true,OBSERVED,0.1344
+12,3,visible,0.4695,true,OBSERVED,0.2379
+12,4,visible,0.4695,true,OBSERVED,0.1452
+12,5,visible,0.4695,true,OBSERVED,0.0543
+12,6,hidden,0.4695,true,NO MARKER,
+12,7,ambiguous,0.4695,true,AMBIGUOUS,
+13,0,visible,0.4855,true,OBSERVED,0.105
+13,1,visible,0.4855,true,OBSERVED,0.2039
+13,2,visible,0.4855,true,OBSERVED,0.1752
+13,3,visible,0.4855,true,OBSERVED,0.1793
+13,4,visible,0.4855,true,OBSERVED,0.1484
+13,5,visible,0.4855,true,OBSERVED,0.2881
+13,6,hidden,0.4855,true,NO MARKER,
+13,7,ambiguous,0.4855,true,AMBIGUOUS,
+14,0,visible,0.5257,true,OBSERVED,0.4458
+14,1,visible,0.5257,true,OBSERVED,0.1126
+14,2,visible,0.5257,true,OBSERVED,0.2244
+14,3,visible,0.5257,true,OBSERVED,0.3044
+14,4,visible,0.5257,true,OBSERVED,0.283
+14,5,visible,0.5257,true,OBSERVED,0.2304
+14,6,hidden,0.5257,true,NO MARKER,
+14,7,ambiguous,0.5257,true,AMBIGUOUS,
+15,0,visible,0.5232,true,OBSERVED,0.3072
+15,1,visible,0.5232,true,OBSERVED,0.1952
+15,2,visible,0.5232,true,OBSERVED,0.2037
+15,3,visible,0.5232,true,OBSERVED,0.1558
+15,4,visible,0.5232,true,OBSERVED,0.2893
+15,5,visible,0.5232,true,OBSERVED,0.3304
+15,6,hidden,0.5232,true,NO MARKER,
+15,7,ambiguous,0.5232,true,AMBIGUOUS,
+16,0,visible,0.5892,true,OBSERVED,0.3719
+16,1,visible,0.5892,true,OBSERVED,0.2857
+16,2,visible,0.5892,true,OBSERVED,0.3902
+16,3,visible,0.5892,true,OBSERVED,0.1534
+16,4,visible,0.5892,true,OBSERVED,0.3372
+16,5,visible,0.5892,true,OBSERVED,0.1517
+16,6,hidden,0.5892,true,NO MARKER,
+16,7,ambiguous,0.5892,true,AMBIGUOUS,
+17,0,visible,0.5924,true,OBSERVED,0.2147
+17,1,visible,0.5924,true,OBSERVED,0.1844
+17,2,visible,0.5924,true,OBSERVED,0.2831
+17,3,visible,0.5924,true,OBSERVED,0.2341
+17,4,visible,0.5924,true,OBSERVED,0.3021
+17,5,visible,0.5924,true,OBSERVED,0.2325
+17,6,hidden,0.5924,true,NO MARKER,
+17,7,ambiguous,0.5924,true,AMBIGUOUS,
+18,0,visible,0.4957,true,OBSERVED,0.094
+18,1,visible,0.4957,true,OBSERVED,0.2254
+18,2,visible,0.4957,true,OBSERVED,0.2931
+18,3,visible,0.4957,true,OBSERVED,0.2551
+18,4,visible,0.4957,true,OBSERVED,0.1826
+18,5,visible,0.4957,true,OBSERVED,0.1286
+18,6,hidden,0.4957,true,NO MARKER,
+18,7,ambiguous,0.4957,true,AMBIGUOUS,
+19,0,visible,0.4571,true,OBSERVED,0.1537
+19,1,visible,0.4571,true,OBSERVED,0.1574
+19,2,visible,0.4571,true,OBSERVED,0.0895
+19,3,visible,0.4571,true,OBSERVED,0.0375
+19,4,visible,0.4571,true,OBSERVED,0.1745
+19,5,visible,0.4571,true,OBSERVED,0.1636
+19,6,hidden,0.4571,true,NO MARKER,
+19,7,ambiguous,0.4571,true,AMBIGUOUS,
+20,0,visible,0.4727,true,OBSERVED,0.1174
+20,1,visible,0.4727,true,OBSERVED,0.1051
+20,2,visible,0.4727,true,OBSERVED,0.1891
+20,3,visible,0.4727,true,OBSERVED,0.2911
+20,4,visible,0.4727,true,OBSERVED,0.1456
+20,5,visible,0.4727,true,OBSERVED,0.0765
+20,6,hidden,0.4727,true,NO MARKER,
+20,7,ambiguous,0.4727,true,AMBIGUOUS,
+21,0,visible,0.5199,true,OBSERVED,0.2957
+21,1,visible,0.5199,true,OBSERVED,0.1282
+21,2,visible,0.5199,true,OBSERVED,0.3143
+21,3,visible,0.5199,true,OBSERVED,0.3465
+21,4,visible,0.5199,true,OBSERVED,0.1354
+21,5,visible,0.5199,true,OBSERVED,0.3367
+21,6,hidden,0.5199,true,NO MARKER,
+21,7,ambiguous,0.5199,true,AMBIGUOUS,
+22,0,visible,0.4941,true,OBSERVED,0.2097
+22,1,visible,0.4941,true,OBSERVED,0.118
+22,2,visible,0.4941,true,OBSERVED,0.2636
+22,3,visible,0.4941,true,OBSERVED,0.265
+22,4,visible,0.4941,true,OBSERVED,0.0873
+22,5,visible,0.4941,true,OBSERVED,0.2617
+22,6,hidden,0.4941,true,NO MARKER,
+22,7,ambiguous,0.4941,true,AMBIGUOUS,
+23,0,visible,0.5417,true,OBSERVED,0.3559
+23,1,visible,0.5417,true,OBSERVED,0.206
+23,2,visible,0.5417,true,OBSERVED,0.2814
+23,3,visible,0.5417,true,OBSERVED,0.1443
+23,4,visible,0.5417,true,OBSERVED,0.1942
+23,5,visible,0.5417,true,OBSERVED,0.2809
+23,6,hidden,0.5417,true,NO MARKER,
+23,7,ambiguous,0.5417,true,AMBIGUOUS,
+24,0,visible,0.6478,true,OBSERVED,0.3331
+24,1,visible,0.6478,true,OBSERVED,0.4
+24,2,visible,0.6478,true,OBSERVED,0.3266
+24,3,visible,0.6478,true,OBSERVED,0.2555
+24,4,visible,0.6478,true,OBSERVED,0.4198
+24,5,visible,0.6478,true,OBSERVED,0.343
+24,6,hidden,0.6478,true,NO MARKER,
+24,7,ambiguous,0.6478,true,AMBIGUOUS,
+25,0,visible,0.5295,true,OBSERVED,0.2815
+25,1,visible,0.5295,true,OBSERVED,0.229
+25,2,visible,0.5295,true,OBSERVED,0.2939
+25,3,visible,0.5295,true,OBSERVED,0.0809
+25,4,visible,0.5295,true,OBSERVED,0.3223
+25,5,visible,0.5295,true,OBSERVED,0.1407
+25,6,hidden,0.5295,true,NO MARKER,
+25,7,ambiguous,0.5295,true,AMBIGUOUS,
+26,0,visible,0.4543,true,OBSERVED,0.0389
+26,1,visible,0.4543,true,OBSERVED,0.103
+26,2,visible,0.4543,true,OBSERVED,0.1654
+26,3,visible,0.4543,true,OBSERVED,0.2039
+26,4,visible,0.4543,true,OBSERVED,0.1363
+26,5,visible,0.4543,true,OBSERVED,0.0885
+26,6,hidden,0.4543,true,NO MARKER,
+26,7,ambiguous,0.4543,true,AMBIGUOUS,
+27,0,visible,0.4557,true,OBSERVED,0.1226
+27,1,visible,0.4557,true,OBSERVED,0.2273
+27,2,visible,0.4557,true,OBSERVED,0.1994
+27,3,visible,0.4557,true,OBSERVED,0.2194
+27,4,visible,0.4557,true,OBSERVED,0.0499
+27,5,visible,0.4557,true,OBSERVED,0.1388
+27,6,hidden,0.4557,true,NO MARKER,
+27,7,ambiguous,0.4557,true,AMBIGUOUS,
+28,0,visible,0.4993,true,OBSERVED,0.1554
+28,1,visible,0.4993,true,OBSERVED,0.4089
+28,2,visible,0.4993,true,OBSERVED,0.1913
+28,3,visible,0.4993,true,OBSERVED,0.205
+28,4,visible,0.4993,true,OBSERVED,0.1132
+28,5,visible,0.4993,true,OBSERVED,0.2871
+28,6,hidden,0.4993,true,NO MARKER,
+28,7,ambiguous,0.4993,true,AMBIGUOUS,
+29,0,visible,0.5494,true,OBSERVED,0.2616
+29,1,visible,0.5494,true,OBSERVED,0.0812
+29,2,visible,0.5494,true,OBSERVED,0.2077
+29,3,visible,0.5494,true,OBSERVED,0.3501
+29,4,visible,0.5494,true,OBSERVED,0.1914
+29,5,visible,0.5494,true,OBSERVED,0.2983
+29,6,hidden,0.5494,true,NO MARKER,
+29,7,ambiguous,0.5494,true,AMBIGUOUS,

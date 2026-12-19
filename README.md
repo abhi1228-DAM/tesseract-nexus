@@ -68,3 +68,9 @@ See [wire format and limits](docs/protocol.md) and the [original simulator exper
 Open `Nexus-Vision.html` for the synthetic overhead camera, pixel segmentation, predictive pose estimator, adaptive surface control and camera-loss guard. The paired 144-trial experiment compares ideal, raw visual and predictive visual feedback. Predictive vision settled in 44/48 trials, raw visual feedback in 3/48, and the ideal reference in 48/48. Four delayed-camera predictive trials failed the final settling criterion. All results are synthetic and exploratory.
 
 Reproduce: `node vision/benchmark.js`, `python3 vision/build.py`, `node tests/vision.js`. See [Vision Lab methods and limitations](docs/vision-lab.md).
+
+## V0.5 — Camera calibration and laboratory bridge
+
+Run `python3 physical/serve.py` and open http://127.0.0.1:8875/. The local-only workbench supports opt-in camera observation, still-image import, a printable nine-point planar target, four-point homography with five check landmarks, coordinate/status export and offline NEXUS/1 transcript inspection. No motor commands or serial connection.
+
+Reproduce: `node physical/benchmark.js`, `node tests/physical.js`, `python3 tests/physical_server.py`. Synthetic validation: 180/180 visible frames observed, 0.215 mm mean synthetic position error, 30/30 hidden and 29/30 distractor frames rejected. Actual camera and physical hardware remain unverified. See [methods and limitations](docs/physical-lab.md).

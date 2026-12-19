@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tesseract Nexus · Lab Bridge</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="brand"><span>◈</span> TESSERACT NEXUS <small>V0.5</small></div><span class="badge" id="source">SYNTHETIC FIXTURE</span></header>
+<div class="intro"><div><h1>Camera calibration &amp; laboratory bridge</h1><p>Calibrate a planar workspace, observe a coloured marker, and inspect controller transcripts. No motor control.</p></div><button id="demo">Load synthetic fixture</button></div>
+<div class="grid">
+<section class="panel camera"><div class="heading"><h2>Camera workspace</h2><span id="cameraInfo">320 × 240</span></div>
+<div class="screen"><canvas id="image" width="320" height="240" aria-label="Camera view and calibration point selector"></canvas><video id="video" muted playsinline hidden></video><span class="tag" id="state">SYNTHETIC</span></div>
+<div class="controls"><button id="start">Start camera</button><button id="stop" disabled>Stop camera</button><button id="freeze">Freeze / calibrate</button><button id="track" disabled>Track marker</button><label class="file">Load image<input type="file" id="file" accept="image/*"></label></div>
+<p id="notice" role="status">Synthetic fixture loaded. Camera access requires your permission; frames stay in this browser.</p>
+<div class="metrics"><div><span>Position X</span><strong id="x">—</strong><small>mm</small></div><div><span>Position Y</span><strong id="y">—</strong><small>mm</small></div><div><span>Observation</span><strong id="tracking">—</strong><small id="count">No candidate</small></div></div>
+</section>
+<aside class="panel"><h2>Planar calibration</h2><p>Measure the printed rectangle between the corner marks. Use the same flat surface for the marker.</p><a href="target.html" target="_blank" rel="noopener">Printable 9-point calibration target ↗</a>
+<div class="fields"><label>Width (mm)<input id="width" type="number" min="20" max="500" value="160"></label><label>Height (mm)<input id="height" type="number" min="20" max="500" value="120"></label></div>
+<div class="layout"><div class="points" id="points"></div><div><strong id="step">Ready</strong><p id="instruction">Click Freeze / calibrate, then click the numbered landmarks on the image.</p></div></div>
+<div class="controls"><button id="undo">Undo click</button><button id="reset">Reset points</button><button id="fit" disabled>Fit &amp; verify</button></div>
+<div class="metrics two"><div><span>Check RMS</span><strong id="rms">—</strong><small>mm</small></div><div><span>Worst check</span><strong id="max">—</strong><small>mm</small></div></div>
+<p id="calStatus">Not calibrated. Four fit points plus five unused check points.</p><button id="exportCal" disabled>Export calibration JSON</button></aside>
+</div>
+<div class="grid lower"><section class="panel"><div class="heading"><h2>Observation log</h2><button id="exportLog">Export CSV</button></div><canvas id="plot" width="720" height="220" aria-label="Marker trajectory on calibrated plane"></canvas><p>Only derived coordinates and statuses are stored in this session. No frames, hardware commands or recordings are exported.</p></section>
+<section class="panel"><div class="heading"><h2>Controller transcript inspector</h2><button id="example">Synthetic example</button></div><p>Paste recorded replies only. The inspector never opens a serial port.</p><textarea id="transcript" rows="5" spellcheck="false" placeholder="NEXUS/1 IDLE&#10;ARMED&#10;ACK 0000 1500&#10;OFF"></textarea><button id="audit">Inspect transcript</button><div id="auditResult" role="status" class="report">No transcript inspected.</div><p>ACK pulse width is not measured actuator position. A valid transcript is not a safety certification.</p></section></div>
+<section class="panel"><h2>Synthetic validation</h2><p>30 perspective fixtures with controlled landmark jitter, visible markers, occlusions, and distractors. Not real-camera accuracy.</p><div id="benchmark" class="metrics four"></div></section>
+<footer>Local-only workbench · Camera images remain in browser memory · Physical testing pending</footer>
+</main><script src="core.js"></script><script src="app.js"></script></body></html>
