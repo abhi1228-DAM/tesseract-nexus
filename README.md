@@ -1,6 +1,6 @@
 # Tesseract Nexus
 
-**Start with one moving tile.** The long-term goal is a 3 × 3 surface that can roll a lightweight ball towards a target. This checkpoint connects the existing wave simulation to a single guarded servo command. No physical board, motor or ball has been tested.
+**Tile.** The long-term goal is a 3 × 3 surface that can roll a lightweight ball towards a target. This checkpoint connects the existing wave simulation to a single guarded servo command. No physical board, motor or ball has been tested.
 
 ## Project ownership and development
 
