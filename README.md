@@ -8,6 +8,12 @@
 
 Tesseract Nexus is Abhilash's undergraduate robotics research project. The initial simulator, firmware, CAD study and automated tests were developed with Codex assistance. Future contributions will document the design decisions, experiments and physical hardware validation as the project evolves.
 
+## V0.3 — Intelligence laboratory
+
+Open [Nexus-Intelligence.html](Nexus-Intelligence.html) locally. V0.3 adds a learned readout over recurrent LIF features, delayed noisy sensor feedback, independent virtual faults, gradient allocation and event-triggered diagnosis. Inject faults in the health grid and compare diagnostic policies.
+
+Read the [research guide](docs/intelligence-lab.md), [learned model and classification metrics](intelligence/model.json), [144 paired transport trials](intelligence/trials.csv) and [summary](intelligence/summary.json). The simple displacement baseline slightly outperforms LIF on the synthetic classification test. Event-triggered scans reduce simulated motion versus periodic scans but can detect faults late. Physical validation remains pending.
+
 ## V0.2 — Interactive 3D mechanics laboratory
 
 Open [Nexus-3D.html](Nexus-3D.html) locally for the new WebGL simulator. Explore the 3 × 3 to 13 × 13 arrays, mechanical linkage motion, spiking activity, fault injection, live telemetry and a paired controller benchmark. The original bench is unchanged.
