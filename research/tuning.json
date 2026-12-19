@@ -1,0 +1,157 @@
+{
+  "baseline": {
+    "leak": 0.16,
+    "pulseStep": 0.008
+  },
+  "selected": {
+    "leak": 0.08,
+    "pulseStep": 0.012
+  },
+  "candidates": [
+    {
+      "params": {
+        "leak": 0.08,
+        "pulseStep": 0.012
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 22.0296,
+        "travel_mm": 144.352,
+        "spikes": 1504,
+        "error_mm": 2.006
+      }
+    },
+    {
+      "params": {
+        "leak": 0.08,
+        "pulseStep": 0.008
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 23.4558,
+        "travel_mm": 158.304,
+        "spikes": 2474,
+        "error_mm": 1.455
+      }
+    },
+    {
+      "params": {
+        "leak": 0.16,
+        "pulseStep": 0.012
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 23.5901,
+        "travel_mm": 175.072,
+        "spikes": 1824,
+        "error_mm": 2.047
+      }
+    },
+    {
+      "params": {
+        "leak": 0.16,
+        "pulseStep": 0.008
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 24.6892,
+        "travel_mm": 178.827,
+        "spikes": 2794,
+        "error_mm": 1.711
+      }
+    },
+    {
+      "params": {
+        "leak": 0.32,
+        "pulseStep": 0.012
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 26.1443,
+        "travel_mm": 225.808,
+        "spikes": 2352,
+        "error_mm": 2.213
+      }
+    },
+    {
+      "params": {
+        "leak": 0.32,
+        "pulseStep": 0.008
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 26.5804,
+        "travel_mm": 214.016,
+        "spikes": 3344,
+        "error_mm": 1.546
+      }
+    },
+    {
+      "params": {
+        "leak": 0.08,
+        "pulseStep": 0.004
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 27.1234,
+        "travel_mm": 173.792,
+        "spikes": 5431,
+        "error_mm": 2.194
+      }
+    },
+    {
+      "params": {
+        "leak": 0.16,
+        "pulseStep": 0.004
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 28.3727,
+        "travel_mm": 191.664,
+        "spikes": 5990,
+        "error_mm": 1.153
+      }
+    },
+    {
+      "params": {
+        "leak": 0.32,
+        "pulseStep": 0.004
+      },
+      "train": {
+        "success": 6,
+        "n": 6,
+        "score": 30.0838,
+        "travel_mm": 215.899,
+        "spikes": 6747,
+        "error_mm": 0.824
+      }
+    }
+  ],
+  "holdout": {
+    "baseline": {
+      "success": 6,
+      "n": 6,
+      "score": 25.7784,
+      "travel_mm": 175.925,
+      "spikes": 2749,
+      "error_mm": 1.965
+    },
+    "selected": {
+      "success": 6,
+      "n": 6,
+      "score": 23.1137,
+      "travel_mm": 139.232,
+      "spikes": 1450,
+      "error_mm": 3.319
+    }
+  },
+  "note": "Simulation-only encoder parameter tuning. A lower score is better; completion, settling time, travel and event count are included. No measured electrical energy or learned synaptic weights."
+}

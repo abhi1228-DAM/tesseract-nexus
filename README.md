@@ -8,6 +8,12 @@
 
 Tesseract Nexus is Abhilash's undergraduate robotics research project. The initial simulator, firmware, CAD study and automated tests were developed with Codex assistance. Future contributions will document the design decisions, experiments and physical hardware validation as the project evolves.
 
+## V0.2 — Interactive 3D mechanics laboratory
+
+Open [Nexus-3D.html](Nexus-3D.html) locally for the new WebGL simulator. Explore the 3 × 3 to 13 × 13 arrays, mechanical linkage motion, spiking activity, fault injection, live telemetry and a paired controller benchmark. The original bench is unchanged.
+
+See the [digital twin research guide](docs/digital-twin.md), [72 virtual transport trials](research/trials.csv), [benchmark summary](research/summary.json) and [LIF encoder parameter search](research/tuning.json). The plant is a reduced-order approximation. Physical experiments remain pending.
+
 ## Try it on a Mac without parts
 
 Open **[Nexus-Bench.html](Nexus-Bench.html)** from the extracted folder in a browser. It needs no server, USB access or installation. The gold tile is the centre of the simulated 3 × 3 array. Drag the time slider to see the target, the rate-limited command and the serial message at each step. The replay stops after six seconds. You can export a CSV or play it again.

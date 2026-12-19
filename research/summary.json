@@ -1,0 +1,83 @@
+[
+  {
+    "scenario": "healthy",
+    "mode": "analog",
+    "n": 8,
+    "success": 8,
+    "mean_settle_s": 9.3,
+    "mean_error_mm": 0,
+    "mean_pin_travel_mm": 134.38
+  },
+  {
+    "scenario": "healthy",
+    "mode": "spike",
+    "n": 8,
+    "success": 8,
+    "mean_settle_s": 9.28,
+    "mean_error_mm": 1.3,
+    "mean_pin_travel_mm": 130.56
+  },
+  {
+    "scenario": "healthy",
+    "mode": "adaptive",
+    "n": 8,
+    "success": 8,
+    "mean_settle_s": 9.28,
+    "mean_error_mm": 1.3,
+    "mean_pin_travel_mm": 130.56
+  },
+  {
+    "scenario": "centre locked",
+    "mode": "analog",
+    "n": 8,
+    "success": 0,
+    "mean_settle_s": null,
+    "mean_error_mm": 115.07,
+    "mean_pin_travel_mm": 229.15
+  },
+  {
+    "scenario": "centre locked",
+    "mode": "spike",
+    "n": 8,
+    "success": 0,
+    "mean_settle_s": null,
+    "mean_error_mm": 115.06,
+    "mean_pin_travel_mm": 218.34
+  },
+  {
+    "scenario": "centre locked",
+    "mode": "adaptive",
+    "n": 8,
+    "success": 8,
+    "mean_settle_s": 23.18,
+    "mean_error_mm": 3.38,
+    "mean_pin_travel_mm": 219.94
+  },
+  {
+    "scenario": "offset locked",
+    "mode": "analog",
+    "n": 8,
+    "success": 0,
+    "mean_settle_s": null,
+    "mean_error_mm": 140.56,
+    "mean_pin_travel_mm": 208.53
+  },
+  {
+    "scenario": "offset locked",
+    "mode": "spike",
+    "n": 8,
+    "success": 0,
+    "mean_settle_s": null,
+    "mean_error_mm": 140.55,
+    "mean_pin_travel_mm": 198.45
+  },
+  {
+    "scenario": "offset locked",
+    "mode": "adaptive",
+    "n": 8,
+    "success": 3,
+    "mean_settle_s": 25.49,
+    "mean_error_mm": 53.43,
+    "mean_pin_travel_mm": 236.81
+  }
+]

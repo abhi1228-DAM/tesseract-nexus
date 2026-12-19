@@ -1,0 +1,73 @@
+case,scenario,mode,settled,settle_s,error_mm,pin_travel_mm,ball_travel_mm,spikes,near_fault_s
+0,healthy,analog,true,9.308,0,130.54,256,0,0
+0,healthy,spike,true,9.308,1.489,128.13,254.51,2002,0
+0,healthy,adaptive,true,9.308,1.489,128.13,254.51,2002,0
+0,centre locked,analog,false,,115.025,226.57,150.02,0,34.6
+0,centre locked,spike,false,,115.2,215.62,152.3,3369,34.592
+0,centre locked,adaptive,true,24.175,3.651,219.26,394.23,3426,0
+0,offset locked,analog,false,,154.514,197.32,139.54,0,34.842
+0,offset locked,spike,false,,154.646,187.52,142.86,2930,34.833
+0,offset locked,adaptive,false,,79.631,317.44,465.03,4960,9.117
+1,healthy,analog,true,9.283,0,138.21,256,0,0
+1,healthy,spike,true,9.25,1.115,132.99,254.88,2078,0
+1,healthy,adaptive,true,9.25,1.115,132.99,254.88,2078,0
+1,centre locked,analog,false,,115.12,231.73,150.2,0,34.617
+1,centre locked,spike,false,,114.926,221.06,152.04,3454,34.608
+1,centre locked,adaptive,true,22.175,3.108,220.61,404.28,3447,0
+1,offset locked,analog,false,,166.669,192.32,116.71,0,35.358
+1,offset locked,spike,false,,166.082,182.34,140.72,2849,35.342
+1,offset locked,adaptive,false,,194.12,86.53,73.11,1352,30.158
+2,healthy,analog,true,9.308,0,130.54,256,0,0
+2,healthy,spike,true,9.308,1.489,128.13,254.51,2002,0
+2,healthy,adaptive,true,9.308,1.489,128.13,254.51,2002,0
+2,centre locked,analog,false,,115.025,226.57,150.02,0,34.6
+2,centre locked,spike,false,,115.2,215.62,152.3,3369,34.592
+2,centre locked,adaptive,true,24.175,3.651,219.26,394.23,3426,0
+2,offset locked,analog,false,,155.344,195.95,144.48,0,34.842
+2,offset locked,spike,false,,155.512,183.36,145.47,2865,34.833
+2,offset locked,adaptive,true,26.825,2.518,227.65,470.07,3557,0
+3,healthy,analog,true,9.283,0,138.21,256,0,0
+3,healthy,spike,true,9.25,1.115,132.99,254.88,2078,0
+3,healthy,adaptive,true,9.25,1.115,132.99,254.88,2078,0
+3,centre locked,analog,false,,115.12,231.73,150.2,0,34.617
+3,centre locked,spike,false,,114.926,221.06,152.04,3454,34.608
+3,centre locked,adaptive,true,22.175,3.108,220.61,404.28,3447,0
+3,offset locked,analog,false,,142.664,215.86,134.01,0,34.867
+3,offset locked,spike,false,,142.675,205.5,135.89,3211,34.858
+3,offset locked,adaptive,true,25.192,0.95,221.31,454.75,3458,0
+4,healthy,analog,true,9.308,0,130.54,256,0,0
+4,healthy,spike,true,9.308,1.489,128.13,254.51,2002,0
+4,healthy,adaptive,true,9.308,1.489,128.13,254.51,2002,0
+4,centre locked,analog,false,,115.025,226.57,150.02,0,34.6
+4,centre locked,spike,false,,115.2,215.62,152.3,3369,34.592
+4,centre locked,adaptive,true,24.175,3.651,219.26,394.23,3426,0
+4,offset locked,analog,false,,150.029,197.07,121.38,0,35.125
+4,offset locked,spike,false,,150.242,185.41,123.03,2897,35.108
+4,offset locked,adaptive,false,,35.08,235.71,410.8,3683,0
+5,healthy,analog,true,9.283,0,138.21,256,0,0
+5,healthy,spike,true,9.25,1.115,132.99,254.88,2078,0
+5,healthy,adaptive,true,9.25,1.115,132.99,254.88,2078,0
+5,centre locked,analog,false,,115.12,231.73,150.2,0,34.617
+5,centre locked,spike,false,,114.926,221.06,152.04,3454,34.608
+5,centre locked,adaptive,true,22.175,3.108,220.61,404.28,3447,0
+5,offset locked,analog,false,,141.822,215.53,132.97,0,34.867
+5,offset locked,spike,false,,141.792,206.21,135.59,3222,34.858
+5,offset locked,adaptive,false,,64.615,322.5,510,5039,10.05
+6,healthy,analog,true,9.308,0,130.54,256,0,0
+6,healthy,spike,true,9.308,1.489,128.13,254.51,2002,0
+6,healthy,adaptive,true,9.308,1.489,128.13,254.51,2002,0
+6,centre locked,analog,false,,115.025,226.57,150.02,0,34.6
+6,centre locked,spike,false,,115.2,215.62,152.3,3369,34.592
+6,centre locked,adaptive,true,24.175,3.651,219.26,394.23,3426,0
+6,offset locked,analog,false,,120.194,215.34,166.04,0,34.283
+6,offset locked,spike,false,,120.347,208.32,169.29,3255,34.275
+6,offset locked,adaptive,false,,42.772,254.4,497.82,3975,0
+7,healthy,analog,true,9.283,0,138.21,256,0,0
+7,healthy,spike,true,9.25,1.115,132.99,254.88,2078,0
+7,healthy,adaptive,true,9.25,1.115,132.99,254.88,2078,0
+7,centre locked,analog,false,,115.12,231.73,150.2,0,34.617
+7,centre locked,spike,false,,114.926,221.06,152.04,3454,34.608
+7,centre locked,adaptive,true,22.175,3.108,220.61,404.28,3447,0
+7,offset locked,analog,false,,93.208,238.88,187.17,0,33.992
+7,offset locked,spike,false,,93.137,228.93,189.55,3577,33.983
+7,offset locked,adaptive,true,24.45,7.735,228.93,461.26,3577,0
