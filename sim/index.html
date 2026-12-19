@@ -1,0 +1,21 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Tesseract Nexus · Surface Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#112534;font:14px system-ui,sans-serif}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 3%;border-bottom:1px solid #ccd6d9;background:#fafcfc}strong{letter-spacing:2px}strong span{color:#00837e}small,label,footer,.tag{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}main{max-width:1560px;margin:auto;padding:2% 3%}button,select{font:inherit;cursor:pointer;background:white;border:1px solid #c7d3d9;color:inherit;padding:10px 14px;border-radius:8px}button:hover{border-color:#079c94}button.on,#play{background:#103949;color:white;border-color:#103949}button:disabled{opacity:.45}h1{font-size:clamp(23px,3vw,42px);letter-spacing:-1.6px;margin:0 0 6px}p{color:#586e79;margin:4px 0 16px;line-height:1.55}.lab{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:18px;margin-top:12px}section,aside{border:1px solid #d2dce0;border-radius:18px;overflow:hidden;position:relative}section{background:radial-gradient(ellipse at 50% 38%,#183e50,#081824 73%);color:#def4fc;min-height:560px}aside{background:#fff;padding:21px}canvas#view{width:100%;height:100%;position:absolute;touch-action:none;cursor:crosshair}.overlay{position:absolute;top:20px;left:20px;right:20px;pointer-events:none}.low{top:auto;bottom:20px}.tag{color:#62f8d3}.key{font-size:12px;color:#c0d5de}label{display:block;margin-bottom:10px;color:#52707a}nav{gap:6px;margin-bottom:16px}nav button{flex:1;padding:10px 5px;font-size:13px}hr{border:none;border-top:1px solid #dce5e9;margin:18px 0}b{font-size:23px;font-weight:550;letter-spacing:-.7px}#trace{width:100%;height:68px}aside p{font-size:12px}aside .row{margin:9px 0}footer{margin-top:16px;color:#56717d;line-height:1.6}#status{color:#ffce79}#logo{font-size:23px;color:#068983;vertical-align:middle}body.show aside,body.show footer,body.show .intro{display:none}body.show .lab{display:block;margin:0}body.show section{height:calc(100dvh - 94px);min-height:360px}body.show main{padding:8px;max-width:none} 
+@media(max-width:900px){.lab{grid-template-columns:1fr}section{min-height:440px}.intro{flex-wrap:wrap}header small,footer span{display:none}main{padding:16px}strong{font-size:12px}.key{font-size:10px}}
+</style>
+<header><strong><span id=logo>◈</span> TESSERACT <span>NEXUS</span></strong><small>Abhilash B &nbsp; / &nbsp; Robotics lab &nbsp; · &nbsp; v0.1</small><button id=show>Present ⤢</button></header>
+<main><div class="row intro"><div><h1>Programmable surface</h1><p>Steer a sphere with a field of moving pins. Select any cell to set a destination.</p></div><div class=row><button id=reset>↺ Reset</button><button id=play>Ⅱ Pause</button></div></div>
+<div class=lab><section><canvas id=view></canvas>
+<div class="row overlay"><div class=tag id=live></div><small id=status></small></div>
+<div class="row overlay low"><span class=key id=hint>Click to target &nbsp; · &nbsp; Drag to orbit</span><small id=clock></small></div></section>
+<aside>
+<label>01 / Experiment</label><nav><button class=on id=route>Transport</button><button id=wave>Radial wave</button></nav>
+<label>02 / Controller</label><nav><button id=pulse class=on>Spiking LIF</button><button id=analog>Continuous</button></nav>
+<div class=row>Pin array<select id=size><option value=13>13 × 13</option><option value=3>3 × 3</option><option value=7>7 × 7</option></select></div>
+<div class=row><button id=lock>Lock a pin</button><button id=clear>Release all</button></div>
+<hr><div class=row><label id=metric>Target error</label><small id=units>cells</small></div>
+<b id=value></b><canvas width=530 height=136 id=trace></canvas>
+<div class=row>Spike count <strong id=count></strong></div><div class=row>Locked pins <strong id=faults></strong></div>
+<hr><p id=note></p><button style="width:100%" id=save>↓ Export trial CSV</button>
+</aside></div><footer>Simulation only · Normalised units <span>Space / pause &nbsp; R / reset &nbsp; P / present</span></footer></main>
+<script src="engine.js"></script><script src="ui.js"></script></html>

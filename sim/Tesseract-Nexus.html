@@ -1,0 +1,193 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Tesseract Nexus · Surface Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#112534;font:14px system-ui,sans-serif}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 3%;border-bottom:1px solid #ccd6d9;background:#fafcfc}strong{letter-spacing:2px}strong span{color:#00837e}small,label,footer,.tag{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}main{max-width:1560px;margin:auto;padding:2% 3%}button,select{font:inherit;cursor:pointer;background:white;border:1px solid #c7d3d9;color:inherit;padding:10px 14px;border-radius:8px}button:hover{border-color:#079c94}button.on,#play{background:#103949;color:white;border-color:#103949}button:disabled{opacity:.45}h1{font-size:clamp(23px,3vw,42px);letter-spacing:-1.6px;margin:0 0 6px}p{color:#586e79;margin:4px 0 16px;line-height:1.55}.lab{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:18px;margin-top:12px}section,aside{border:1px solid #d2dce0;border-radius:18px;overflow:hidden;position:relative}section{background:radial-gradient(ellipse at 50% 38%,#183e50,#081824 73%);color:#def4fc;min-height:560px}aside{background:#fff;padding:21px}canvas#view{width:100%;height:100%;position:absolute;touch-action:none;cursor:crosshair}.overlay{position:absolute;top:20px;left:20px;right:20px;pointer-events:none}.low{top:auto;bottom:20px}.tag{color:#62f8d3}.key{font-size:12px;color:#c0d5de}label{display:block;margin-bottom:10px;color:#52707a}nav{gap:6px;margin-bottom:16px}nav button{flex:1;padding:10px 5px;font-size:13px}hr{border:none;border-top:1px solid #dce5e9;margin:18px 0}b{font-size:23px;font-weight:550;letter-spacing:-.7px}#trace{width:100%;height:68px}aside p{font-size:12px}aside .row{margin:9px 0}footer{margin-top:16px;color:#56717d;line-height:1.6}#status{color:#ffce79}#logo{font-size:23px;color:#068983;vertical-align:middle}body.show aside,body.show footer,body.show .intro{display:none}body.show .lab{display:block;margin:0}body.show section{height:calc(100dvh - 94px);min-height:360px}body.show main{padding:8px;max-width:none} 
+@media(max-width:900px){.lab{grid-template-columns:1fr}section{min-height:440px}.intro{flex-wrap:wrap}header small,footer span{display:none}main{padding:16px}strong{font-size:12px}.key{font-size:10px}}
+</style>
+<header><strong><span id=logo>◈</span> TESSERACT <span>NEXUS</span></strong><small>Abhilash B &nbsp; / &nbsp; Robotics lab &nbsp; · &nbsp; v0.1</small><button id=show>Present ⤢</button></header>
+<main><div class="row intro"><div><h1>Programmable surface</h1><p>Steer a sphere with a field of moving pins. Select any cell to set a destination.</p></div><div class=row><button id=reset>↺ Reset</button><button id=play>Ⅱ Pause</button></div></div>
+<div class=lab><section><canvas id=view></canvas>
+<div class="row overlay"><div class=tag id=live></div><small id=status></small></div>
+<div class="row overlay low"><span class=key id=hint>Click to target &nbsp; · &nbsp; Drag to orbit</span><small id=clock></small></div></section>
+<aside>
+<label>01 / Experiment</label><nav><button class=on id=route>Transport</button><button id=wave>Radial wave</button></nav>
+<label>02 / Controller</label><nav><button id=pulse class=on>Spiking LIF</button><button id=analog>Continuous</button></nav>
+<div class=row>Pin array<select id=size><option value=13>13 × 13</option><option value=3>3 × 3</option><option value=7>7 × 7</option></select></div>
+<div class=row><button id=lock>Lock a pin</button><button id=clear>Release all</button></div>
+<hr><div class=row><label id=metric>Target error</label><small id=units>cells</small></div>
+<b id=value></b><canvas width=530 height=136 id=trace></canvas>
+<div class=row>Spike count <strong id=count></strong></div><div class=row>Locked pins <strong id=faults></strong></div>
+<hr><p id=note></p><button style="width:100%" id=save>↓ Export trial CSV</button>
+</aside></div><footer>Simulation only · Normalised units <span>Space / pause &nbsp; R / reset &nbsp; P / present</span></footer></main>
+<script>// Units: cell pitches and seconds. One fixed integration step per tick.
+const dt=1/120, clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+class Surface {
+ constructor(n=13,pulse=true){
+  this.n=n; this.r=(n-1)/2; this.pulse=pulse
+  this.cells=Array.from({length:n*n},(_,i)=>({x:i%n-this.r,y:Math.floor(i/n)-this.r,h:0,v:0,flash:0,bad:false}))
+  this.reset()
+ }
+ reset(){
+  Object.assign(this,{x:-.68*this.r,y:.37*this.r,tx:.65*this.r,ty:-.41*this.r,vx:0,vy:0,time:0,travel:0,events:0,hold:0,arrived:null})
+  for(let c of this.cells)Object.assign(c,{v:0,h:0,flash:0})
+ }
+ get error(){return Math.hypot(this.tx-this.x,this.ty-this.y)}
+ height(x,y){
+  // Smooth interpolation across the ball's contact patch.
+  let z=0,w=0
+  for(let c of this.cells){
+   let d=(x-c.x)**2+(y-c.y)**2
+   if(d>9)continue
+   let a=Math.exp(-d/.86)
+   z+=a*c.h;w+=a
+  }
+  return z/w
+ }
+ tick(wave=false){
+  this.time+=dt
+  let gx=(this.x-this.tx)*.16+this.vx*.28,gy=(this.y-this.ty)*.16+this.vy*.28
+  let k=Math.max(1,Math.hypot(gx,gy)/.47)
+  for(let c of this.cells){
+   let dx=c.x-this.x,dy=c.y-this.y
+   let target=wave? .83+.8*Math.cos(Math.hypot(c.x,c.y)*1.1-this.time*3):
+    .87+.85*Math.tanh((gx*dx+gy*dy)/k)*Math.exp(-(dx*dx+dy*dy)/14)
+   let drive=clamp((target-c.h)*7,-2.4,2.4)
+   c.flash*=.86
+   if(c.bad)continue
+   // Signed leaky integrate-and-fire encoder. A spike moves the pin one increment.
+   if(this.pulse){
+    c.v=c.v*Math.exp(-dt/.18)+drive*dt/.024
+    if(Math.abs(c.v)<1)continue
+    drive=Math.sign(c.v)*.024/dt
+    c.v-=Math.sign(c.v); c.flash=1;this.events++
+   }
+   let h=clamp(c.h+drive*dt,0,1.75)
+   this.travel+=Math.abs(h-c.h); c.h=h
+  }
+  if(wave)return
+  // Small-slope rolling sphere approximation, viscous drag and damped edges.
+  for(let a of ['x','y']){
+   let x=this.x,y=this.y,u=a==='x'?.05:0,v=.05-u
+   let slope=(this.height(x+u,y+v)-this.height(x-u,y-v))/.1
+   let vel=this['v'+a]+dt*(-26*slope-1.25*this['v'+a])
+   let next=this[a]+dt*vel
+   if(Math.abs(next)>this.r)vel*=-.22
+   this[a]=clamp(next,-this.r,this.r);this['v'+a]=vel
+  }
+  this.hold=this.error<.25&&Math.hypot(this.vx,this.vy)<.18?this.hold+dt:0
+  if(this.hold>=.5&&this.arrived===null)this.arrived=this.time
+ }
+}
+if(typeof module!=='undefined')module.exports=Surface
+</script><script>const $=id=>document.getElementById(id), canvas=$('view'),ctx=canvas.getContext('2d'),chart=$('trace').getContext('2d')
+let s=new Surface(),wave=false,paused=false,locking=false,angle=.6,tilt=.58,points=[],path=[],log=[],frame=0,auto=0
+function restart(){
+ let old=s;s=new Surface(+$('size').value,old.pulse)
+ if(old.n===s.n)old.cells.forEach((c,i)=>s.cells[i].bad=c.bad)
+ path=[];log=[];frame=0;auto=0;locking=false;paused=false;sync()
+}
+function sync(){
+ for(let [id,on] of Object.entries({pulse:s.pulse,analog:!s.pulse,route:!wave,wave,lock:locking}))$(id).classList.toggle('on',on)
+ $('lock').textContent=locking?'Done locking':'Lock a pin'
+ $('hint').textContent=(locking?'Click to lock or release':wave?'Radial displacement':'Click to target')+'  ·  Drag to orbit'
+ $('play').textContent=paused?'▶ Run':'Ⅱ Pause'
+ $('metric').textContent=wave?'Centre height':'Target error'
+ $('note').textContent=s.pulse?'Each pin accumulates a command until it fires a movement pulse. LIF means leaky integrate-and-fire.':'The same steering law drives each pin continuously. Compare settling time and total pin travel in the CSV.'
+}
+$('size').onchange=$('reset').onclick=restart
+$('play').onclick=()=>{paused=!paused;sync()}
+$('lock').onclick=()=>{locking=!locking;sync()}
+$('clear').onclick=()=>{s.cells.forEach(c=>c.bad=false);locking=false;sync()}
+for(let id of ['pulse','analog','wave','route'])$(id).onclick=()=>{
+ if(['pulse','analog'].includes(id))s.pulse=id==='pulse';else wave=id==='wave'
+ restart()
+}
+$('show').onclick=()=>{$('show').textContent=document.body.classList.toggle('show')?'Exit presentation':'Present ⤢';locking=false;sync()}
+onkeydown=e=>{if(e.target.tagName==='SELECT')return
+ if(e.key==='Escape'&&document.body.classList.contains('show'))$('show').click()
+ if(e.key===' '){e.preventDefault();$('play').click()}
+ if(e.key==='r')restart();if(e.key==='p')$('show').click()}
+function aim(x,y){s.tx=x;s.ty=y;s.arrived=null;s.hold=0;auto=0;path=[]}
+let start
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,angle,tilt]}
+canvas.onpointermove=e=>{if(start){angle=start[2]+(e.clientX-start[0])*.007;tilt=clamp(start[3]+(e.clientY-start[1])*.005,.26,1.33)}}
+canvas.onpointerup=e=>{
+ if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<5){
+ let hit=points.slice().reverse().find(([c,p])=>ctx.isPointInPath(p,e.offsetX*ratio,e.offsetY*ratio))
+ if(hit){let c=hit[0];if(locking)c.bad=!c.bad;else if(!wave)aim(c.x,c.y)}
+ }start=null}
+canvas.onpointercancel=()=>start=null
+let ratio=1
+function draw(){
+ let W=canvas.clientWidth,H=canvas.clientHeight
+ ratio=Math.min(2,devicePixelRatio)
+ if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H)
+ let a=Math.cos(angle),b=Math.sin(angle),t=Math.sin(tilt),u=Math.cos(tilt)
+ let scale=Math.min(W/(s.n*1.46+1.7),(H-86)/(s.n*1.43*t+3.2*u+1))
+ const P=(x,y,z)=>[W/2+scale*(a*x-b*y),H*.51+scale*((b*x+a*y)*t-(z-.66)*u)]
+ function poly(v,color,edge){
+ let p=new Path2D();v.forEach(q=>p.lineTo(...q));p.closePath()
+ ctx.fillStyle=color;ctx.fill(p);if(edge){ctx.strokeStyle=edge;ctx.stroke(p)}return p}
+ function block(x,y,z,base,r,col,side,edge){
+ let corners=[[-r,-r],[r,-r],[r,r],[-r,r]]
+ let top=corners.map(([i,j])=>P(x+i,y+j,z)),bot=corners.map(([i,j])=>P(x+i,y+j,base))
+ for(let i=0;i<4;i++){let j=(i+1)%4
+ if([ -a,b,a,-b ][i]>0)poly([top[i],top[j],bot[j],bot[i]],side[i%2],'#0c243443')}
+ return poly(top,col,edge)}
+ function ring(x,y,z,r,col,width){
+ ctx.beginPath();ctx.ellipse(...P(x,y,z),r*scale,r*scale*t,0,0,7);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();ctx.lineWidth=1}
+ ctx.lineWidth=1;ctx.strokeStyle='#85c5e511'
+ for(let i=-24;i<=24;i++){ctx.beginPath();ctx.moveTo(...P(i,-24,-1));ctx.lineTo(...P(i,24,-1));ctx.moveTo(...P(-24,i,-1));ctx.lineTo(...P(24,i,-1));ctx.stroke()}
+ ctx.shadowColor='#0009';ctx.shadowBlur=32;ctx.shadowOffsetY=16
+ block(0,0,-.4,-.8,s.n/2+.19,'#1a3b4f',['#112b39','#081722'],'#5a889a')
+ ctx.shadowBlur=ctx.shadowOffsetY=0
+ block(0,0,-.29,-.4,s.n/2+.12,'#112b39',['#49ddcd','#259da9'])
+ points=[]
+ for(let c of [...s.cells].sort((l,r)=>(l.x-r.x)*b+(l.y-r.y)*a)){
+ let h=c.h,f=c.flash
+ let p=block(c.x,c.y,h,-.29,.466,c.bad?'#f47468':`hsl(${200-h*17},${52+f*30}%,${27+h*27+9*f}%)`,c.bad?['#853b47','#602831']:['#1e6276','#104355'],'#b6fcff70')
+ points.push([c,p])
+ if(f>.3||c.bad)poly([[0,-.09],[.09,0],[0,.09],[-.09,0]].map(([x,y])=>P(c.x+x,c.y+y,h)),c.bad?'#45151b':'#e0fffc')
+ }
+ if(wave)return
+ let z=s.height(s.tx,s.ty)+.14
+ ring(s.tx,s.ty,z,.47,'#ffffff',2);ring(s.tx,s.ty,z,.64+.12*Math.sin(s.time*5),'#fff9',1)
+ for(let [x,y] of path){ctx.fillStyle='#ffdf8b99';ctx.beginPath();ctx.arc(...P(x,y,s.height(x,y)+.12),1.9,0,7);ctx.fill()}
+ let h=s.height(s.x,s.y),r=.46*scale,[X,Y]=P(s.x,s.y,h+.46)
+ ctx.beginPath();ctx.ellipse(...P(s.x,s.y,h),r*1.2,r*t,0,0,7);ctx.fillStyle='#041c2a80';ctx.fill()
+ let g=ctx.createRadialGradient(X-r*.37,Y-r*.48,r*.04,X,Y,r)
+ ;['#ffffff','#fff1ab','#ffbc48','#dd671c','#783016','#ffd476'].forEach((c,i)=>g.addColorStop([0,.16,.49,.76,.94,1][i],c))
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill()
+}
+function sample(){
+ let value=wave?s.cells[(s.n*s.n-1)/2].h:s.error
+ log.push([s.time,value,s.x,s.y,s.tx,s.ty,s.events,s.travel,s.cells.filter(c=>c.bad).map(c=>c.x+':'+c.y).join('|'),s.hold>=.5?1:0])
+ if(!wave){path.push([s.x,s.y]);if(path.length>60)path.shift()}
+}
+function info(){
+ let data=log.slice(-120).map(r=>r[1]),peak=Math.max(.5,...data)
+ chart.clearRect(0,0,530,136);chart.fillStyle='#dce9ea'
+ for(let i=0;i<=4;i++)chart.fillRect(0,10+i*29,530,1)
+ chart.beginPath();data.forEach((v,i)=>chart.lineTo(i*529/119,126-112*v/peak))
+ chart.lineWidth=4;chart.strokeStyle='#008f89';chart.stroke()
+ $('value').textContent=(wave?s.cells[(s.n*s.n-1)/2].h:s.error).toFixed(3)
+ $('count').textContent=s.events.toLocaleString();$('faults').textContent=s.cells.filter(c=>c.bad).length
+ $('clock').textContent=s.time.toFixed(1)+' s  /  '+s.n+' × '+s.n
+ $('live').textContent='● '+(paused?'Paused':'Simulation')+' / '+(s.pulse?'LIF':'Continuous')
+ $('status').textContent=wave?'Wave':s.hold>=.5?'Settled':'Tracking'
+}
+$('save').onclick=()=>{
+ let a=document.createElement('a'),csv='grid,mode,experiment,seconds,'+(wave?'center_height':'error')+',x,y,target_x,target_y,spikes,travel,locked_xy,settled\n'+log.map(r=>[s.n,s.pulse?'lif':'analog',wave?'wave':'transport',...r].join(',')).join('\n')
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='nexus-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+let last=performance.now(),acc=0
+function loop(now){
+ acc+=Math.min(.1,(now-last)/1000);last=now
+ while(acc>=dt){acc-=dt;if(!paused){
+ s.tick(wave);if(++frame%6===0)sample()
+ if(!wave&&s.hold>1.8&&document.body.classList.contains('show'))aim(-s.tx,-s.ty||s.r*.6)
+ }}
+ draw();info();requestAnimationFrame(loop)
+}
+sync();sample();requestAnimationFrame(loop)
+</script></html>
