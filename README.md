@@ -2,6 +2,12 @@
 
 **Start with one moving tile.** The long-term goal is a 3 × 3 surface that can roll a lightweight ball towards a target. This checkpoint connects the existing wave simulation to a single guarded servo command. No physical board, motor or ball has been tested.
 
+## Project ownership and development
+
+**Project owner and lead:** [Abhilash B](https://github.com/abhi1228-DAM).
+
+Tesseract Nexus is Abhilash's undergraduate robotics research project. The initial simulator, firmware, CAD study and automated tests were developed with Codex assistance. Future contributions will document the design decisions, experiments and physical hardware validation as the project evolves.
+
 ## Try it on a Mac without parts
 
 Open **[Nexus-Bench.html](Nexus-Bench.html)** from the extracted folder in a browser. It needs no server, USB access or installation. The gold tile is the centre of the simulated 3 × 3 array. Drag the time slider to see the target, the rate-limited command and the serial message at each step. The replay stops after six seconds. You can export a CSV or play it again.
