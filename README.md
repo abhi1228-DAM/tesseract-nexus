@@ -6,7 +6,7 @@
 
 **Project owner and lead:** [Abhilash B](https://github.com/abhi1228-DAM).
 
-Tesseract Nexus is Abhilash's undergraduate robotics research project. The initial simulator, firmware, CAD study and automated tests were developed with Codex assistance. Future contributions will document the design decisions, experiments and physical hardware validation as the project evolves.
+Tesseract Nexus. The initial simulator, firmware, CAD study and automated tests were developed with Codex assistance. Future contributions will document the design decisions, experiments and physical hardware validation as the project evolves.
 
 ## V0.3 — Intelligence laboratory
 
