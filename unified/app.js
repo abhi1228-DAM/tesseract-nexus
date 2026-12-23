@@ -75,5 +75,9 @@ function metrics(){
  for(const [k,color] of [[1,'#ffc578'],[3,'#70e8cc']]){plot.strokeStyle=color;plot.lineWidth=2.5;plot.beginPath();let open=false;data.forEach((r,i)=>{if(r[k]===''){open=false;return;}const x=i*540/119,y=115-25*r[k];if(open)plot.lineTo(x,y);else plot.moveTo(x,y);open=true;});plot.stroke();}
 }
 fresh();let prev=performance.now(),acc=0,lastRender=-Infinity;
-function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now);lastRender=now;}requestAnimationFrame(loop);return;}acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
+function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now);lastRender=now;}requestAnimationFrame(loop);return;}acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(flying){
+ if(playing&&autoRoute&&twin.time-routeStart>3&&(twin.hold>.8||twin.time-routeStart>10))advanceRoute(1);
+ drawNight();
+}else{if(renderer)renderer.draw(twin,'transport',view);metrics();}
+lastRender=now;}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);

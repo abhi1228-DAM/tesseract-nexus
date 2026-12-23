@@ -31,3 +31,9 @@ The workstation skin uses graphite panels, green status cues, a larger neutral-m
 Select Kinetic lab in Mission Control. Use Ripple, Vortex or Interference for continuous drive, or Impulse to observe decay. Tap a tile to excite the lattice and select its row. Lock tile holds the selected height until release. Drag to orbit manually. Exit lab resumes transport. Studio snapshots include all 81 simulated heights.
 
 The lab uses a separate damped spring lattice with four-neighbour coupling, 120 Hz integration and bounded stroke. Vertical motion is magnified eightfold for visibility. The model is illustrative and independent of the transport benchmark. Run node tests/field.js for regression checks.
+
+## Night Flight
+
+Use the Studio Night Flight link for a separate simulation with automatic destinations, or enter from Mission Control to keep the current mission. The arrow controls select waypoints. Auto route advances after sustained settling or ten seconds and is intended for demonstration only. Selecting a target on the map disables the automatic route. Restart resets the current profile. Exit disables automatic routing and retains the current destination.
+
+The overhead trace, ball coordinates and tile callout use simulation truth. The view uses sixfold vertical exaggeration and illustrative piston geometry. These graphics do not represent measured hardware or change benchmark results.

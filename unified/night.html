@@ -1,0 +1,40 @@
+<style>
+#night{display:none;--ice:#60e7ff}
+body.flying{overflow:hidden}body.flying main{display:none}body.flying #night{display:block;position:fixed;inset:0;z-index:500;background:#020911;color:white;font:14px system-ui,sans-serif}
+#flightScene,.nf-shade{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#flightScene:active{cursor:grabbing}
+.nf-shade{pointer-events:none;background:linear-gradient(90deg,#01070ded,transparent 34%),linear-gradient(#010609ae,transparent 32%,transparent 70%,#000710ce)}
+#night .nf-head{position:absolute;inset:0 3% auto;display:flex;align-items:center;gap:20px;height:74px;border-bottom:1px solid #c1efff36}
+.nf-head strong{font-size:21px;letter-spacing:-1px}.nf-head span,.nf-mini,#night label,.nf-note{font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#d8e9f3}
+.nf-head span{margin-left:auto}.nf-head i{width:10px;height:10px;border-radius:100%;background:var(--ice);box-shadow:0 0 14px #06c6ff}
+#night button,#launchNight,#nightLink{padding:10px 15px;color:#d7f6ff;border-radius:30px;border:1px solid #94ccd34a;background:#0e202bee;cursor:pointer;text-decoration:none}
+#night button:hover,#night button:focus-visible,#nightLink:hover,#launchNight:hover{border-color:var(--ice);color:white}
+.nf-data{position:absolute;left:3.3%;top:15%;pointer-events:none}
+#night h2{font-size:clamp(42px,5.6vw,100px);font-weight:400;line-height:.99;letter-spacing:-.05em;margin-bottom:5vh}
+.nf-data div{margin:2.5vh 0;border-left:2px solid var(--ice);padding-left:14px}
+.nf-data b{display:block;font-weight:450;font-size:clamp(19px,2vw,32px);font-variant-numeric:tabular-nums}
+.nf-mini{position:absolute;top:14%;right:3%;padding:15px;border:1px solid #8ed0f344;border-radius:17px;background:#05111ccc;text-align:center}
+#overhead{display:block;width:clamp(142px,15vw,235px);aspect-ratio:1;cursor:crosshair;margin:10px auto}
+#night .nf-mini button{padding:6px 10px;font-size:12px;text-transform:none;letter-spacing:0}
+#night button[aria-pressed=true]{color:var(--ice);background:#13353f}
+.nf-dock{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#0b1b27bc;backdrop-filter:blur(20px);border:1px solid #c9f4ff69;border-radius:50px;padding:8px 16px;white-space:nowrap}
+#night .nf-dock button{border:1px solid transparent;background:none;padding:10px 14px}
+#night .nf-dock button:hover{background:#224152}
+#night #nfPlay{border:2px solid var(--ice);box-shadow:0 0 18px #00c8ff66,inset 0 0 16px #00c8ff33;width:54px;height:54px;font-size:21px;padding:0}
+.nf-note{position:absolute;bottom:2%;left:2%;right:2%;text-align:center;font-size:10px;color:#b3cdd8}
+#nfStatus{position:absolute;right:3%;bottom:22%;color:#97eaff;font:13px ui-monospace,monospace;background:#071821bd;border-radius:7px;padding:10px}
+@media(max-width:760px){.nf-head strong{font-size:15px}.nf-head span{font-size:9px}#night .nf-head{gap:7px;height:56px}.nf-data{top:11%}#night h2{font-size:32px;margin-bottom:12px}.nf-mini{top:11%;padding:8px;font-size:9px}#overhead{width:108px}.nf-data div{margin:12px 0;padding-left:6px}.nf-data b{font-size:16px}#night label{font-size:9px}.nf-dock{gap:0;padding:6px;bottom:9%}#night .nf-dock button{padding:8px;font-size:11px}.nf-note{font-size:9px}#nfStatus{bottom:21%}.nf-shade{background:linear-gradient(#000a,transparent 65%,#0008)}}
+#nfPin{position:absolute;pointer-events:none;padding:4px 6px;background:#02111cb5;border-bottom:1px solid #b1e5ef;font:11px ui-monospace,monospace;letter-spacing:.07em;transform:translate(25px,24px)}
+#nfPin:before{content:"";position:absolute;width:36px;height:1px;background:#b1e5ef;transform:rotate(45deg);transform-origin:left;left:-25px;top:-24px}
+#nfPin:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:white;left:-27px;top:-26px}
+@media(max-width:900px){#nfPin{display:none}}
+</style>
+<div id="night">
+<canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
+<div class="nf-head"><i></i><strong>Tesseract Nexus</strong><span>Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
+<div class="nf-data"><h2>Wave<br>transport</h2><div><label>Ball X · mm</label><b id="nfX"></b></div><div><label>Ball Y · mm</label><b id="nfY"></b></div><div><label>Speed · mm/s</label><b id="nfV"></b></div><div><label>Target error · mm</label><b id="nfE"></b></div></div>
+<div class="nf-mini">Overhead · 9 × 9<canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
+<div id="nfPin" hidden></div><div id="nfStatus"></div>
+<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button></div>
+<div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
+</div>

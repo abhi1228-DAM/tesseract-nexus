@@ -49,7 +49,7 @@ body.field .viewport{position:fixed;inset:0;width:100%;height:100dvh!important;z
 @media(max-width:950px){.kt{top:12%;right:2%;padding:6px}.kt small,#waveTime{display:none}.probe{top:12%;padding:5px;width:auto}.probe #scope,.probe #slice,.probe #locked{display:none}.probe button,.kt button{margin:0}#probeH{font-size:18px}#kinetic button{font-size:11px!important;padding:7px}.khint{font-size:10px;padding:0 12px}}
 </style></head><body><main>
 <header><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tesseract <em>Nexus</em></div><span class="pill">SIMULATION ONLY · V1.3</span></header>
-<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="launchField">◈ Kinetic lab</button><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
+<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="launchNight">Night Flight</button><button id="launchField">◈ Kinetic lab</button><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
 <section class="metrics" aria-label="Live mission metrics">
 <div class="metric"><label>Target error · truth</label><b><span id="error">—</span> <small>mm</small></b><small>Goal radius 8.8 mm</small></div>
 <div class="metric"><label>Ball speed · truth</label><b><span id="ballSpeed">—</span> <small>mm/s</small></b><small id="settleState">Awaiting motion</small></div>
@@ -84,7 +84,47 @@ body.field .viewport{position:fixed;inset:0;width:100%;height:100dvh!important;z
 </aside></div>
 <section class="result"><div class="flex"><h2>Transport benchmark</h2><span class="pill">72 recorded simulations</span></div><p>36 seconds per run · 12 directions per profile · reserved seeds and directions</p><div class="bench-cards" id="comparison"></div>
 <div class="tablewrap"><table><thead><tr><th>Profile</th><th>Settled</th><th>Mean final error</th><th>Jam detected</th><th>Diagnosis cleared</th><th>Transport resumed</th><th>False flags</th></tr></thead><tbody id="bench"></tbody></table></div><p class="foot">Settling requires final error below 8.8 mm and speed below 6 mm/s continuously for at least 0.5 s. Resumption means transport restarted after an outage. The fixture releases the jam. All measurements are synthetic.</p></section>
-</main><script>
+</main><style>
+#night{display:none;--ice:#60e7ff}
+body.flying{overflow:hidden}body.flying main{display:none}body.flying #night{display:block;position:fixed;inset:0;z-index:500;background:#020911;color:white;font:14px system-ui,sans-serif}
+#flightScene,.nf-shade{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#flightScene:active{cursor:grabbing}
+.nf-shade{pointer-events:none;background:linear-gradient(90deg,#01070ded,transparent 34%),linear-gradient(#010609ae,transparent 32%,transparent 70%,#000710ce)}
+#night .nf-head{position:absolute;inset:0 3% auto;display:flex;align-items:center;gap:20px;height:74px;border-bottom:1px solid #c1efff36}
+.nf-head strong{font-size:21px;letter-spacing:-1px}.nf-head span,.nf-mini,#night label,.nf-note{font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#d8e9f3}
+.nf-head span{margin-left:auto}.nf-head i{width:10px;height:10px;border-radius:100%;background:var(--ice);box-shadow:0 0 14px #06c6ff}
+#night button,#launchNight,#nightLink{padding:10px 15px;color:#d7f6ff;border-radius:30px;border:1px solid #94ccd34a;background:#0e202bee;cursor:pointer;text-decoration:none}
+#night button:hover,#night button:focus-visible,#nightLink:hover,#launchNight:hover{border-color:var(--ice);color:white}
+.nf-data{position:absolute;left:3.3%;top:15%;pointer-events:none}
+#night h2{font-size:clamp(42px,5.6vw,100px);font-weight:400;line-height:.99;letter-spacing:-.05em;margin-bottom:5vh}
+.nf-data div{margin:2.5vh 0;border-left:2px solid var(--ice);padding-left:14px}
+.nf-data b{display:block;font-weight:450;font-size:clamp(19px,2vw,32px);font-variant-numeric:tabular-nums}
+.nf-mini{position:absolute;top:14%;right:3%;padding:15px;border:1px solid #8ed0f344;border-radius:17px;background:#05111ccc;text-align:center}
+#overhead{display:block;width:clamp(142px,15vw,235px);aspect-ratio:1;cursor:crosshair;margin:10px auto}
+#night .nf-mini button{padding:6px 10px;font-size:12px;text-transform:none;letter-spacing:0}
+#night button[aria-pressed=true]{color:var(--ice);background:#13353f}
+.nf-dock{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#0b1b27bc;backdrop-filter:blur(20px);border:1px solid #c9f4ff69;border-radius:50px;padding:8px 16px;white-space:nowrap}
+#night .nf-dock button{border:1px solid transparent;background:none;padding:10px 14px}
+#night .nf-dock button:hover{background:#224152}
+#night #nfPlay{border:2px solid var(--ice);box-shadow:0 0 18px #00c8ff66,inset 0 0 16px #00c8ff33;width:54px;height:54px;font-size:21px;padding:0}
+.nf-note{position:absolute;bottom:2%;left:2%;right:2%;text-align:center;font-size:10px;color:#b3cdd8}
+#nfStatus{position:absolute;right:3%;bottom:22%;color:#97eaff;font:13px ui-monospace,monospace;background:#071821bd;border-radius:7px;padding:10px}
+@media(max-width:760px){.nf-head strong{font-size:15px}.nf-head span{font-size:9px}#night .nf-head{gap:7px;height:56px}.nf-data{top:11%}#night h2{font-size:32px;margin-bottom:12px}.nf-mini{top:11%;padding:8px;font-size:9px}#overhead{width:108px}.nf-data div{margin:12px 0;padding-left:6px}.nf-data b{font-size:16px}#night label{font-size:9px}.nf-dock{gap:0;padding:6px;bottom:9%}#night .nf-dock button{padding:8px;font-size:11px}.nf-note{font-size:9px}#nfStatus{bottom:21%}.nf-shade{background:linear-gradient(#000a,transparent 65%,#0008)}}
+#nfPin{position:absolute;pointer-events:none;padding:4px 6px;background:#02111cb5;border-bottom:1px solid #b1e5ef;font:11px ui-monospace,monospace;letter-spacing:.07em;transform:translate(25px,24px)}
+#nfPin:before{content:"";position:absolute;width:36px;height:1px;background:#b1e5ef;transform:rotate(45deg);transform-origin:left;left:-25px;top:-24px}
+#nfPin:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:white;left:-27px;top:-26px}
+@media(max-width:900px){#nfPin{display:none}}
+</style>
+<div id="night">
+<canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
+<div class="nf-head"><i></i><strong>Tesseract Nexus</strong><span>Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
+<div class="nf-data"><h2>Wave<br>transport</h2><div><label>Ball X · mm</label><b id="nfX"></b></div><div><label>Ball Y · mm</label><b id="nfY"></b></div><div><label>Speed · mm/s</label><b id="nfV"></b></div><div><label>Target error · mm</label><b id="nfE"></b></div></div>
+<div class="nf-mini">Overhead · 9 × 9<canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
+<div id="nfPin" hidden></div><div id="nfStatus"></div>
+<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button></div>
+<div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
+</div>
+<script>
 /* Tesseract Nexus: fixed-step reduced-order rolling dynamics, millimetre CAD geometry.
    Cell units for x/y; normalized 0..1 actuator stroke. This is a virtual plant. */
 'use strict';
@@ -1176,7 +1216,11 @@ function metrics(){
  for(const [k,color] of [[1,'#ffc578'],[3,'#70e8cc']]){plot.strokeStyle=color;plot.lineWidth=2.5;plot.beginPath();let open=false;data.forEach((r,i)=>{if(r[k]===''){open=false;return;}const x=i*540/119,y=115-25*r[k];if(open)plot.lineTo(x,y);else plot.moveTo(x,y);open=true;});plot.stroke();}
 }
 fresh();let prev=performance.now(),acc=0,lastRender=-Infinity;
-function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now);lastRender=now;}requestAnimationFrame(loop);return;}acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
+function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now);lastRender=now;}requestAnimationFrame(loop);return;}acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(flying){
+ if(playing&&autoRoute&&twin.time-routeStart>3&&(twin.hold>.8||twin.time-routeStart>10))advanceRoute(1);
+ drawNight();
+}else{if(renderer)renderer.draw(twin,'transport',view);metrics();}
+lastRender=now;}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 
 </script><script>
@@ -1268,5 +1312,152 @@ function drawField(now){
  }
 }
 if(location.hash==='#kinetic')toggleField(true);
+
+</script><script>
+// Dedicated scene for the mission's actual state. All dimensions in cell pitches.
+let flying=false,flightGL,autoRoute=false,waypoint=0,flightYaw=.48,flightPitch=.32,flightDist=5.9,follow=true,flightDrag,routeStart=0;
+const route=[[3.2,0],[0,3],[-3,-2],[2.5,2.5],[-3.2,0]];
+const flightCanvas=$('flightScene'),mapCanvas=$('overhead');
+function initFlight(){
+ const gl=flightCanvas.getContext('webgl',{alpha:false,antialias:true});
+ if(!gl)throw Error('Night Flight requires WebGL');
+ const pr=gl.createProgram();
+ function shader(kind,source){
+  const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(pr,sh);
+ }
+ shader(gl.VERTEX_SHADER,`attribute vec3 pos,nor;attribute float kind;
+ uniform mat4 vp;uniform vec3 offset,focus;varying vec3 p,n;varying float mat;
+ void main(){p=pos+offset;n=nor;mat=kind;gl_Position=vp*vec4(p-focus,1.);}`);
+ shader(gl.FRAGMENT_SHADER,`precision highp float;
+ varying vec3 p,n;varying float mat; uniform vec3 eye,ball;uniform float fault;
+ void main(){
+ vec3 N=normalize(n),V=normalize(eye-p),R=reflect(-V,N);
+ float fres=pow(1.-max(dot(N,V),0.),3.);
+ float strip=pow(max(0.,1.-abs(R.y-.22)),18.);
+ float line=pow(max(0.,1.-abs(R.x+.58)),33.);
+ float shine=pow(max(0.,dot(R,normalize(vec3(-.5,.85,.3)))),38.);
+ float glow=exp(-2.9*length(p-ball));
+ vec3 frost=vec3(.04,.72,1.),warm=vec3(1.,.39,.025);
+ vec3 c=vec3(.034,.062,.087)+vec3(.038,.057,.079)*max(N.y,0.)+fres*.23+shine*.43;
+ if(mat>0.5)c=vec3(.04,.075,.1)+vec3(.58,.76,.91)*(strip+line+.07)+fres*.28;
+ if(mat>1.5)c=mix(vec3(.04,.92,1.45),vec3(1.4,.12,.015),fault);
+ if(mat>2.5)c=vec3(.025,.041,.056)+vec3(.21,.28,.36)*(strip+line);
+ c+=warm*glow*3.1+frost*fres*.11;
+ if(mat<.5)c+=frost*.19*pow(1.-N.y,2.);
+ if(mat>.5&&mat<1.5)c+=frost*.22;
+ if(mat>3.5)c=vec3(.63,.18,.006)+warm*(fres*2.+.32-N.y*.44)+vec3(.75,.62,.38)*strip+vec3(1.,.93,.68)*(shine*2.+pow(max(0.,dot(R,normalize(vec3(.62,.8,-.4)))),80.)+fres*.42);
+ float fog=smoothstep(6.,16.,distance(eye,p));
+ gl_FragColor=vec4(mix(c,vec3(.012,.041,.063),fog*.85),1.);
+ }`);
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
+ gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.clearColor(.006,.023,.039,1);
+ const u={};for(const key of ['vp','offset','focus','eye','ball','fault'])u[key]=gl.getUniformLocation(pr,key);
+ const data=[];
+ function face(a,b,c,d,m){
+  const n=V.norm(V.cross(V.sub(b,a),V.sub(c,a)));
+  for(const v of [a,b,c,a,c,d])data.push(...v,...n,m);
+ }
+ function ring(size,r,y){
+  const pts=[];
+  for(let k=0;k<4;k++)for(let i=0;i<=5;i++){
+   const a=(k+i/5)*Math.PI/2;
+   pts.push([(k===0||k===3?1:-1)*(size-r)+r*Math.cos(a),y,(k<2?1:-1)*(size-r)+r*Math.sin(a)]);
+  }return pts;
+ }
+ function layer(s,r,y,S,R,Y,m){
+  const a=ring(s,r,y),b=ring(S,R,Y);
+  for(let i=0;i<a.length;i++){const j=(i+1)%a.length;face(a[i],b[i],b[j],a[j],m);}
+ }
+ layer(.24,.239,-2.4,.24,.239,-.36,1);
+ layer(.34,.12,-.4,.398,.14,-.33,3);
+ layer(.398,.14,-.33,.398,.14,-.105,1);
+ layer(.398,.14,-.105,.416,.14,-.06,2);
+ layer(.416,.14,-.06,.416,.14,-.035,0);
+ layer(.416,.14,-.035,.372,.11,0,0);
+
+ layer(.372,.11,0,.002,.001,.002,0);
+ const count=data.length/7;
+ const sphere=new Mesh();sphere.sphere(0,0,0,.409,C.gold);
+ for(let i=0;i<sphere.a.length;i+=10)data.push(...sphere.a.slice(i,i+6),4);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ for(const [name,num,off] of [['pos',3,0],['nor',3,12],['kind',1,24]]){
+  const j=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,num,gl.FLOAT,false,28,off);
+ }
+ return {gl,u,count,ballCount:data.length/7-count};
+}
+function drawNight(){
+ const {gl,u,count,ballCount}=flightGL,ratio=Math.min(1.65,devicePixelRatio||1);
+ const w=Math.max(1,Math.round(flightCanvas.clientWidth*ratio)),h=Math.max(1,Math.round(flightCanvas.clientHeight*ratio));
+ if(flightCanvas.width!==w||flightCanvas.height!==h){flightCanvas.width=w;flightCanvas.height=h;}
+ const d=flightDist*Math.max(1,.78*h/w),a=flightYaw,b=flightPitch;
+ const eye=[d*Math.sin(a)*Math.cos(b),d*Math.sin(b),d*Math.cos(a)*Math.cos(b)];
+ const ball=[twin.x,1.2*twin.field(twin.x,twin.y).h+.414,twin.y];
+ const focus=follow?[twin.x,ball[1]-.34,twin.y]:[0,.52,0];
+ const vp=camera(eye,w/h);
+ for(let j=0;j<16;j+=4){vp[j]+=(w>h?.115:0)*vp[j+3];vp[j+1]+=(w>h?.005:-.2)*vp[j+3];}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniformMatrix4fv(u.vp,false,vp);gl.uniform3fv(u.focus,focus);gl.uniform3fv(u.eye,eye.map((x,i)=>x+focus[i]));gl.uniform3fv(u.ball,ball);
+ for(const c of twin.cells){
+  gl.uniform3f(u.offset,c.x,c.h*1.2,c.y);gl.uniform1f(u.fault,twin.diagnosed.has(c.id)?1:0);gl.drawArrays(gl.TRIANGLES,0,count);
+ }
+ gl.uniform3fv(u.offset,ball);gl.drawArrays(gl.TRIANGLES,count,ballCount);
+ // Pin a label to a visible actuator using the actual view-projection matrix.
+ let best=null;
+ for(const c of twin.cells){
+  const x=c.x-focus[0],y=c.h*1.2-focus[1],z=c.y-focus[2];
+  const project=k=>vp[k]*x+vp[k+4]*y+vp[k+8]*z+vp[k+12];
+  const depth=project(3);if(depth<=0)continue;
+  const px=.5+.5*project(0)/depth,py=.5-.5*project(1)/depth;
+  const score=Math.hypot(px-.72,py-.635);
+  if(!best||score<best.score)best={px,py,score,c};
+ }
+ const tag=$('nfPin');tag.hidden=!best||best.score>.115||w<h;
+ if(!tag.hidden){
+  tag.style.left=best.px*100+'%';tag.style.top=best.py*100+'%';
+  tag.textContent='TILE '+(best.c.id+1)+'  /  '+(best.c.h*8).toFixed(2)+' mm';
+ }
+ const g=mapCanvas.getContext('2d'),xy=x=>180+40*x;
+ g.clearRect(0,0,360,360);
+ for(const c of twin.cells){
+  g.strokeStyle=twin.diagnosed.has(c.id)?'#ff6645':'#3e5969';g.lineWidth=2;
+  g.fillStyle='rgba(22,146,185,'+c.h*.34+')';g.beginPath();g.roundRect(xy(c.x)-17,xy(c.y)-17,34,34,5);g.fill();g.stroke();
+ }
+ g.strokeStyle='#51e5ff';g.lineWidth=4;g.beginPath();
+ for(const [x,y] of twin.trace.slice(-90))g.lineTo(xy(x),xy(y));g.stroke();
+ g.strokeStyle='white';g.beginPath();g.arc(xy(twin.tx),xy(twin.ty),14,0,Math.PI*2);g.stroke();
+ g.fillStyle='#ffac31';g.beginPath();g.arc(xy(twin.x),xy(twin.y),10,0,Math.PI*2);g.fill();
+ for(const [key,v] of Object.entries({nfX:twin.x,nfY:twin.y,nfV:twin.speed,nfE:twin.error}))$(key).textContent=(40*v).toFixed(1);
+ $('nfStatus').textContent=(playing?twin.stage:'Paused')+'  /  '+twin.time.toFixed(1)+' s';
+ $('nfPlay').textContent=playing?'Ⅱ':'▶';$('nfPlay').setAttribute('aria-label',playing?'Pause':'Resume');
+ $('tourRoute').setAttribute('aria-pressed',String(autoRoute));$('nfCam').textContent=follow?'Overview':'Follow';
+}
+function setFlight(on){
+ if(on===flying)return;
+ if(on&&!flightGL){try{flightGL=initFlight();}catch(e){alert(e.message);return;}}
+ flying=on;document.body.classList.toggle('flying',on);lastRender=-Infinity;
+ if(on){$('nfExit').focus();drawNight();}
+ else{autoRoute=false;$('launchNight').focus({preventScroll:true});metrics();}
+}
+function advanceRoute(delta){
+ waypoint=(waypoint+delta+route.length)%route.length;twin.setTarget(...route[waypoint]);routeStart=twin.time;
+}
+$('launchNight').onclick=()=>setFlight(true);
+$('nfExit').onclick=()=>{setFlight(false);if(location.hash==='#night')location.hash='';};
+$('nfRestart').onclick=()=>{fresh();waypoint=0;routeStart=0;playing=true;};
+$('nfPlay').onclick=()=>playing=!playing;
+$('nfNext').onclick=()=>advanceRoute(1);$('nfPrev').onclick=()=>advanceRoute(-1);
+$('tourRoute').onclick=()=>{autoRoute=!autoRoute;if(autoRoute)advanceRoute(1);};
+$('nfCam').onclick=()=>{follow=!follow;flightDist=follow?5.9:14;flightPitch=follow?.32:.79;flightYaw=.48;};
+mapCanvas.onclick=e=>{
+ const r=mapCanvas.getBoundingClientRect();autoRoute=false;
+ twin.setTarget(Math.floor(9*(e.clientX-r.left)/r.width)-4,Math.floor(9*(e.clientY-r.top)/r.height)-4);
+};
+flightCanvas.onpointerdown=e=>{flightCanvas.setPointerCapture(e.pointerId);flightDrag=[e.clientX,e.clientY,flightYaw,flightPitch];};
+flightCanvas.onpointermove=e=>{if(flightDrag){flightYaw=flightDrag[2]+.007*(e.clientX-flightDrag[0]);flightPitch=clamp(flightDrag[3]+.006*(e.clientY-flightDrag[1]),.15,1.48);}};
+flightCanvas.onpointerup=flightCanvas.onpointercancel=()=>flightDrag=null;
+flightCanvas.onwheel=e=>{e.preventDefault();flightDist=clamp(flightDist*Math.exp(e.deltaY*.001),3,20);};
+document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape')$('nfExit').click();});
+if(location.hash==='#night'){autoRoute=true;setFlight(true);}
 
 </script></body></html>

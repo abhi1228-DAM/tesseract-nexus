@@ -55,8 +55,17 @@ final class Test: NSObject, WKNavigationDelegate {
               el('pin').click();check(wave.cells[40].bad,'pin');
               drawField(performance.now());check(renderer.hits.length===81&&renderer.gl.getError()===0,'field rendering');
               el('leaveField').click();check(!activeField&&twin.steps===before,'resume');
-              el('launchField').click();drawField(performance.now());
-              return 'PASS kinetic lab and tile grid, WebGL, zone hold, timeline, speed, view, presentation and benchmark';
+              el('launchNight').click();
+              check(flying,'night');
+              el('nfNext').click();check(twin.ty===3,'next');
+              el('nfPrev').click();check(twin.tx===3.2,'previous');
+              el('nfCam').click();check(!follow,'overview');el('nfCam').click();
+              el('nfExit').click();check(!flying,'return');
+              el('launchNight').click();el('nfRestart').click();el('nfPlay').click();
+              for(let i=0;i<360;i++)twin.tick();
+              drawNight();check(flightGL.gl.getError()===0&&!playing,'Night Flight rendering');
+              check(el('nfV').textContent===(40*twin.speed).toFixed(1),'telemetry');
+              return 'PASS night, kinetic lab and tile grid, WebGL, zone hold, timeline, speed, view, presentation and benchmark';
             })()
             """){out,err in
                 guard err==nil, let result=out as? String,result.hasPrefix("PASS") else {print(err as Any);exit(1)}
