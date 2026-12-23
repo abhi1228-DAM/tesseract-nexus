@@ -80,4 +80,9 @@ function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now
  drawNight();
 }else{if(renderer)renderer.draw(twin,'transport',view);metrics();}
 lastRender=now;}requestAnimationFrame(loop);}
-requestAnimationFrame(loop);
+// The browser can paint between script tags on a streamed page.
+// Start after both the kinetic and flight controllers have initialized.
+document.addEventListener('DOMContentLoaded',()=>{
+ prev=performance.now();
+ requestAnimationFrame(loop);
+},{once:true});

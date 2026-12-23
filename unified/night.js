@@ -112,7 +112,7 @@ function drawNight(){
  g.strokeStyle='white';g.beginPath();g.arc(xy(twin.tx),xy(twin.ty),14,0,Math.PI*2);g.stroke();
  g.fillStyle='#ffac31';g.beginPath();g.arc(xy(twin.x),xy(twin.y),10,0,Math.PI*2);g.fill();
  for(const [key,v] of Object.entries({nfX:twin.x,nfY:twin.y,nfV:twin.speed,nfE:twin.error}))$(key).textContent=(40*v).toFixed(1);
- $('nfStatus').textContent=(playing?twin.stage:'Paused')+'  /  '+twin.time.toFixed(1)+' s';
+ $('nfStatus').textContent=(playing?(twin.steps<200?'Initial sensor scan':twin.stage):'Paused')+'  /  '+twin.time.toFixed(1)+' s';
  $('nfPlay').textContent=playing?'Ⅱ':'▶';$('nfPlay').setAttribute('aria-label',playing?'Pause':'Resume');
  $('tourRoute').setAttribute('aria-pressed',String(autoRoute));$('nfCam').textContent=follow?'Overview':'Follow';
 }

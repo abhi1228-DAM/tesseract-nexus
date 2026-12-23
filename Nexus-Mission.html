@@ -1221,7 +1221,12 @@ function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now
  drawNight();
 }else{if(renderer)renderer.draw(twin,'transport',view);metrics();}
 lastRender=now;}requestAnimationFrame(loop);}
-requestAnimationFrame(loop);
+// The browser can paint between script tags on a streamed page.
+// Start after both the kinetic and flight controllers have initialized.
+document.addEventListener('DOMContentLoaded',()=>{
+ prev=performance.now();
+ requestAnimationFrame(loop);
+},{once:true});
 
 </script><script>
 // A separate damped spring lattice for the interactive mode. No device output.
@@ -1428,7 +1433,7 @@ function drawNight(){
  g.strokeStyle='white';g.beginPath();g.arc(xy(twin.tx),xy(twin.ty),14,0,Math.PI*2);g.stroke();
  g.fillStyle='#ffac31';g.beginPath();g.arc(xy(twin.x),xy(twin.y),10,0,Math.PI*2);g.fill();
  for(const [key,v] of Object.entries({nfX:twin.x,nfY:twin.y,nfV:twin.speed,nfE:twin.error}))$(key).textContent=(40*v).toFixed(1);
- $('nfStatus').textContent=(playing?twin.stage:'Paused')+'  /  '+twin.time.toFixed(1)+' s';
+ $('nfStatus').textContent=(playing?(twin.steps<200?'Initial sensor scan':twin.stage):'Paused')+'  /  '+twin.time.toFixed(1)+' s';
  $('nfPlay').textContent=playing?'Ⅱ':'▶';$('nfPlay').setAttribute('aria-label',playing?'Pause':'Resume');
  $('tourRoute').setAttribute('aria-pressed',String(autoRoute));$('nfCam').textContent=follow?'Overview':'Follow';
 }
