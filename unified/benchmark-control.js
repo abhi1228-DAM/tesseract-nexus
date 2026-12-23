@@ -1,5 +1,7 @@
 const fs=require('fs'),{Twin}=require('../twin/model'),{attach}=require('./predict');
-let seed=4851267;
+const holdout=process.argv.includes('--holdout');
+let seed=holdout?87120401:4851267;
+const output=__dirname+(holdout?'/control-holdout':'/control');
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
 const pos=i=>[i%3-1,Math.floor(i/3)-1];
 function run(config,enhanced){
@@ -48,6 +50,6 @@ const columns=Object.keys(rows[0].base);
 const csv=['id,start,target,drag,jam,at,'+['base','new'].flatMap(k=>columns.map(c=>k+'_'+c)).join(',')];
 for(const {id,start,target,drag,jam,at,base,new:improved} of rows)
  csv.push([id,start,target,drag,jam,at,...[base,improved].flatMap(r=>columns.map(c=>typeof r[c]==='number'?round(r[c]):r[c]))].join(','));
-fs.writeFileSync(__dirname+'/control.csv',csv.join('\n')+'\n');
-fs.writeFileSync(__dirname+'/control.json',JSON.stringify(summary,null,2)+'\n');
+fs.writeFileSync(output+'.csv',csv.join('\n')+'\n');
+fs.writeFileSync(output+'.json',JSON.stringify(summary,null,2)+'\n');
 console.log(summary);

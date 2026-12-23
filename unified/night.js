@@ -372,7 +372,7 @@ $('tiServo').value='4';
 $('tiJam').onclick=()=>{
  const t=prototypePlant,c=t.cells[Number($('tiServo').value)];
  c.bad=!c.bad;t.hold=0;t.arrived=null;t.strikes.fill(0);t.diagnosed.clear();
- if(!c.bad)t.detectedAt=null;
+ if(!c.bad)t.resetObserver();
 };
 const results=/*CONTROL*/null;
 $('tiReport').onclick=()=>{

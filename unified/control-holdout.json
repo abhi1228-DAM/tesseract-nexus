@@ -1,0 +1,62 @@
+{
+  "healthy": {
+    "n": 250,
+    "base": {
+      "success": 241,
+      "finalMM": 3.5837,
+      "settledS": 7.861,
+      "travelMM": 7.6262
+    },
+    "new": {
+      "success": 250,
+      "finalMM": 0.6982,
+      "settledS": 5.1543,
+      "travelMM": 8.9487,
+      "detected": 0,
+      "falseAlarms": 0,
+      "detectS": null,
+      "forecastMM": 0.0113,
+      "inertiaMM": 0.0217
+    }
+  },
+  "jam": {
+    "n": 750,
+    "base": {
+      "success": 351,
+      "finalMM": 11.397,
+      "settledS": 7.115,
+      "travelMM": 8.5373
+    },
+    "new": {
+      "success": 750,
+      "finalMM": 1.2847,
+      "settledS": 5.2576,
+      "travelMM": 7.1791,
+      "detected": 750,
+      "falseAlarms": 0,
+      "detectS": 0.9477,
+      "forecastMM": 0.0108,
+      "inertiaMM": 0.0211
+    }
+  },
+  "all": {
+    "n": 1000,
+    "base": {
+      "success": 592,
+      "finalMM": 9.4437,
+      "settledS": 7.4187,
+      "travelMM": 8.3096
+    },
+    "new": {
+      "success": 1000,
+      "finalMM": 1.1381,
+      "settledS": 5.2318,
+      "travelMM": 7.6215,
+      "detected": 750,
+      "falseAlarms": 0,
+      "detectS": 0.9477,
+      "forecastMM": 0.011,
+      "inertiaMM": 0.0212
+    }
+  }
+}
