@@ -4,6 +4,8 @@ Launch with `python3 studio/serve.py --open` (loopback port 8880). Alternatively
 
 ## Titanium
 
+[Predictive control, fault injection and benchmark results](titanium-control.md)
+
 Open [Titanium](http://127.0.0.1:8880/lab/mission#titanium) with Studio running, or select Titanium in Mission control.
 
 ![Titanium servo assembly with telemetry sidebar](titanium.jpg)

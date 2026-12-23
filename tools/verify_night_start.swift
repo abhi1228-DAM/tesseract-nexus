@@ -33,9 +33,14 @@ final class Test: NSObject, WKNavigationDelegate {
                     if(!last){
                       $('tiMenu').click();$('tiSplit').click();drawNight();
                       if(!exploded)throw Error('Exploded assembly');
+                      $('tiServo').value='4';$('tiJam').click();
                     }else if(exploded){
                       $('tiMenu').click();$('tiSplit').click();drawNight();
                       if(exploded)throw Error('Assembly');
+                      if(!twin.diagnosed.has(4)||!Number.isFinite(twin.predictionError))throw Error('Recovery');
+                      $('tiJam').click();$('tiReport').click();
+                      if(!$('tiResults').open||!$('tiNumbers').textContent.includes('1000'))throw Error('Report');
+                      $('tiClose').click();
                     }else{
                       const r=mapCanvas.getBoundingClientRect();
                       for(let i=0;i<9;i++){

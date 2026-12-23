@@ -107,6 +107,7 @@ class Twin {
     }
     desired+=correction;
    }
+   if(this.heightCommand && shape==="transport")desired=this.heightCommand[c.id];
    c.flash*=.88;
    if(c.bad)continue;
    let drive=clamp(8*(clamp(desired,0,1)-c.h),-1.8,1.8);

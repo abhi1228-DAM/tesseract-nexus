@@ -174,7 +174,7 @@ function initFlight(){
   m.box(0,-1.39,.52,.38,1.46,.34,C.silver,1);
   m.rod([0,-2,.5],[0,-2,.98],.128,C.silver,1);
  });
- part('link',m=>m.rod([0,0,0],[1.65,0,0],.065,C.silver,1));
+ part('link',m=>m.rod([0,0,0],[2.12,0,0],.065,C.silver,1));
  part('horn',m=>{
   m.rod([0,0,0],[.77,0,0],.12,C.white,white);
   for(const x of [0,.77]){
@@ -196,7 +196,7 @@ let exploded=false,prototypePlant;
 const capRoute=[[1,0],[0,1],[-1,-1],[1,1],[-1,0]];
 function activePlant(){return flying&&titanium?prototypePlant:twin;}
 function startPrototype(){
- prototypePlant=new Twin({size:3,start:[-1,0],target:capRoute[0]});
+ prototypePlant=TitaniumControl.attach(new Twin({size:3,start:[-1,0],target:capRoute[0]}));
  waypoint=routeStart=0;autoRoute=true;
 }
 function drawPrototype(heights){
@@ -208,10 +208,11 @@ function drawPrototype(heights){
  draw('frame');
  heights.forEach((h,i)=>{
   const x=(i%3-1)*3,z=(Math.floor(i/3)-1)*3,lift=h*1.2;
+  gl.uniform1f(u.fault,prototypePlant.diagnosed.has(i)?1:0);
   draw('cap',x,lift+(exploded?1.7:0),z);
   draw('slider',x,lift,z);
   // Two rigid links meet at the elbow between the motor and the vertical slide.
-  const span=1.65+lift,angle=Math.asin((span*span+.77**2-1.65**2)/(2*span*.77));
+  const span=1.65+lift,angle=Math.asin((span*span+.77**2-2.12**2)/(2*span*.77));
   draw('horn',x,-3.65,z+.8,angle);
   draw('link',x,lift-2,z+.8,Math.atan2(.77*Math.sin(angle)-span,.77*Math.cos(angle)));
  });
@@ -275,6 +276,10 @@ function drawNight(){
  g.strokeStyle='#51e5ff';g.lineWidth=4;g.beginPath();
  for(const [x,y] of twin.trace.slice(-90))g.lineTo(xy(x),xy(y));g.stroke();
  g.strokeStyle='white';g.beginPath();g.arc(xy(twin.tx),xy(twin.ty),14,0,Math.PI*2);g.stroke();
+ if(titanium&&twin.forecast){
+  g.strokeStyle='#66ffe5';g.lineWidth=3;g.beginPath();
+  g.arc(xy(twin.forecast.x),xy(twin.forecast.y),17,0,Math.PI*2);g.stroke();
+ }
  g.fillStyle='#ffac31';g.beginPath();g.arc(xy(twin.x),xy(twin.y),10,0,Math.PI*2);g.fill();
  for(const [key,v] of Object.entries({nfX:twin.x,nfY:twin.y,nfV:twin.speed,nfE:twin.error}))$(key).textContent=(40*v).toFixed(1);
  $('nfStatus').textContent=(playing?(titanium?'Transport':twin.steps<200?'Initial sensor scan':twin.stage):'Paused')+'  /  '+twin.time.toFixed(1)+' s';
@@ -286,7 +291,14 @@ function drawElevation(){
  $('tiSplit').textContent=exploded?'Assemble':'Explode';
  $('tiSplit').setAttribute('aria-pressed',String(exploded));
  $('tiName').textContent=exploded?'Exploded view':'Servo assembly';
- $('tiMode').textContent='3 × 3 · 9 servos';
+ $('tiMode').textContent='3 × 3 · Predictive control';
+ const f=twin.forecast;
+ $('tiAhead').textContent=f?[f.x,f.y].map(v=>(v*40).toFixed(1)).join(' / ')+' mm':'Initializing';
+ const id=[...twin.diagnosed][0],jam=twin.cells.some(c=>c.bad);
+ $('tiJam').textContent=jam?'Release':'Jam';
+ $('tiServo').disabled=jam;
+ const status=id===undefined?(jam?'Testing response':'9 available'):'S'+(id+1)+' locked · '+(twin.hold>=.5?'At target':'Compensating');
+ if($('tiHealth').textContent!==status)$('tiHealth').textContent=status;
  $('tiLive').textContent=playing?'Running':'Paused';
  $('tiPath').textContent=autoRoute?'Auto · '+(waypoint+1)+' / 5':'Manual';
  const g=$('elevation').getContext('2d'),row=clamp(Math.round(twin.y)+1,0,2);
@@ -339,7 +351,7 @@ flightCanvas.onpointerdown=e=>{flightCanvas.setPointerCapture(e.pointerId);fligh
 flightCanvas.onpointermove=e=>{if(flightDrag){flightYaw=flightDrag[2]+.007*(e.clientX-flightDrag[0]);flightPitch=clamp(flightDrag[3]+.006*(e.clientY-flightDrag[1]),.15,1.48);}};
 flightCanvas.onpointerup=flightCanvas.onpointercancel=()=>flightDrag=null;
 flightCanvas.onwheel=e=>{e.preventDefault();flightDist=clamp(flightDist*Math.exp(e.deltaY*.001),3,20);};
-document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape')$('nfExit').click();});
+document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape'&&!$('tiResults').open)$('nfExit').click();});
 function tiHome(){
  follow=false;flightYaw=-.49;flightPitch=exploded?.26:.41;
  flightDist=exploded?18.8:16.8;
@@ -350,6 +362,30 @@ $('tiMenu').onclick=()=>{
  const closed=$('night').classList.toggle('fold');
  $('tiMenu').setAttribute('aria-expanded',String(!closed));
 };
+function placeControls(){
+ if(innerWidth<=900)$('tiPanel').prepend($('tiCard'));
+ else $('night').append($('tiCard'));
+}
+window.addEventListener('resize',placeControls);placeControls();
+for(let i=0;i<9;i++)$('tiServo').add(new Option('Servo '+(i+1),i));
+$('tiServo').value='4';
+$('tiJam').onclick=()=>{
+ const t=prototypePlant,c=t.cells[Number($('tiServo').value)];
+ c.bad=!c.bad;t.hold=0;t.arrived=null;t.strikes.fill(0);t.diagnosed.clear();
+ if(!c.bad)t.detectedAt=null;
+};
+const results=/*CONTROL*/null;
+$('tiReport').onclick=()=>{
+ const pct=(a,n)=>(100*a/n).toFixed(1)+'%';
+ const rows=['healthy','jam','all'].map((k,i)=>{
+  const r=results[k];return '<tr><td>'+['Healthy','One jam','Overall'][i]+' ('+r.n+')</td><td>'+pct(r.base.success,r.n)+'</td><td>'+pct(r.new.success,r.n)+'</td></tr>';
+ });
+ const r=results.all;
+ $('tiNumbers').innerHTML='<p>Fixed test set · 10 seconds per run. Success requires staying within 5 mm at under 5 mm/s for the last half second.</p><table><tr><th>Cases</th><th>Original</th><th>Predictive</th></tr>'+rows.join('')+
+ '<tr><td>Mean final error</td><td>'+r.base.finalMM.toFixed(2)+' mm</td><td>'+r.new.finalMM.toFixed(2)+' mm</td></tr><tr><td>Total travel per run</td><td>'+r.base.travelMM.toFixed(1)+' mm</td><td>'+r.new.travelMM.toFixed(1)+' mm</td></tr></table><p>Detected '+r.new.detected+' of 750 jams. Mean detection delay '+r.new.detectS.toFixed(2)+' s. Simulated feedback only. Physical performance is untested.</p>';
+ $('tiResults').showModal();
+};
+$('tiClose').onclick=()=>$('tiResults').close();
 if(innerWidth<=900)$('tiMenu').click();
 if(location.hash==='#titanium'){autoRoute=true;setFlight(true,true);}
 if(location.hash==='#night'){autoRoute=true;setFlight(true);}

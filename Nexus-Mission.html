@@ -148,6 +148,20 @@ body.flying #night.titanium{--side:clamp(250px,22vw,336px);--ice:#61eed6;backgro
 #tiPath{display:block;font-size:19px;font-weight:400;margin-top:4px}
 @media(max-width:1050px){#night.titanium button{padding:9px 8px;font-size:12px}.titanium .nf-dock{gap:4px}.titanium .nf-note{font-size:8px}}
 @media(max-width:900px){.titanium #flightScene{left:0;width:100%;height:calc(100% - 182px)}.titanium #tiPanel{z-index:4;box-shadow:12px 0 45px #0005}.titanium .nf-dock{left:0;flex-wrap:wrap;height:118px;padding:10px 6%}.titanium .nf-note,.titanium #tiCard,.titanium .nf-head span{display:none}.titanium #nfStatus{left:15px;bottom:128px}#tiTitle{left:15px}#night.titanium .nf-head{gap:10px;padding:0 12px}.titanium #nfExit{margin-left:auto}}
+
+#night.titanium #tiCard{pointer-events:auto;width:209px}
+#tiCard hr{border:0;border-top:1px solid #ffffff30;margin:12px 0}
+#tiCard output{display:block;color:#75f0db;font-size:13px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+#night #tiCard button,#tiCard select{font:12px system-ui;background:#182c39;color:#fff;border-radius:6px;border:1px solid #ffffff40;padding:7px}
+#tiCard select{width:90px}
+#night #tiCard button:hover{border-color:#60eed8}
+#night #tiCard #tiReport{width:100%;margin-top:9px}
+#tiResults{margin:auto;color:#e8f4fa;background:#111f29;border:1px solid #496779;border-radius:16px;width:min(510px,94vw);padding:25px;line-height:1.6}
+#tiResults::backdrop{background:#010609ad}
+#tiResults table{width:100%;font-size:14px;margin:15px 0;text-align:left}
+#tiResults p{font-size:13px;color:#bad0db;margin:12px 0}
+#tiResults strong{font-size:21px}
+@media(max-width:900px){#night.titanium #tiPanel #tiCard{display:block;position:static;width:100%;margin:12px 0}}
 </style>
 <div id="night">
 <canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
@@ -156,7 +170,8 @@ body.flying #night.titanium{--side:clamp(250px,22vw,336px);--ice:#61eed6;backgro
 <div class="nf-mini"><span id="mapTitle">Overhead · 9 × 9</span><canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
 <div id="tiPanel"><div><label>System telemetry</label><b id="tiLive"></b><div id="tiStats"></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
 <div class="tiOnly" id="tiTitle"><label>Titanium &nbsp; / &nbsp; Digital twin</label><b id="tiName"></b><span id="tiMode"></span></div>
-<div class="tiOnly" id="tiCard"><label>Ball route</label><b id="tiPath"></b></div>
+<div class="tiOnly" id="tiCard"><label>Ball route</label><b id="tiPath"></b><hr><label>100 ms forecast</label><output id="tiAhead"></output><label>Servo recovery</label><output id="tiHealth" aria-live="polite"></output><select id="tiServo" aria-label="Servo to jam"></select> <button id="tiJam">Jam</button><button id="tiReport">1,000 trial results</button></div>
+<dialog id="tiResults"><strong>3 × 3 simulation results</strong><div id="tiNumbers"></div><button id="tiClose">Close</button></dialog>
 <div id="nfPin" hidden></div><div id="nfStatus"></div>
 <div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button><button class="tiOnly" id="tiHome">Recenter</button><button class="tiOnly" id="tiSplit">Explode</button></div>
 <div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
@@ -271,6 +286,7 @@ class Twin {
     }
     desired+=correction;
    }
+   if(this.heightCommand && shape==="transport")desired=this.heightCommand[c.id];
    c.flash*=.88;
    if(c.bad)continue;
    let drive=clamp(8*(clamp(desired,0,1)-c.h),-1.8,1.8);
@@ -1357,6 +1373,73 @@ function drawField(now){
 if(location.hash==='#kinetic')toggleField(true);
 
 </script><script>
+// Titanium: learned 100 ms forward dynamics, evaluated at 10 Hz.
+// The controller sees encoder heights, pulse accumulators and ball state only.
+const TitaniumControl=(()=>{
+ const clip=(x,a=-1,b=1)=>Math.min(b,Math.max(a,x));
+ const weights=/*FIT*/[0.8266922633,-1.5792354151,-1.855614285];
+ function slope(h,x,y){
+  let w=0,z=0,a=0,b=0,c=0,d=0;
+  for(let i=0;i<9;i++){
+   const dx=i%3-1-x,dy=Math.floor(i/3)-1-y,q=Math.exp(-(dx*dx+dy*dy)/.85);
+   w+=q;z+=q*h[i];a+=q*dx;b+=q*dy;c+=q*dx*h[i];d+=q*dy*h[i];
+  }
+  return [(c-a*z/w)*2/(.85*w),(d-b*z/w)*2/(.85*w)];
+ }
+ // Nominal pulse drive, including the same rate limit and quantization as Twin.
+ function endpoint(c,target){
+  let h=c.h,u=c.u;
+  for(let j=0;j<12;j++){
+   u=u*Math.exp(-1/19.2)+clip(8*(target-h),-1.8,1.8)/.96;
+   if(Math.abs(u)>=1){const sign=Math.sign(u);u-=sign;h=clip(h+.008*sign,0,1);}
+  }
+  return h;
+ }
+ function features(t,h){
+  const start=slope(t.cells.map(c=>c.h),t.x,t.y);
+  const end=slope(h,t.x+.05*t.vx,t.y+.05*t.vy);
+  return [[t.vx,start[0],end[0]],[t.vy,start[1],end[1]]];
+ }
+ function control(t){
+  const dx=t.tx-t.x,dy=t.ty-t.y,scale=Math.min(1.65,1.25/Math.max(.001,Math.hypot(dx,dy)));
+  const locked=t.cells.find(c=>t.diagnosed.has(c.id));
+  const offset=locked?locked.h:.5+(t.steps%240<36?.035:t.steps%240<72?-.035:0);
+  let best=Infinity,choice;
+  for(const ax of [-.22,-.11,-.05,0,.05,.11,.22])for(const ay of [-.22,-.11,-.05,0,.05,.11,.22]){
+   const cmd=t.cells.map(c=>clip(offset-ax*(c.x-(locked?.x??0))-ay*(c.y-(locked?.y??0)),0,1));
+   const h=t.cells.map((c,i)=>endpoint(c,cmd[i]));
+   const [vx,vy]=features(t,h).map(([v,g,k])=>weights[0]*v+weights[1]*g+weights[2]*k);
+   const cost=(vx-scale*dx)**2+(vy-scale*dy)**2+.3*(ax*ax+ay*ay)+.075*cmd.reduce((s,v,i)=>s+(v-t.cells[i].h)**2,0);
+   if(cost<best){
+    best=cost;choice={cmd,h,x:clip(t.x+.05*(vx+t.vx)),y:clip(t.y+.05*(vy+t.vy))};
+   }
+  }
+  return choice;
+ }
+ function attach(t){
+  const tick=t.tick.bind(t);
+  t.diagnosed=new Set();t.strikes=Array(9).fill(0);t.forecast=null;
+  t.tick=()=>{
+   if(t.steps%12===0){
+    t.forecast=control(t);t.heightCommand=t.forecast.cmd;
+   }
+   tick();
+   if(t.steps%12)return;
+   t.predictionError=40*Math.hypot(t.x-t.forecast.x,t.y-t.forecast.y);
+   for(const c of t.cells){
+    const i=c.id;
+    if(t.diagnosed.has(i))continue;
+    t.strikes[i]=Math.abs(c.h-t.forecast.h[i])>.004?t.strikes[i]+1:0;
+    if(t.strikes[i]>=2){t.diagnosed.add(i);t.detectedAt=t.time;}
+   }
+  };
+  return t;
+ }
+ return {attach,features,endpoint,weights};
+})();
+if(typeof module!=='undefined')module.exports=TitaniumControl;
+
+</script><script>
 // Dedicated scene for the mission's actual state. All dimensions in cell pitches.
 let titanium=false,flying=false,flightGL,autoRoute=false,waypoint=0,flightYaw=.48,flightPitch=.32,flightDist=5.9,follow=true,flightDrag,routeStart=0;
 const route=[[3.2,0],[0,3],[-3,-2],[2.5,2.5],[-3.2,0]];
@@ -1533,7 +1616,7 @@ function initFlight(){
   m.box(0,-1.39,.52,.38,1.46,.34,C.silver,1);
   m.rod([0,-2,.5],[0,-2,.98],.128,C.silver,1);
  });
- part('link',m=>m.rod([0,0,0],[1.65,0,0],.065,C.silver,1));
+ part('link',m=>m.rod([0,0,0],[2.12,0,0],.065,C.silver,1));
  part('horn',m=>{
   m.rod([0,0,0],[.77,0,0],.12,C.white,white);
   for(const x of [0,.77]){
@@ -1555,7 +1638,7 @@ let exploded=false,prototypePlant;
 const capRoute=[[1,0],[0,1],[-1,-1],[1,1],[-1,0]];
 function activePlant(){return flying&&titanium?prototypePlant:twin;}
 function startPrototype(){
- prototypePlant=new Twin({size:3,start:[-1,0],target:capRoute[0]});
+ prototypePlant=TitaniumControl.attach(new Twin({size:3,start:[-1,0],target:capRoute[0]}));
  waypoint=routeStart=0;autoRoute=true;
 }
 function drawPrototype(heights){
@@ -1567,10 +1650,11 @@ function drawPrototype(heights){
  draw('frame');
  heights.forEach((h,i)=>{
   const x=(i%3-1)*3,z=(Math.floor(i/3)-1)*3,lift=h*1.2;
+  gl.uniform1f(u.fault,prototypePlant.diagnosed.has(i)?1:0);
   draw('cap',x,lift+(exploded?1.7:0),z);
   draw('slider',x,lift,z);
   // Two rigid links meet at the elbow between the motor and the vertical slide.
-  const span=1.65+lift,angle=Math.asin((span*span+.77**2-1.65**2)/(2*span*.77));
+  const span=1.65+lift,angle=Math.asin((span*span+.77**2-2.12**2)/(2*span*.77));
   draw('horn',x,-3.65,z+.8,angle);
   draw('link',x,lift-2,z+.8,Math.atan2(.77*Math.sin(angle)-span,.77*Math.cos(angle)));
  });
@@ -1634,6 +1718,10 @@ function drawNight(){
  g.strokeStyle='#51e5ff';g.lineWidth=4;g.beginPath();
  for(const [x,y] of twin.trace.slice(-90))g.lineTo(xy(x),xy(y));g.stroke();
  g.strokeStyle='white';g.beginPath();g.arc(xy(twin.tx),xy(twin.ty),14,0,Math.PI*2);g.stroke();
+ if(titanium&&twin.forecast){
+  g.strokeStyle='#66ffe5';g.lineWidth=3;g.beginPath();
+  g.arc(xy(twin.forecast.x),xy(twin.forecast.y),17,0,Math.PI*2);g.stroke();
+ }
  g.fillStyle='#ffac31';g.beginPath();g.arc(xy(twin.x),xy(twin.y),10,0,Math.PI*2);g.fill();
  for(const [key,v] of Object.entries({nfX:twin.x,nfY:twin.y,nfV:twin.speed,nfE:twin.error}))$(key).textContent=(40*v).toFixed(1);
  $('nfStatus').textContent=(playing?(titanium?'Transport':twin.steps<200?'Initial sensor scan':twin.stage):'Paused')+'  /  '+twin.time.toFixed(1)+' s';
@@ -1645,7 +1733,14 @@ function drawElevation(){
  $('tiSplit').textContent=exploded?'Assemble':'Explode';
  $('tiSplit').setAttribute('aria-pressed',String(exploded));
  $('tiName').textContent=exploded?'Exploded view':'Servo assembly';
- $('tiMode').textContent='3 × 3 · 9 servos';
+ $('tiMode').textContent='3 × 3 · Predictive control';
+ const f=twin.forecast;
+ $('tiAhead').textContent=f?[f.x,f.y].map(v=>(v*40).toFixed(1)).join(' / ')+' mm':'Initializing';
+ const id=[...twin.diagnosed][0],jam=twin.cells.some(c=>c.bad);
+ $('tiJam').textContent=jam?'Release':'Jam';
+ $('tiServo').disabled=jam;
+ const status=id===undefined?(jam?'Testing response':'9 available'):'S'+(id+1)+' locked · '+(twin.hold>=.5?'At target':'Compensating');
+ if($('tiHealth').textContent!==status)$('tiHealth').textContent=status;
  $('tiLive').textContent=playing?'Running':'Paused';
  $('tiPath').textContent=autoRoute?'Auto · '+(waypoint+1)+' / 5':'Manual';
  const g=$('elevation').getContext('2d'),row=clamp(Math.round(twin.y)+1,0,2);
@@ -1698,7 +1793,7 @@ flightCanvas.onpointerdown=e=>{flightCanvas.setPointerCapture(e.pointerId);fligh
 flightCanvas.onpointermove=e=>{if(flightDrag){flightYaw=flightDrag[2]+.007*(e.clientX-flightDrag[0]);flightPitch=clamp(flightDrag[3]+.006*(e.clientY-flightDrag[1]),.15,1.48);}};
 flightCanvas.onpointerup=flightCanvas.onpointercancel=()=>flightDrag=null;
 flightCanvas.onwheel=e=>{e.preventDefault();flightDist=clamp(flightDist*Math.exp(e.deltaY*.001),3,20);};
-document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape')$('nfExit').click();});
+document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape'&&!$('tiResults').open)$('nfExit').click();});
 function tiHome(){
  follow=false;flightYaw=-.49;flightPitch=exploded?.26:.41;
  flightDist=exploded?18.8:16.8;
@@ -1709,6 +1804,91 @@ $('tiMenu').onclick=()=>{
  const closed=$('night').classList.toggle('fold');
  $('tiMenu').setAttribute('aria-expanded',String(!closed));
 };
+function placeControls(){
+ if(innerWidth<=900)$('tiPanel').prepend($('tiCard'));
+ else $('night').append($('tiCard'));
+}
+window.addEventListener('resize',placeControls);placeControls();
+for(let i=0;i<9;i++)$('tiServo').add(new Option('Servo '+(i+1),i));
+$('tiServo').value='4';
+$('tiJam').onclick=()=>{
+ const t=prototypePlant,c=t.cells[Number($('tiServo').value)];
+ c.bad=!c.bad;t.hold=0;t.arrived=null;t.strikes.fill(0);t.diagnosed.clear();
+ if(!c.bad)t.detectedAt=null;
+};
+const results={
+  "healthy": {
+    "n": 250,
+    "base": {
+      "success": 247,
+      "finalMM": 3.5608,
+      "settledS": 8.0428,
+      "travelMM": 7.7082
+    },
+    "new": {
+      "success": 250,
+      "finalMM": 0.309,
+      "settledS": 2.7169,
+      "travelMM": 86.3898,
+      "detected": 0,
+      "falseAlarms": 0,
+      "detectS": null,
+      "forecastMM": 0.0169,
+      "inertiaMM": 0.079
+    }
+  },
+  "jam": {
+    "n": 750,
+    "base": {
+      "success": 391,
+      "finalMM": 10.1917,
+      "settledS": 6.956,
+      "travelMM": 8.1561
+    },
+    "new": {
+      "success": 748,
+      "finalMM": 0.519,
+      "settledS": 2.7545,
+      "travelMM": 65.0934,
+      "detected": 750,
+      "falseAlarms": 0,
+      "detectS": 0.3557,
+      "forecastMM": 0.0174,
+      "inertiaMM": 0.0828
+    }
+  },
+  "all": {
+    "n": 1000,
+    "base": {
+      "success": 638,
+      "finalMM": 8.534,
+      "settledS": 7.3768,
+      "travelMM": 8.0441
+    },
+    "new": {
+      "success": 998,
+      "finalMM": 0.4665,
+      "settledS": 2.7451,
+      "travelMM": 70.4175,
+      "detected": 750,
+      "falseAlarms": 0,
+      "detectS": 0.3557,
+      "forecastMM": 0.0173,
+      "inertiaMM": 0.0818
+    }
+  }
+};
+$('tiReport').onclick=()=>{
+ const pct=(a,n)=>(100*a/n).toFixed(1)+'%';
+ const rows=['healthy','jam','all'].map((k,i)=>{
+  const r=results[k];return '<tr><td>'+['Healthy','One jam','Overall'][i]+' ('+r.n+')</td><td>'+pct(r.base.success,r.n)+'</td><td>'+pct(r.new.success,r.n)+'</td></tr>';
+ });
+ const r=results.all;
+ $('tiNumbers').innerHTML='<p>Fixed test set · 10 seconds per run. Success requires staying within 5 mm at under 5 mm/s for the last half second.</p><table><tr><th>Cases</th><th>Original</th><th>Predictive</th></tr>'+rows.join('')+
+ '<tr><td>Mean final error</td><td>'+r.base.finalMM.toFixed(2)+' mm</td><td>'+r.new.finalMM.toFixed(2)+' mm</td></tr><tr><td>Total travel per run</td><td>'+r.base.travelMM.toFixed(1)+' mm</td><td>'+r.new.travelMM.toFixed(1)+' mm</td></tr></table><p>Detected '+r.new.detected+' of 750 jams. Mean detection delay '+r.new.detectS.toFixed(2)+' s. Simulated feedback only. Physical performance is untested.</p>';
+ $('tiResults').showModal();
+};
+$('tiClose').onclick=()=>$('tiResults').close();
 if(innerWidth<=900)$('tiMenu').click();
 if(location.hash==='#titanium'){autoRoute=true;setFlight(true,true);}
 if(location.hash==='#night'){autoRoute=true;setFlight(true);}
