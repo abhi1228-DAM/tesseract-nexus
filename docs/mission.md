@@ -8,11 +8,10 @@ Open [Titanium](http://127.0.0.1:8880/lab/mission#titanium) with Studio running,
 
 ![Titanium servo assembly with telemetry sidebar](titanium.jpg)
 
-The 3 × 3 concept groups the simulated 9 × 9 surface into nine zones. Each teal cap displays its zone’s mean height. Ball motion and telemetry still use the original 81-cell model. The visible ball sits above the grouped caps and vertical travel is amplified 6×. The linkages illustrate motion only. This view does not validate real servos or predict the dynamics of a nine-servo prototype.
+Titanium runs its own 3 × 3 simulation. Each teal cap corresponds to one actuator with an 8 mm stroke and 40 mm pitch. The 3D view exaggerates vertical travel 2×. The elevation chart shows the three actuators in the row nearest the ball. The linkages are illustrative and have not been validated on hardware.
 
 - Choose **Explode** to lift the caps and remove the front cover. Choose **Assemble** to restore it.
-- Choose **9 × 9 array** to see the individual cells during the same run.
-- Toggle the sidebar with **☰**. Select a destination on its map or enable **Auto route**. The elevation chart follows the nearest row of the underlying array.
+- Toggle the sidebar with **☰**. Select one of nine destinations on the map or enable **Auto route**. Restart resets the nine actuators and starts the route again.
 - Drag to orbit, scroll to zoom, or select **Follow** to track the ball. **Recenter** restores the default view.
 
 ## One simulated plant

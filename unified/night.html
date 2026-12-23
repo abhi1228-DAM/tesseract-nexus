@@ -67,11 +67,11 @@ body.flying #night.titanium{--side:clamp(250px,22vw,336px);--ice:#61eed6;backgro
 <canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
 <div class="nf-head"><button class="tiOnly" id="tiMenu" aria-label="Toggle telemetry" aria-expanded="true">☰</button><i></i><strong>Tesseract Nexus</strong><span id="finish">Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
 <div class="nf-data"><h2>Wave<br>transport</h2><div><label>Ball X · mm</label><b id="nfX"></b></div><div><label>Ball Y · mm</label><b id="nfY"></b></div><div><label>Speed · mm/s</label><b id="nfV"></b></div><div><label>Target error · mm</label><b id="nfE"></b></div></div>
-<div class="nf-mini">Overhead · 9 × 9<canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
+<div class="nf-mini"><span id="mapTitle">Overhead · 9 × 9</span><canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
 <div id="tiPanel"><div><label>System telemetry</label><b id="tiLive"></b><div id="tiStats"></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
 <div class="tiOnly" id="tiTitle"><label>Titanium &nbsp; / &nbsp; Digital twin</label><b id="tiName"></b><span id="tiMode"></span></div>
 <div class="tiOnly" id="tiCard"><label>Ball route</label><b id="tiPath"></b></div>
 <div id="nfPin" hidden></div><div id="nfStatus"></div>
-<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button><button class="tiOnly" id="tiHome">Recenter</button><button class="tiOnly" id="tiGrid"></button><button class="tiOnly" id="tiSplit">Explode</button></div>
+<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button><button class="tiOnly" id="tiHome">Recenter</button><button class="tiOnly" id="tiSplit">Explode</button></div>
 <div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
 </div>

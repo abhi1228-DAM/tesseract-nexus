@@ -24,20 +24,27 @@ final class Test: NSObject, WKNavigationDelegate {
                   if(window.faultsAtLoad.length)throw Error(window.faultsAtLoad.join(', '));
                   if(!flying||!playing||!autoRoute||flightGL.gl.getError())throw Error('Inactive flight');
                   if(location.hash==='#titanium' && (!titanium || !document.getElementById('tiPanel').contains(mapCanvas) || !document.getElementById('rowNumber').textContent))throw Error('Titanium layout');
-                  const sample={time:twin.time,x:twin.x,y:twin.y,waypoint};
+                  const twin=activePlant();const sample={time:twin.time,x:twin.x,y:twin.y,waypoint};
                   const last=window.lastFlight;
                   if(!sample.time || (last && sample.time<=last.time))throw Error('Clock stalled');
                   if(last && Math.hypot(sample.x-last.x,sample.y-last.y)<.1)throw Error('No ball motion');
                   if(titanium){
+                    if(twin.size!==3||twin.cells.length!==9||!$('mapTitle').textContent.includes('3 × 3'))throw Error('Grid');
                     if(!last){
                       $('tiMenu').click();$('tiSplit').click();drawNight();
-                      if(!exploded||detail||!zones().every(Number.isFinite))throw Error('Exploded assembly');
+                      if(!exploded)throw Error('Exploded assembly');
                     }else if(exploded){
-                      $('tiMenu').click();$('tiGrid').click();drawNight();
-                      if(!detail||exploded)throw Error('Full array');
+                      $('tiMenu').click();$('tiSplit').click();drawNight();
+                      if(exploded)throw Error('Assembly');
                     }else{
-                      $('tiGrid').click();drawNight();
-                      if(detail||flightGL.gl.getError())throw Error('Return to prototype');
+                      const r=mapCanvas.getBoundingClientRect();
+                      for(let i=0;i<9;i++){
+                        const x=i%3,y=Math.floor(i/3);
+                        mapCanvas.onclick({clientX:r.left+(x+.5)*r.width/3,clientY:r.top+(y+.5)*r.height/3});
+                        if(twin.tx!==x-1||twin.ty!==y-1)throw Error('Map selection');
+                      }
+                      $('nfRestart').click();drawNight();
+                      if(activePlant().size!==3||!autoRoute||flightGL.gl.getError())throw Error('Restart');
                     }
                   }
                   window.lastFlight=sample;
