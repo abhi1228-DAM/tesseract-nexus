@@ -2,3 +2,15 @@
 @media(max-width:860px){body{display:flex;flex-direction:column}aside{padding:8px 12px;flex-shrink:0;border-bottom:1px solid var(--line)}.brand,nav label,.foot small,.foot .dot{display:none}nav{display:flex;gap:5px;overflow:auto}nav button{width:auto;white-space:nowrap;padding:7px 10px;gap:6px}.foot{padding:0}.foot button{padding:4px;width:auto;font-size:12px;background:transparent;border:none;color:#acc7e1}main{flex:1}header{padding:10px 14px}h1{font-size:20px}#category{display:none}.actions{gap:5px}.actions button{font-size:12px;padding:6px 8px}#strip,#tour{padding:8px 14px;font-size:11px;gap:6px}#tour progress{width:80px}}
 
 @media(min-width:861px){header{padding:10px 20px}aside{padding:16px 12px}nav label{margin-top:18px}nav button{padding:9px 10px}#strip{padding:8px 20px}}
+/* Horizontal lab switcher */
+body{display:flex;flex-direction:column;background:#060e19}
+body>aside{flex:none;flex-direction:row;align-items:center;padding:9px 18px;border:0;border-bottom:1px solid #243849;gap:20px;background:#091420}
+.brand{display:flex;flex:none;padding:0 6px;font-size:16px}.brand small,.foot small,.foot .dot,nav label,#category{display:none}
+nav{display:flex;flex:1;overflow:auto;gap:3px;scrollbar-width:thin}
+nav button{width:auto;white-space:nowrap;flex:none;padding:8px;font-size:12px;gap:6px;border-radius:20px}
+nav svg{width:15px;height:15px}
+.foot{margin:0;padding:0;flex:none}.foot button{font-size:11px;padding:6px 9px}
+header{padding:9px 22px;background:#08111c}h1{font-size:21px}#strip{background:#0a1725;border-bottom:1px solid #203546;font-size:11px;padding:6px 22px}
+.actions button{font-size:12px;padding:7px 12px}body.present>aside{display:none}
+@media(max-width:780px){body>aside{flex-wrap:wrap;gap:4px;justify-content:space-between}nav{order:3;flex-basis:100%}header{padding:7px 10px}.actions button{padding:6px;font-size:11px}}
+body>main{flex:1;min-height:0}

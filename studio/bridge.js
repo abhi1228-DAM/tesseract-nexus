@@ -19,7 +19,7 @@
   if(id==='mission')return {...common,state:playing?twin.stage:'Paused',detail:twin.time.toFixed(1)+' s · '+twin.online+'/9 zones · '+twin.diagnosed.size+' flagged · '+(40*twin.error).toFixed(1)+' mm error',time_s:twin.time,profile:get('scenario').value,online:twin.online,probes:twin.probeCount,diagnosed:[...twin.diagnosed].map(i=>i+1),target_error_mm:40*twin.error,guard_s:twin.guardTime,link_hold_s:twin.linkHold,valid_frames:twin.validFrames,updates:twin.filter.updates};
   if(id==='surface'){
    const s=net.stats;
-   return {...common,state:playing?'Running':'Paused',detail:net.pattern+' · '+s.active+'/9 zones · '+s.alarms+' stalls · '+s.rms.toFixed(2)+' mm RMS',
+   return {...common,state:savedRun?'Replay':playing?'Running':'Paused',detail:net.pattern+' · '+s.active+'/9 zones · '+s.alarms+' stalls · '+s.rms.toFixed(2)+' mm RMS',
     time_s:net.time,policy:net.policy,pattern:net.pattern,loss:net.loss,online_zones:s.active,stalls:s.alarms,rms_mm:s.rms,total_height_error_mm:s.volume,
     selected_cell:selected+1,selected_height_mm:net.cells[selected].h,hold_zones:net.zones.flatMap((z,i)=>z.hold?[i+1]:[]),demo};
   }

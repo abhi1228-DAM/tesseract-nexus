@@ -2,16 +2,46 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080e18;color:#eef4ff;font:14px/1.5 system-ui,sans-serif;color-scheme:dark;--border:#253244;--mint:#6fe7cf;--muted:#9cacbf}main{max-width:1550px;margin:auto;padding:0 3vw 28px}header,.row,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{min-height:74px;border-bottom:1px solid var(--border)}.brand{font-weight:720;letter-spacing:.14em}.logo{display:inline-block;background:linear-gradient(135deg,#87ebda,#6095ff);width:18px;height:18px;transform:rotate(45deg);margin:0 15px 0 4px;vertical-align:-3px;box-shadow:inset 0 0 0 4px #142639,0 0 0 1px #6fe7cf}button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #32435a;background:#182439;border-radius:8px;padding:8px 13px}button:hover,select:hover,button:focus-visible{border-color:var(--mint)}.primary{background:var(--mint);color:#092622;font-weight:650}.muted,small,p,label{color:var(--muted)}small,.mono,output{font:12px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}.mint{color:var(--mint)}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;margin:0;font-weight:620}h2{font-size:16px;margin:0;font-weight:600}p{margin:5px 0 12px}.heading{margin:19px 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.stats div,section,aside{background:#101a29;border:1px solid var(--border);border-radius:14px;min-width:0}.stats div{padding:14px 18px}.stats b{display:block;font-size:28px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stats label{font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}.view{position:relative;background:radial-gradient(ellipse at 50% 48%,#192f49,#0c1522 76%);display:flex;flex-direction:column;overflow:hidden}.tools{padding:16px 18px}.seg{display:flex;background:#0a1420;padding:3px;border-radius:9px}.seg button{border:0;background:transparent;font-size:12px;padding:6px 11px;color:var(--muted)}.seg .on{background:#253951;color:#fff}#scene{width:100%;height:clamp(365px,46vh,580px);touch-action:none;cursor:crosshair;flex:1;min-height:360px}.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;color:var(--muted);font-size:12px}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}.scale{height:7px;width:90px;background:linear-gradient(90deg,#3158a9,#58e6c3);border-radius:5px}aside,section:not(.view){padding:18px}aside label{display:block;margin:10px 0 4px;font-size:12px}select,input{width:100%;accent-color:var(--mint)}hr{border:0;border-top:1px solid var(--border);margin:16px 0}.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.zones button{padding:7px 3px;background:#142e36;border-color:#254950;color:#8ce6d6;font-size:12px}.zones .active{outline:1px solid white}.zones .down,.warn{color:#ffb476;border-color:#af704f}.zones .down{background:#40292c}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pair button{font-size:12px;padding:9px 4px}.lower{margin-top:14px;display:grid;grid-template-columns:1.55fr 1fr;gap:14px}#chart{width:100%;height:145px;display:block;margin-top:8px}#events{height:155px;overflow:auto;margin-top:10px;font-size:13px}#events div{padding:6px 0;border-bottom:1px solid var(--border)}#events small{margin-right:14px}.report{margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:12px;border-bottom:1px solid var(--border)}th{font-weight:450;color:var(--muted)}th:first-child,td:first-child{text-align:left}footer{color:var(--muted);font-size:12px;margin-top:14px}body.focus .stats,body.focus aside,body.focus .lower,body.focus .report,body.focus footer{display:none}body.focus .layout{display:block}body.focus #scene{height:calc(100dvh - 300px)}@media(max-width:920px){.layout,.lower{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:22px}header{padding:12px 0}.tools{padding:12px}.legend{gap:8px}.stats div{padding:12px}.heading{margin:14px 0}#scene{min-height:300px;height:350px}}
 .seg{flex-wrap:wrap}.tools .seg button{padding:6px 8px}.legend{gap:9px;font-size:11px}.view #scene{cursor:grab}.view #scene:active{cursor:grabbing}.view .tools{padding:12px 15px}.view{background:radial-gradient(ellipse at 50% 46%,#193653,#0b1421 77%)}@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) clamp(270px,25vw,330px)}}
+body:has(.stage) main{max-width:none!important;padding:0!important}
+section.stage{padding:0;position:relative;border:none;background:#070f1b;border-radius:0;overflow:hidden;display:flex;flex-direction:column;min-height:590px;height:100dvh}
+.rack,.deck{padding:11px 2.4%;background:#0b1928;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.rack{border-bottom:1px solid #21384b}.rack .seg{background:#06101d;border:1px solid #253c50;border-radius:24px;padding:4px}.rack button,.rack select,.deck button,.probe button{font-size:12px;padding:7px 13px;border-radius:18px}
+.rack .seg .on{background:#183d42;color:#7ff3dc}.rack select{width:auto;background:#10263a;color:#9cd5ff}
+.world{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 52%,#123756 0%,#0a1c31 46%,#060e1a 82%)}
+.world #scene{position:absolute;inset:0;width:100%;height:100%;max-height:none;min-height:0;cursor:grab}
+.world #scene:active{cursor:grabbing}
+.readout,.probe{position:absolute;top:15%;width:15%;max-width:204px;pointer-events:none}
+.readout{left:3%}.probe{right:3%;top:31%}
+.world strong{display:block;font-size:clamp(20px,2.55vw,42px);letter-spacing:-.055em;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
+.world small{color:#75e8d8;letter-spacing:.13em;text-transform:uppercase}
+.health{display:grid;grid-template-columns:auto auto;gap:12px 4px;padding-top:17px;margin-top:17px;border-top:1px solid #2f485e;font-size:12px;color:#9eb2c7}
+.health b{text-align:right;color:#f0f7ff;font-weight:550}.keys{display:flex;justify-content:space-between;font-size:11px;color:#78efd7}.keys span+span{color:#ffbe70}
+.probe button{pointer-events:auto;margin-top:14px;background:#122740;border-color:#325773;color:#cceaff}
+#trend{display:block;width:100%;height:64px;margin-top:12px}.key{position:absolute;bottom:3%;left:3%;font-size:11px;color:#98b6cc;pointer-events:none}
+.deck{display:block;padding:11px 3%;border-top:1px solid #2c465a}.buttons{display:flex;gap:10px;align-items:center}
+#live{color:#84ecdb}#live:disabled{opacity:.46}.track{position:relative;height:44px;margin-top:6px}
+#tape,#scrub{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#scrub{appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize}
+#scrub::-webkit-slider-thumb{appearance:none;width:4px;height:42px;background:#ebffff;box-shadow:0 0 9px #70f2ee}
+#settings{position:absolute;z-index:3;top:55px;right:2%;width:min(335px,95%);max-height:calc(100% - 61px);overflow:auto;background:#0e1e30;box-shadow:0 20px 65px #020612d9;border:1px solid #3b627b;padding:17px}
+#settings[hidden]{display:none}.lower,.report,main>footer{margin:16px 3%}
+@media(max-width:900px){.stage{min-height:720px}.readout,.probe{position:static;width:48%;max-width:none;padding:8px 13px}.world{display:flex;justify-content:space-between}.health{display:none}.world #scene{top:130px;height:calc(100% - 160px)}#trend{height:32px;margin:0}.probe button{position:absolute;left:12px;top:88px}.rack{justify-content:center}.rack .seg{order:3}.rack button{padding:6px 8px}.deck #windowLabel{display:none}.buttons{gap:4px}.deck button{padding:6px}.key{font-size:10px}}
 </style><main>
-<header><div class="brand"><span class="logo"></span>TESSERACT <span class="mint">NEXUS</span></div><nav><small>V0.8　/　OFFLINE SIMULATION</small><button id="focus">Presentation</button></nav></header>
-<div class="row heading"><h1>Surface control</h1><nav><output id="clock" class="mint"></output><button id="reset">Reset</button><button id="run" class="primary">Pause</button></nav></div>
-<div class="stats"><div><label>Online zones</label><b id="active"></b></div><div><label>Cell error · RMS</label><b id="rms"></b></div><div><label>Total height error</label><b id="sum"></b></div><div><label>Detected stalls</label><b id="alarms"></b></div></div>
-<div class="layout"><section class="view"><div class="tools"><h2>9 × 9 programmable surface</h2><div class="seg"><button id="iso" class="on">Isometric</button><button id="top">Top view</button><button id="turn" aria-label="Rotate view 90 degrees">Rotate ↻</button><button id="orbit3d" aria-pressed="false">Orbit</button><button id="cut" aria-pressed="false">Exploded</button></div></div><canvas id="scene" aria-label="Selectable 81-cell surface. Height is visually exaggerated."></canvas><div class="legend">0 mm <span class="scale"></span> 8 mm <span><i style="background:#ff826e"></i>Stall</span><span><i style="background:#efba69"></i>Link hold</span><span><i style="background:#bf9aff"></i>Compensating</span><span>Height exaggerated</span><span>Drag to orbit · Pinch or Shift + scroll to zoom</span></div></section>
-<aside><h2>Experiment settings</h2><label for="pattern">Motion pattern</label><select id="pattern"><option>Ripple</option><option>Sweep</option><option>Spiral</option></select><label for="policy">Coordination</label><select id="policy"><option value="Recovery">Scheduled + neighbor recovery</option><option>Scheduled</option><option>Immediate</option></select>
+<header><div class="brand"><span class="logo"></span>TESSERACT <span class="mint">NEXUS</span></div><nav><small>V2.0　/　OFFLINE SIMULATION</small><button id="focus">Presentation</button></nav></header>
+<section class="stage">
+<div class="rack"><select id="lens" aria-label="Surface layer"><option>Height</option><option>Target</option><option>Deviation</option></select><div class="seg"><button id="iso" class="on">Isometric</button><button id="top">Top view</button><button id="turn" aria-label="Rotate view 90 degrees">Rotate ↻</button><button id="orbit3d" aria-pressed="false">Orbit</button><button id="cut" aria-pressed="false">Exploded</button></div><button id="tune">Experiment settings</button></div>
+<div class="world"><canvas id="scene" aria-label="Interactive simulation. Drag to orbit. Select a tile to inspect its motion."></canvas>
+<div class="readout"><small id="modeName">Ripple</small><strong id="rms"></strong><label>RMS error</label>
+<div class="health"><span>Online zones</span><b id="active"></b><span>Stalls</span><b id="alarms"></b><span>Net error</span><b id="sum"></b></div></div>
+<div class="probe"><small id="probeName"></small><strong id="probeValue"></strong><label id="probeGoal"></label><canvas id="trend" width="348" height="118"></canvas><div class="keys"><span>Actual</span><span>Target</span></div><button id="peak">Find largest gap</button></div>
+<div class="key" id="scaleText"></div>
+</div>
+<div class="deck"><div class="row"><div class="buttons"><button id="run" class="primary">Pause</button><button id="reset">Reset</button><output id="clock" class="mint"></output></div><small id="windowLabel"></small><button id="live">Return to live</button></div>
+<div class="track"><canvas id="tape" width="1200" height="42"></canvas><input type="range" aria-label="Inspect recorded frame" id="scrub" min="0" max="0" value="0"></div></div>
+<aside id="settings" hidden><button id="closePanel" style="float:right">Close</button><h2>Experiment</h2><label for="pattern">Motion pattern</label><select id="pattern"><option>Ripple</option><option>Sweep</option><option>Spiral</option></select><label for="policy">Coordination</label><select id="policy"><option value="Recovery">Scheduled + neighbor recovery</option><option>Scheduled</option><option>Immediate</option></select>
 <label class="row" for="loss">Packet loss <output id="lossText">6%</output></label><input type="range" id="loss" min="0" max="60" value="6">
 <hr><div class="row"><h2>Zone links</h2><small id="lag"></small></div><div id="zones" class="zones"></div>
-<div class="row"><b id="cell"></b><small id="cellState"></small></div><p id="height"></p><div class="pair"><button class="warn" id="jam">Jam cell</button><button id="link">Disconnect zone</button></div><div class="pair"><button id="repair">Restore all</button><button id="demo">Run fault demo</button></div></aside></div>
-<div class="lower"><section><div class="row"><h2>Cell error · last 30 seconds</h2><button id="export">Run CSV</button></div><canvas id="chart" aria-label="RMS error in millimetres over time"></canvas></section><section><div class="row"><h2>Event log</h2><small>Newest first</small></div><div id="events"></div></section></div>
+<div class="row"><b id="cell"></b><small id="cellState"></small></div><p id="height"></p><div class="pair"><button class="warn" id="jam">Jam cell</button><button id="link">Disconnect zone</button></div><div class="pair"><button id="repair">Restore all</button><button id="demo">Run fault demo</button></div></aside></section><div class="lower"><section><div class="row"><h2>Cell error · last 30 seconds</h2><button id="export">Run CSV</button></div><canvas id="chart" aria-label="RMS error in millimetres over time"></canvas></section><section><div class="row"><h2>Event log</h2><small>Newest first</small></div><div id="events"></div></section></div>
 <section class="report"><div class="row"><h2>Coordination benchmark</h2><button id="results">Trial CSV</button></div><p>72 paired simulations · 30 seconds each · 6% random packet loss · one jam and one zone outage per run</p><div class="scroll"><table><thead><tr><th>Controller</th><th>Cell RMS</th><th>Total height error</th><th>Clock error</th><th>Stalls detected</th><th>Cleared after release</th></tr></thead><tbody id="bench"></tbody></table></div><footer>Errors are averaged during the jam. Total height error is the absolute difference between the sums of desired and actual heights. Opposite errors can cancel. The simulated shared clock provides exact packet transit times.</footer></section>
 <footer>Click a tile to inspect it. Select a zone to inspect its centre cell. Reset restarts with the current settings. The fault demo starts a new run and releases the jam automatically. No camera, USB or physical motor access.</footer>
 </main><script>'use strict';
@@ -113,9 +143,58 @@ const $=id=>document.getElementById(id),summary=[
 ,csv="policy,pattern,seed,mean_rms_mm,mean_abs_sum_mm,mean_lag_ms,detection_s,recovery_s,peak_alarms,travel_mm\nImmediate,Ripple,1,0.6536137693588425,10.867559906043875,86.55470045259966,0.2666666666666666,0.466666666666665,1,13365.68917223937\nImmediate,Ripple,2,0.6710625375709723,10.054433096362278,86.96465528801276,0.16666666666666696,0.5,1,13356.5891394664\nImmediate,Ripple,3,0.6445578776364476,10.000267739104931,85.58042725820177,0.2666666666666666,0.43333333333333357,1,13288.237126905298\nImmediate,Ripple,4,0.661657430770273,10.156063850646936,88.37933466069168,0.16666666666666696,0.466666666666665,1,13308.338966090772\nImmediate,Ripple,5,0.6492327651753985,10.262141741246618,85.99505324547057,0.20000000000000018,0.466666666666665,1,13261.04519169269\nImmediate,Ripple,6,0.6588834620561429,10.976499477505433,89.1308917702673,0.20000000000000018,0.43333333333333357,1,13284.976237026578\nImmediate,Ripple,7,0.6530256514117995,10.444828473309617,87.56295831570671,0.16666666666666696,0.466666666666665,1,13306.805187695973\nImmediate,Ripple,8,0.645171487644811,9.8271190239201,85.55067412431286,0.33333333333333304,0.43333333333333357,1,13260.41213892911\nImmediate,Sweep,1,0.6602009753654104,7.949993001192805,86.55470045259966,0.2666666666666666,0.466666666666665,1,13376.664664178275\nImmediate,Sweep,2,0.6713310011230851,7.852367400562534,86.96465528801276,0.16666666666666696,0.5,1,13347.461325269122\nImmediate,Sweep,3,0.6476484307820498,7.692049900637846,85.58042725820177,0.2666666666666666,0.43333333333333357,1,13311.16707245506\nImmediate,Sweep,4,0.6630203512737253,7.664667770830887,88.37933466069168,0.16666666666666696,0.466666666666665,1,13319.412478120124\nImmediate,Sweep,5,0.6495969339964699,7.610727741631885,85.99505324547057,0.20000000000000018,0.466666666666665,1,13279.958913322564\nImmediate,Sweep,6,0.663773204627931,7.548497806093644,89.1308917702673,0.20000000000000018,0.43333333333333357,1,13297.524523387312\nImmediate,Sweep,7,0.6587383631349383,8.110982529443561,87.56295831570671,0.16666666666666696,0.466666666666665,1,13319.583036650043\nImmediate,Sweep,8,0.646408600825515,7.919998026915898,85.55067412431286,0.33333333333333304,0.43333333333333357,1,13287.064576154151\nImmediate,Spiral,1,0.6585705301154194,5.196391457358964,86.55470045259966,0.2666666666666666,0.466666666666665,1,13378.015716865504\nImmediate,Spiral,2,0.6694026751504065,5.26179989173268,86.96465528801276,0.16666666666666696,0.5,1,13366.518952931288\nImmediate,Spiral,3,0.6479355495131668,6.307197725492086,85.58042725820177,0.2666666666666666,0.43333333333333357,1,13330.039103864114\nImmediate,Spiral,4,0.6604302998550906,5.203745847125919,88.37933466069168,0.16666666666666696,0.466666666666665,1,13332.713298290988\nImmediate,Spiral,5,0.650686406003333,6.451369285997049,85.99505324547057,0.20000000000000018,0.466666666666665,1,13296.888233103728\nImmediate,Spiral,6,0.6577539920157037,5.72571289291865,89.1308917702673,0.20000000000000018,0.43333333333333357,1,13312.367959901769\nImmediate,Spiral,7,0.651663574396444,5.352892202072095,87.56295831570671,0.16666666666666696,0.466666666666665,1,13362.700756387821\nImmediate,Spiral,8,0.6442870916931196,5.946860361785041,85.55067412431286,0.33333333333333304,0.43333333333333357,1,13287.571797066264\nScheduled,Ripple,1,0.3429220438490936,4.0738233629225915,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11141.939909274142\nScheduled,Ripple,2,0.342927036027365,4.057669291161146,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11143.362594311273\nScheduled,Ripple,3,0.3429430624247151,4.094411008360166,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11140.941279578445\nScheduled,Ripple,4,0.3429534812993158,4.079939932226786,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11142.61778008539\nScheduled,Ripple,5,0.3429600972047939,4.075093133516251,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11146.7967920956\nScheduled,Ripple,6,0.34108329789653624,4.090161894537099,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11133.743093761448\nScheduled,Ripple,7,0.34107147557486805,4.107264938897591,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11143.735276604993\nScheduled,Ripple,8,0.3440383439475226,4.098736589679768,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11130.365662005624\nScheduled,Sweep,1,0.34344745990600034,4.596353290269344,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11145.023308853159\nScheduled,Sweep,2,0.34345431438010426,4.613570001456551,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11151.250692942398\nScheduled,Sweep,3,0.34360454516765737,4.581946329374724,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11146.289389676145\nScheduled,Sweep,4,0.3436160684767953,4.599645892835314,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11145.36539174285\nScheduled,Sweep,5,0.34362519908599753,4.6019784438320785,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11152.332283184403\nScheduled,Sweep,6,0.34170687644922215,4.562645499216212,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11141.073350527467\nScheduled,Sweep,7,0.34169361015407457,4.5394726848575315,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11147.897298151891\nScheduled,Sweep,8,0.3445388629343917,4.624539405085205,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11135.402489782173\nScheduled,Spiral,1,0.3408826309750781,4.044426104014218,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11158.447234976058\nScheduled,Spiral,2,0.3408918471035395,4.0393231189706,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11169.340582918516\nScheduled,Spiral,3,0.3408412877613247,4.0274331988455065,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11155.31186092225\nScheduled,Spiral,4,0.34085128982798907,4.022833799342294,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11156.413984312385\nScheduled,Spiral,5,0.34085864507378133,4.032594543479674,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11159.61580595487\nScheduled,Spiral,6,0.33848170568984365,3.964851476826584,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11147.14886282724\nScheduled,Spiral,7,0.338490541555707,3.962078909930364,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11158.683299249395\nScheduled,Spiral,8,0.3421515348132847,4.074353043388674,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11144.027622531466\nRecovery,Ripple,1,0.3672082964593121,2.2926395122588907,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11176.65943615603\nRecovery,Ripple,2,0.3672372876346947,2.2895766249991243,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11178.08306262679\nRecovery,Ripple,3,0.36726945522235144,2.332490456692487,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11175.66290289439\nRecovery,Ripple,4,0.36731451979144475,2.323892577250047,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11177.340377407234\nRecovery,Ripple,5,0.36732451005312805,2.326469119279097,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11181.514484751679\nRecovery,Ripple,6,0.3655629265185784,2.336624295929182,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11168.463085933472\nRecovery,Ripple,7,0.36555577757188096,2.3348031983601016,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11178.456292637069\nRecovery,Ripple,8,0.3681096442567014,2.3444459809083753,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11165.085464802843\nRecovery,Sweep,1,0.367437667171417,2.8299598569788915,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11202.165461430634\nRecovery,Sweep,2,0.3674489688975395,2.8390478858722417,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11208.397102727256\nRecovery,Sweep,3,0.3675890789070219,2.8323038816174986,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11203.430323453118\nRecovery,Sweep,4,0.3676065669032315,2.837664553259331,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11202.50843987523\nRecovery,Sweep,5,0.3676018408501833,2.8467055593358896,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11209.47527906385\nRecovery,Sweep,6,0.3657844505033211,2.797675737107017,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11198.221323127835\nRecovery,Sweep,7,0.3657876662603157,2.7950457268163533,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11205.043847035571\nRecovery,Sweep,8,0.368462621060644,2.854541666058838,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11192.554416947893\nRecovery,Spiral,1,0.36503118817461006,2.7743124359316185,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11164.256379911552\nRecovery,Spiral,2,0.36504151396038353,2.7846101342250105,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11175.155044444107\nRecovery,Spiral,3,0.3650062222787904,2.774655541075509,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11161.117865521222\nRecovery,Spiral,4,0.36501867534403837,2.779330241782243,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11162.224094326615\nRecovery,Spiral,5,0.3650224850722535,2.7752645264849147,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11165.425625572772\nRecovery,Spiral,6,0.3627602038699492,2.7041872127022617,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11152.964424566255\nRecovery,Spiral,7,0.3627720954603635,2.702782062901654,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11164.495354042381\nRecovery,Spiral,8,0.3662616941152887,2.8254340772658413,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11149.850198000207\n";
 let net,selected=40,playing=true,topView=false,rotation=0,hits=[],demo=false;
 const canvas=$('scene'),zoneButtons=[];
+const frames30=[];
+let savedRun=null,cursor=-1,resumeRun=false;
+function recordFrame(){
+ if(net.frame%3!==0&&frames30.length)return;
+ frames30.push({time:net.time,pattern:net.pattern,policy:net.policy,loss:net.loss,stats:{...net.stats},cells:net.cells.map(c=>({...c})),zones:net.zones.map(({offline,hold})=>({offline,hold})),events:net.events.slice(0,12)});
+ if(frames30.length>301)frames30.shift();
+}
+function lockReplay(on){
+ for(const id of ['pattern','policy','loss','jam','link','repair','run','demo'])$(id).disabled=on;
+}
+function inspectFrame(){
+ if(demo||!frames30.length)return;
+ if(!savedRun){savedRun=net;resumeRun=playing;playing=false;lockReplay(true);}
+ cursor=+$('scrub').value;
+ const f=frames30[cursor];net={...f,rows:savedRun.rows.filter(r=>r[0]<=f.time)};
+ render();
+}
+function backLive(){
+ if(!savedRun)return;
+ net=savedRun;savedRun=null;playing=resumeRun;cursor=-1;lockReplay(false);render();
+}
+$('scrub').oninput=inspectFrame;$('live').onclick=backLive;
+$('lens').onchange=render;
+$('peak').onclick=()=>{selected=net.cells.reduce((a,c)=>Math.abs(c.h-c.target)>Math.abs(a.h-a.target)?c:a).id;render();};
+$('tune').onclick=()=>$('settings').hidden=!$('settings').hidden;
+$('closePanel').onclick=()=>$('settings').hidden=true;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').hidden=true;});
+function scopeView(c){
+ const end=savedRun?cursor:frames30.length-1;
+ $('probeName').textContent='Tile '+(selected+1)+' / Z'+(c.zone+1);
+ $('probeValue').textContent=c.h.toFixed(2)+' mm';
+ $('probeGoal').textContent='Target '+c.target.toFixed(2)+' · Δ '+(c.h-c.target).toFixed(2)+' mm';
+ $('modeName').textContent=net.pattern+' / 81 tiles';
+ $('scaleText').textContent=($('lens').value==='Deviation'?'Blue below · Coral above target':'Blue 0 mm → Mint 8 mm')+'   /   Height amplified · Simulation';
+ const g=$('trend').getContext('2d');g.clearRect(0,0,348,118);
+ for(const [k,col] of [['h','#70ead4'],['target','#ffbe70']]){
+  g.strokeStyle=col;g.lineWidth=k==='h'?4:2;g.setLineDash(k==='h'?[]:[7,6]);g.beginPath();
+  for(let i=Math.max(0,end-59);i<=end;i++)g.lineTo(346-(end-i)*5.8,112-frames30[i].cells[selected][k]*13);
+  g.stroke();
+ }
+ $('scrub').max=frames30.length-1;$('scrub').value=end;$('scrub').disabled=demo||frames30.length<2;
+ $('live').disabled=!savedRun;
+ $('windowLabel').textContent=demo?'Replay available after demo':'Drag to inspect · '+frames30[0].time.toFixed(1)+'–'+frames30.at(-1).time.toFixed(1)+' s · RMS error';
+ if(savedRun)$('clock').textContent='REPLAY · '+net.time.toFixed(1)+' s';
+ const t=$('tape').getContext('2d');t.clearRect(0,0,1200,42);
+ const max=Math.max(.1,...frames30.map(f=>f.stats.rms)),gap=1200/frames30.length;
+ frames30.forEach((f,i)=>{const h=5+32*f.stats.rms/max;t.fillStyle=f.stats.active<9?'#ffbc68':f.stats.alarms?'#fe8979':'#439cbb';t.fillRect(i*gap,40-h,Math.max(1,gap-.9),h);});
+}
 function start(auto=false){
+ if(savedRun)backLive();frames30.length=0;
  net=new SurfaceNetwork({pattern:$('pattern').value,policy:$('policy').value,loss:+$('loss').value/100});
- selected=40;playing=true;demo=auto;net.tick();if(auto)net.log('Fault demo started');render();
+ selected=40;playing=true;demo=auto;net.tick();recordFrame();if(auto)net.log('Fault demo started');render();
 }
 function step(){
  if(demo){
@@ -123,7 +202,7 @@ function step(){
   if(net.frame===330||net.frame===420)net.isolate(2);
   if(net.frame===660){demo=false;net.log('Fault demo complete');}
  }
- net.tick();
+ net.tick();recordFrame();
 }
 function prepare(c){
  const w=c.clientWidth,h=c.clientHeight,r=Math.min(2,window.devicePixelRatio||1);
@@ -136,7 +215,7 @@ function draw(){
  if(!w||!h)return;
  const a=topView?0:yaw,cs=Math.cos(a),sn=Math.sin(a),rise=topView?1:Math.sin(tilt),up=topView?0:Math.cos(tilt);
  const extent=9.65*(Math.abs(cs)+Math.abs(sn)),lift=cutaway&&!topView?1:0;
- const unit=zoom*Math.min(w/(extent+.7),h/(extent*rise+(1.76+lift)*up+.35));
+ const unit=zoom*Math.min((w>900?w*.68:w)/(extent+.7),h/(extent*rise+(1.76+lift)*up+.35));
  const xy=(x,y,z)=>[w/2+unit*(x*cs-y*sn),h/2+unit*(rise*(x*sn+y*cs)+up*(.66+lift/2-z))];
  const corners=(x,y,z,r)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([u,v])=>xy(x+u,y+v,z));
  function poly(pts,color,stroke,line=1){
@@ -155,6 +234,14 @@ function draw(){
    poly(pts,shade,'#071629aa',.65);
   });
  }
+ if(!topView){
+  g.save();g.translate(w/2,h/2+unit*up*.66);g.scale(1,rise);
+  for(const r of [6.85,7.02,7.7]){
+   g.beginPath();g.arc(0,0,unit*r,0,2*Math.PI);g.strokeStyle='#5ba3cd51';g.lineWidth=1;g.stroke();
+  }
+  for(let i=0;i<120;i++){g.rotate(Math.PI/60);g.fillStyle=i%10?'#639abe69':'#83e9ff';g.fillRect(7.2*unit,0,unit*(i%10?.08:.29),1.8);}
+  g.restore();
+ }
  const base=corners(0,0,0,4.72);
  g.save();g.shadowColor='#030811';g.shadowBlur=24;g.shadowOffsetY=13;
  poly(corners(0,0,-.2,4.72),'#091222');g.restore();
@@ -164,8 +251,9 @@ function draw(){
  poly(corners(0,0,.012,4.65),null,'#59e9d8ab',1.3);g.restore();
  const sorted=net.cells.map(c=>({c,x:c.x-4,y:c.y-4})).sort((a,b)=>(a.x-b.x)*sn+(a.y-b.y)*cs);
  for(const {c,x,y} of sorted){
-  const z=.21+c.h*.174+lift,zone=net.zones[c.zone],r=.457;
-  const fill=c.alarm?'#ff806d':zone.hold?'#edb558':Math.abs(c.offset)>.02?'#b598fb':'hsl('+(220-c.h*7.2)+' 65% '+(43+c.h*2.6)+'%)';
+  const targetMode=$('lens').value==='Target',level=targetMode?c.target:c.h,z=.21+level*.174+lift,zone=net.zones[c.zone],r=.457;
+  const err=Math.min(1,Math.abs(c.h-c.target)/2);
+  const fill=$('lens').value==='Deviation'?'hsl('+(c.h<c.target?207:10)+' '+(12+80*err)+'% '+(26+37*err)+'%)':c.alarm?'#ff806d':zone.hold?'#edb558':Math.abs(c.offset)>.02?'#b598fb':'hsl('+(220-level*7.2)+' 65% '+(43+level*2.6)+'%)';
   if(lift){
    sides(corners(x,y,0,.33),corners(x,y,.55,.33),'#516e90');
    sides(corners(x,y,.55,.12),corners(x,y,z-.18,.12),'#c3dded');
@@ -174,6 +262,9 @@ function draw(){
   const cap=corners(x,y,z,r),rim=corners(x,y,z-.055,r+.012);
   sides(corners(x,y,lift?z-.23:0,r+.012),rim,fill);
   sides(rim,cap,fill);
+  if(!topView&&lift){
+   const centre=xy(x,y,z-.25);g.fillStyle='#74eaff';g.fillRect(centre[0]-2,centre[1],4,3);
+  }
   const path=poly(cap,fill,'#bdfaff77',.8);
   const sheen=g.createLinearGradient(...cap[0],...cap[2]);
   sheen.addColorStop(0,'#ecffff31');sheen.addColorStop(1,'#04203a19');poly(cap,sheen);
@@ -204,7 +295,7 @@ function render(){
  $('jam').textContent=c.jam?'Release jam':'Jam cell';$('link').textContent=z.offline?'Restore zone':'Disconnect zone';
  $('demo').textContent=demo?'End demo':'Run fault demo';
  $('events').innerHTML=net.events.slice(0,12).map(e=>'<div><small>'+e.time.toFixed(2)+' s</small>'+e.text+'</div>').join('');
- draw();graph();
+ scopeView(c);draw();graph();
 }
 function restore(){demo=false;for(const c of net.cells)if(c.jam)net.toggle(c.id);net.zones.forEach((z,i)=>{if(z.offline)net.isolate(i);});render();}
 for(let i=0;i<9;i++){const b=document.createElement('button');b.onclick=()=>{selected=10+3*(i%3)+27*Math.floor(i/3);render();};$('zones').append(b);zoneButtons.push(b);}
@@ -243,7 +334,7 @@ $('loss').oninput=()=>{net.loss=+$('loss').value/100;$('lossText').textContent=$
 $('focus').onclick=()=>{$('focus').textContent=document.body.classList.toggle('focus')?'Exit presentation':'Presentation';render();};
 window.onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('focus'))$('focus').click();};
 function save(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-$('export').onclick=()=>save('nexus-run.csv','time_s,rms_mm,total_height_error_mm,clock_error_ms,online,alarms,travel_mm,sent,lost\n'+net.rows.map(r=>r.join(',')).join('\n'));
+$('export').onclick=()=>save('nexus-run.csv','time_s,rms_mm,total_height_error_mm,clock_error_ms,online,alarms,travel_mm,sent,lost\n'+(savedRun||net).rows.map(r=>r.join(',')).join('\n'));
 $('results').onclick=()=>save('nexus-trials.csv',csv);
 $('bench').innerHTML=summary.map(r=>'<tr>'+[r.policy==='Recovery'?'Scheduled + recovery':r.policy,r.rms+' mm',r.sum+' mm',r.lag+' ms',r.detected+'/24',r.recovered+'/24'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
 start();window.onresize=render;

@@ -26,6 +26,16 @@ final class StudioTest: NSObject, WKNavigationDelegate {
           check(current==='surface','default surface');
           for(let i=0;i<60&&!api();i++)await sleep(100);
           const surf=frames.get('surface').contentDocument;
+          check(frames.get('surface').clientHeight>300,'stage height');
+          await sleep(750);
+          const scrub=surf.getElementById('scrub');
+          check(Number(scrub.max)>0,'recording');
+          scrub.value='0';scrub.dispatchEvent(new Event('input'));
+          check(api().snapshot().state==='Replay','rewind');
+          surf.getElementById('lens').value='Deviation';
+          surf.getElementById('peak').click();
+          surf.getElementById('live').click();
+          check(api().snapshot().state==='Running','live');
           surf.getElementById('orbit3d').click();
           surf.getElementById('cut').click();
           check(surf.getElementById('cut').getAttribute('aria-pressed')==='true','exploded');
