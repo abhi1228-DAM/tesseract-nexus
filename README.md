@@ -88,3 +88,7 @@ Open `Nexus-Cell.html` offline to inspect a calibration CSV, compare paired dire
 ## V0.8 — Surface control dashboard
 
 Open `Nexus-Surface.html` and select **Run fault demo**. Inspect 81 simulated cells in nine synchronized zones, change packet loss, disconnect a zone and compare scheduled playback with neighbor compensation. The 72-run study reports both individual cell error and total height error. [Experiment details and limitations](docs/surface-control.md).
+
+## V0.9 — Nexus Studio
+
+Run `python3 studio/serve.py --open` to launch the unified dashboard at http://127.0.0.1:8879/. Switch among six labs, run a guided surface fault demonstration and export cross-lab snapshots. Each lab retains its own independent experiment. [Studio guide and verification](docs/studio.md).
