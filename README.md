@@ -4,7 +4,7 @@
 
 ## Project ownership and development
 
-**Project owner and lead:** [Abhilash B](https://github.com/abhi1228-DAM).
+**:** [Abhilash B](https://github.com/abhi1228-DAM).
 
 Tesseract Nexus. The initial simulator, firmware, CAD study and automated tests were developed with Codex assistance. Future contributions will document the design decisions, experiments and physical hardware validation as the project evolves.
 
