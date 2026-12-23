@@ -1,0 +1,9 @@
+# V0.7 single-cell measurements
+
+Open Nexus-Cell.html directly in a browser. The page starts empty. Stable and Drift are synthetic software checks. Clear returns to the blank state. The input stays in memory. Export report saves derived statistics in JSON. The page has no network, camera, USB or actuator interface.
+
+Use Blank CSV for the existing hardware/calibration.csv format. Import a copy containing one cell, cycles 1 through 10, points 1 through 5 and up/down observations. Each combination may appear once. Each point must refer to the same distinct pulse across both directions and all cycles. The parser checks the existing bench envelope. Height is a measured position in mm from a fixed reference. Pulse acknowledgements and overhead marker coordinates alone cannot establish height. Optional settling times are nonnegative milliseconds. Keep raw measurements and instrument details separately with the session. A file's origin cannot be verified by the parser.
+
+Each complete group has ten heights. The repeatability statistic is the largest within-group range. The existing proposed target is at most 0.5 mm for every group. Direction gap is the largest absolute difference between paired up/down means. For each point and direction, the mean over cycles 1–8 predicts the two reserved observations. The reported root mean squared error pools those 20 residuals. Settling p95 uses nearest rank over the supplied timings only. Missing values keep the overall result pending. The 0.5 mm criterion covers repeatability alone. A stationary or incorrectly scaled device can meet it. Assess motion, usable stroke and instrument uncertainty independently.
+
+Rebuild with `python3 validation/build.py`. Run `node tests/cell.js` and on macOS `swift tools/verify_cell.swift Nexus-Cell.html`. The two synthetic fixtures produce worst ranges of 0.09 and 0.79 mm. The second injects a single 0.7 mm shift. Physical validation remains pending.

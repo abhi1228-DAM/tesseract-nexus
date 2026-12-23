@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus · Single-cell validation</title>
+<style>
+*{box-sizing:border-box}body{background:#0b131b;color:#eaf4f6;font:15px/1.5 system-ui;margin:0}main{max-width:1160px;margin:auto;padding:26px}header,nav,.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.flex{justify-content:space-between}header{letter-spacing:2px;border-bottom:1px solid #304451;padding-bottom:17px}header b,em,#label{color:#72e7ca;font-style:normal}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1px;margin:25px 0 0}p,small,th{color:#abc0cd}p{margin:5px 0 16px}button{color:inherit;border:1px solid #406070;background:#192d3b;border-radius:8px;font:inherit;padding:9px 13px;cursor:pointer}button:hover{border-color:#72e7ca}button:disabled{opacity:.45}#load{background:#72e7ca;color:#0a2124;font-weight:650}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-top:14px}section,.cards div{background:#12212c;border:1px solid #29414e;border-radius:13px;padding:18px}section{margin-top:15px}.cards strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}h2{font-size:18px;margin:0 0 6px}canvas{width:100%;height:auto}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:10px;border-bottom:1px solid #29414e;white-space:nowrap}th{font-weight:500}td:first-child,th:first-child{text-align:left}#message{padding:14px 0 0;color:#ffcd8b}#message:empty{display:none}.scroll{overflow:auto}.amber{color:#ffcd8b}footer{margin:16px 0;color:#abc0cd}progress{width:100%;accent-color:#72e7ca;height:9px}
+</style><main>
+<header><b>◈ TESSERACT NEXUS</b><small>V0.7 / SINGLE CELL</small></header>
+<h1>How repeatable is one cell?</h1><p>Compare height measurements across ten cycles, five setpoints and both directions of travel.</p>
+<nav><input hidden id="input" type="file" accept=".csv,text/csv"><button id="load">Import measurements</button><button id="blank">Blank CSV</button><button id="stable">Stable demo</button><button id="drift">Drift demo</button><button id="save" disabled>Export report</button><button id="reset">Clear</button></nav>
+<div role="alert" id="message"></div>
+<section><div class="flex"><b id="label"></b><span id="count"></span></div><progress id="progress" max="100" value="0"></progress><div id="verdict"></div></section>
+<div class="cards" id="cards"></div>
+<section><div class="flex"><h2>Height by setpoint</h2><div><em>● Up</em>　<span class="amber">● Down</span></div></div><p>Mean height in millimetres. Vertical lines show the full range for complete groups.</p><canvas width="1000" height="270" id="chart" aria-label="Mean height and range by setpoint"></canvas>
+<div class="scroll"><table><thead><tr><th>Point</th><th>Pulse (µs)</th><th>Up / down count</th><th>Up mean</th><th>Down mean</th><th>Up range</th><th>Down range</th><th>Gap (mm)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Cycles 1–8 establish a mean per point and direction. Cycles 9–10 check it. The proposed repeatability criterion is a range of at most 0.5 mm in every group. A stationary cell can meet this criterion. Check the height curve separately. This offline tool cannot verify data provenance or authorize motion.</footer>
+</main><script>
+/*CORE*/
+const template=/*CSV*/"";
+const el=id=>document.getElementById(id),fmt=n=>n==null?'—':n.toFixed(3);
+let report=null,version=0;
+function render(r){
+ report=r;el('label').textContent=r.source;el('count').textContent=r.samples+' / 100 measurements';el('progress').value=r.samples;
+ el('verdict').textContent='Repeatability · '+r.repeatability+'   /   Physical validation unverified'+(r.partial?' · '+r.partial+' incomplete rows':'');
+ el('save').disabled=!r.samples;
+ el('cards').innerHTML=[['Worst range (mm)',r.worst_range_mm],['Largest direction gap (mm)',r.max_direction_gap_mm],['Check RMSE (mm)',r.check_rmse_mm],['Settling p95 (ms) · n='+r.settling_samples,r.p95_settling_ms]].map(([name,v])=>'<div><small>'+name+'</small><strong>'+fmt(v)+'</strong></div>').join('');
+ el('rows').innerHTML=r.points.map(p=>'<tr>'+[p.point,p.pulse_us??'—',p.up.count+' / '+p.down.count,...[p.up.mean_mm,p.down.mean_mm,p.up.range_mm,p.down.range_mm,p.gap_mm].map(fmt)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ const g=el('chart').getContext('2d');g.clearRect(0,0,1000,270);g.font='16px system-ui';g.fillStyle='#abc0cd';
+ if(!r.samples){g.fillText('Import a CSV or select a synthetic demo to preview the curve.',70,130);return;}
+ const vals=r.points.flatMap(p=>[p.up,p.down]).filter(a=>a.count).flatMap(a=>[a.min_mm,a.max_mm]);
+ const lo=Math.min(...vals)-.15,hi=Math.max(...vals)+.15,Y=v=>225-(v-lo)*195/(hi-lo);
+ for(let j=0;j<=4;j++){const v=lo+(hi-lo)*j/4;g.strokeStyle='#29414e';g.beginPath();g.moveTo(76,Y(v));g.lineTo(970,Y(v));g.stroke();g.fillText(v.toFixed(2),5,Y(v)+5);g.fillText('P'+(j+1),106+j*204,255);}
+ for(const d of ['up','down']){g.fillStyle=g.strokeStyle=d==='up'?'#72e7ca':'#ffcd8b';g.lineWidth=2;let prev=null;
+ r.points.forEach((p,i)=>{const a=p[d];if(!a.count){prev=null;return;}const x=115+i*204+(d==='up'?-4:4),y=Y(a.mean_mm);g.beginPath();if(prev){g.moveTo(...prev);g.lineTo(x,y);}if(a.count===10){g.moveTo(x,Y(a.min_mm));g.lineTo(x,Y(a.max_mm));}g.stroke();g.beginPath();g.arc(x,y,4,0,Math.PI*2);g.fill();prev=[x,y];});}
+}
+function show(csv,label){version++;el('message').textContent='';try{render(assess(csv,label));}catch(e){render(assess(template,'Rejected import'));el('message').textContent=e.message;}}
+function save(name,value){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+el('load').onclick=()=>el('input').click();
+el('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';show(template,'Reading file');const n=version;try{if(f.size>500000)throw Error('File too large');const s=await f.text();if(n===version)show(s,'Imported CSV · unverified');}catch(err){if(n===version){show(template,'Rejected import');el('message').textContent=err.message;}}};
+el('blank').onclick=()=>save('calibration.csv',template);
+el('stable').onclick=()=>show(example(template),'SYNTHETIC · Stable fixture');
+el('drift').onclick=()=>show(example(template,true),'SYNTHETIC · Drift fixture');
+el('reset').onclick=()=>show(template,'Awaiting measurements');
+el('save').onclick=()=>save('cell-report.json',JSON.stringify(report,null,2));
+el('reset').click();
+</script></html>

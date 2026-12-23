@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {assess,example}=require('../validation/cell');
+const blank=fs.readFileSync(path.join(__dirname,'../hardware/calibration.csv'),'utf8');
+const stable=example(blank),r=assess(stable),fail=assess(example(blank,true)),lines=stable.split('\n');
+assert.equal(assess(blank).samples,0);
+assert.equal(r.check_count,20);assert.equal(r.p95_settling_ms,195);
+for(const [a,b] of [[r.worst_range_mm,.09],[r.max_direction_gap_mm,.1],[r.check_rmse_mm,Math.sqrt(.002525)],[fail.worst_range_mm,.79]])assert(Math.abs(a-b)<1e-9);
+assert.equal(r.repeatability,'Within proposed range');assert.equal(fail.repeatability,'Outside proposed range');
+assert.equal(assess(lines.slice(0,-1).join('\n')).repeatability,'Pending');
+assert.equal(assess(stable.replace('SYNTHETIC','"a,b"')).samples,100);
+for(const s of [stable+'\n'+lines[1],stable.replace('1460','1470'),stable.replace('1460','NaN'),stable.replace('centre','other'),stable.replace(',up,',',unknown,'),stable.replace(',101,',',-1,'),stable.replace('SYNTHETIC','"broken')])assert.throws(()=>assess(s));
+assert.equal(r.physical_validation,'Unverified');
+console.log('Cell validation passed including missing, malformed, stable and drift data.');
