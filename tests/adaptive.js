@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {AdaptiveKalman}=require('../adaptive/filter'),{AdaptiveTwin}=require('../adaptive/twin');
+const f=new AdaptiveKalman();
+assert.equal(f.at(0),null);assert(f.observe(0,0,0));assert(!f.observe(0,0,0));assert(!f.observe(NaN,1,.05));
+for(let i=1;i<=120;i++){assert(f.observe(i*.005,.01*Math.sin(i),i*.05));const p=f.last;assert(p.a>0&&p.c>0&&p.a*p.c-p.b*p.b>=-1e-12);}
+assert(f.r<f.initialR);
+const old=f.last;assert(!f.observe(3,3,6.05));assert.equal(f.last,old);assert.equal(f.rejected,1);
+assert.equal(f.at(6.6),null);assert(f.observe(1,1,6.8));assert.equal(f.last.vx,0);
+const uncertainty=new AdaptiveKalman({maxRadius:.05});uncertainty.observe(0,0,0);assert.equal(uncertainty.at(.1),null);
+const fixed=new AdaptiveKalman({adaptive:false});for(let i=0;i<50;i++)fixed.observe(.01*Math.sin(i),0,i*.05);assert.equal(fixed.r,fixed.initialR);
+const t=new AdaptiveTwin({estimator:'adaptive',stress:'clear',mode:'event'});for(let i=0;i<360;i++)t.tick();assert(t.pose());assert(t.validFrames>30);assert(t.uncertaintyN>0);assert(t.filter.updates>0);
+const p=t.pose(),cmd=t.transportCommand();t.x+=.4;t.vx+=.2;assert.deepEqual(t.pose(),p);assert.deepEqual(t.transportCommand(),cmd);t.x-=.4;t.vx-=.2;
+t.manualOcclusion=true;for(let i=0;i<120;i++)t.tick();assert.equal(t.pose(),null);assert(t.command.every(v=>v===.5));
+t.manualOcclusion=false;for(let i=0;i<180;i++)t.tick();assert(t.pose());assert(t.adaptiveRows.some(r=>r[9]===1));
+const s=require('../adaptive/summary.json');assert.equal(s.length,9);assert.equal(s.reduce((n,r)=>n+r.n,0),144);
+for(const name of ['filtered','fixed','adaptive'])assert.equal(s.filter(r=>r.vision===name).reduce((n,r)=>n+r.success,0),{filtered:43,fixed:36,adaptive:36}[name]);
+assert.equal(fs.readFileSync(path.join(__dirname,'../adaptive/trials.csv'),'utf8').trim().split('\n').length,145);
+const html=fs.readFileSync(path.join(__dirname,'../Nexus-Adaptive.html'),'utf8');assert(!html.includes('<script src='));assert(html.includes('class AdaptiveKalman'));assert(html.includes('class AdaptiveTwin'));
+console.log('ADAPTIVE: covariance positivity, timestamp rejection, variance adaptation, fixed control, outlier gate, uncertainty guard, truth isolation, occlusion and recovery, paired report and standalone bundle passed.');

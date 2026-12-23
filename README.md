@@ -74,3 +74,9 @@ Reproduce: `node vision/benchmark.js`, `python3 vision/build.py`, `node tests/vi
 Run `python3 physical/serve.py` and open http://127.0.0.1:8875/. The local-only workbench supports opt-in camera observation, still-image import, a printable nine-point planar target, four-point homography with five check landmarks, coordinate/status export and offline NEXUS/1 transcript inspection. No motor commands or serial connection.
 
 Reproduce: `node physical/benchmark.js`, `node tests/physical.js`, `python3 tests/physical_server.py`. Synthetic validation: 180/180 visible frames observed, 0.215 mm mean synthetic position error, 30/30 hidden and 29/30 distractor frames rejected. Actual camera and physical hardware remain unverified. See [methods and limitations](docs/physical-lab.md).
+
+## V0.6 — Adaptive uncertainty lab
+
+Open `Nexus-Adaptive.html`. This offline simulation compares alpha-beta, fixed Kalman and online covariance-adaptive Kalman estimators under identical seeded camera disturbances. The adaptive variant reduces variable-noise mean tracking error from 5.91 to 4.64 simulated mm, but settles in 36/48 trials versus the original controller's 43/48. All 144 trials and failures are included. No physical hardware control or measured camera validation.
+
+Reproduce: `node adaptive/benchmark.js`, `python3 adaptive/build.py`, `node tests/adaptive.js`. See [methods, results and limitations](docs/adaptive-lab.md).
