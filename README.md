@@ -84,3 +84,7 @@ Reproduce: `node adaptive/benchmark.js`, `python3 adaptive/build.py`, `node test
 ## V0.7 — Single-cell validation
 
 Open `Nexus-Cell.html` offline to inspect a calibration CSV, compare paired directions and test the final two cycles against the first eight. The stable and drift demos are synthetic. Physical validation awaits measured data. See [methods and limitations](docs/cell-validation.md).
+
+## V0.8 — Surface control dashboard
+
+Open `Nexus-Surface.html` and select **Run fault demo**. Inspect 81 simulated cells in nine synchronized zones, change packet loss, disconnect a zone and compare scheduled playback with neighbor compensation. The 72-run study reports both individual cell error and total height error. [Experiment details and limitations](docs/surface-control.md).

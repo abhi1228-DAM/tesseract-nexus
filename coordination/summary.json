@@ -1,0 +1,29 @@
+[
+  {
+    "policy": "Immediate",
+    "rms": 0.656,
+    "sum": 7.933,
+    "lag": 86.965,
+    "travel": 13318.239,
+    "detected": 24,
+    "recovered": 24
+  },
+  {
+    "policy": "Scheduled",
+    "rms": 0.342,
+    "sum": 4.232,
+    "lag": 0.186,
+    "travel": 11147.38,
+    "detected": 24,
+    "recovered": 24
+  },
+  {
+    "policy": "Recovery",
+    "rms": 0.366,
+    "sum": 2.639,
+    "lag": 0.186,
+    "travel": 11179.94,
+    "detected": 24,
+    "recovered": 24
+  }
+]

@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesseract Nexus • Surface control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e18;color:#eef4ff;font:14px/1.5 system-ui,sans-serif;color-scheme:dark;--border:#253244;--mint:#6fe7cf;--muted:#9cacbf}main{max-width:1550px;margin:auto;padding:0 3vw 28px}header,.row,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{min-height:74px;border-bottom:1px solid var(--border)}.brand{font-weight:720;letter-spacing:.14em}.logo{display:inline-block;background:linear-gradient(135deg,#87ebda,#6095ff);width:18px;height:18px;transform:rotate(45deg);margin:0 15px 0 4px;vertical-align:-3px;box-shadow:inset 0 0 0 4px #142639,0 0 0 1px #6fe7cf}button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #32435a;background:#182439;border-radius:8px;padding:8px 13px}button:hover,select:hover,button:focus-visible{border-color:var(--mint)}.primary{background:var(--mint);color:#092622;font-weight:650}.muted,small,p,label{color:var(--muted)}small,.mono,output{font:12px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}.mint{color:var(--mint)}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;margin:0;font-weight:620}h2{font-size:16px;margin:0;font-weight:600}p{margin:5px 0 12px}.heading{margin:19px 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.stats div,section,aside{background:#101a29;border:1px solid var(--border);border-radius:14px;min-width:0}.stats div{padding:14px 18px}.stats b{display:block;font-size:28px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stats label{font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}.view{position:relative;background:radial-gradient(ellipse at 50% 48%,#192f49,#0c1522 76%);display:flex;flex-direction:column;overflow:hidden}.tools{padding:16px 18px}.seg{display:flex;background:#0a1420;padding:3px;border-radius:9px}.seg button{border:0;background:transparent;font-size:12px;padding:6px 11px;color:var(--muted)}.seg .on{background:#253951;color:#fff}#scene{width:100%;height:clamp(365px,46vh,580px);touch-action:none;cursor:crosshair;flex:1;min-height:360px}.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;color:var(--muted);font-size:12px}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}.scale{height:7px;width:90px;background:linear-gradient(90deg,#3158a9,#58e6c3);border-radius:5px}aside,section:not(.view){padding:18px}aside label{display:block;margin:10px 0 4px;font-size:12px}select,input{width:100%;accent-color:var(--mint)}hr{border:0;border-top:1px solid var(--border);margin:16px 0}.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.zones button{padding:7px 3px;background:#142e36;border-color:#254950;color:#8ce6d6;font-size:12px}.zones .active{outline:1px solid white}.zones .down,.warn{color:#ffb476;border-color:#af704f}.zones .down{background:#40292c}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pair button{font-size:12px;padding:9px 4px}.lower{margin-top:14px;display:grid;grid-template-columns:1.55fr 1fr;gap:14px}#chart{width:100%;height:145px;display:block;margin-top:8px}#events{height:155px;overflow:auto;margin-top:10px;font-size:13px}#events div{padding:6px 0;border-bottom:1px solid var(--border)}#events small{margin-right:14px}.report{margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:12px;border-bottom:1px solid var(--border)}th{font-weight:450;color:var(--muted)}th:first-child,td:first-child{text-align:left}footer{color:var(--muted);font-size:12px;margin-top:14px}body.focus .stats,body.focus aside,body.focus .lower,body.focus .report,body.focus footer{display:none}body.focus .layout{display:block}body.focus #scene{height:calc(100dvh - 300px)}@media(max-width:920px){.layout,.lower{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:22px}header{padding:12px 0}.tools{padding:12px}.legend{gap:8px}.stats div{padding:12px}.heading{margin:14px 0}#scene{min-height:300px;height:350px}}
+</style><main>
+<header><div class="brand"><span class="logo"></span>TESSERACT <span class="mint">NEXUS</span></div><nav><small>V0.8　/　OFFLINE SIMULATION</small><button id="focus">Presentation</button></nav></header>
+<div class="row heading"><h1>Surface control</h1><nav><output id="clock" class="mint"></output><button id="reset">Reset</button><button id="run" class="primary">Pause</button></nav></div>
+<div class="stats"><div><label>Online zones</label><b id="active"></b></div><div><label>Cell error · RMS</label><b id="rms"></b></div><div><label>Total height error</label><b id="sum"></b></div><div><label>Detected stalls</label><b id="alarms"></b></div></div>
+<div class="layout"><section class="view"><div class="tools"><h2>9 × 9 programmable surface</h2><div class="seg"><button id="iso" class="on">Isometric</button><button id="top">Top view</button><button id="turn" aria-label="Rotate view 90 degrees">Rotate ↻</button></div></div><canvas id="scene" aria-label="Selectable 81-cell surface. Height is visually exaggerated."></canvas><div class="legend">0 mm <span class="scale"></span> 8 mm <span><i style="background:#ff826e"></i>Stall</span><span><i style="background:#efba69"></i>Link hold</span><span><i style="background:#bf9aff"></i>Compensating</span><span>Height exaggerated</span></div></section>
+<aside><h2>Experiment settings</h2><label for="pattern">Motion pattern</label><select id="pattern"><option>Ripple</option><option>Sweep</option><option>Spiral</option></select><label for="policy">Coordination</label><select id="policy"><option value="Recovery">Scheduled + neighbor recovery</option><option>Scheduled</option><option>Immediate</option></select>
+<label class="row" for="loss">Packet loss <output id="lossText">6%</output></label><input type="range" id="loss" min="0" max="60" value="6">
+<hr><div class="row"><h2>Zone links</h2><small id="lag"></small></div><div id="zones" class="zones"></div>
+<div class="row"><b id="cell"></b><small id="cellState"></small></div><p id="height"></p><div class="pair"><button class="warn" id="jam">Jam cell</button><button id="link">Disconnect zone</button></div><div class="pair"><button id="repair">Restore all</button><button id="demo">Run fault demo</button></div></aside></div>
+<div class="lower"><section><div class="row"><h2>Cell error · last 30 seconds</h2><button id="export">Run CSV</button></div><canvas id="chart" aria-label="RMS error in millimetres over time"></canvas></section><section><div class="row"><h2>Event log</h2><small>Newest first</small></div><div id="events"></div></section></div>
+<section class="report"><div class="row"><h2>Coordination benchmark</h2><button id="results">Trial CSV</button></div><p>72 paired simulations · 30 seconds each · 6% random packet loss · one jam and one zone outage per run</p><div class="scroll"><table><thead><tr><th>Controller</th><th>Cell RMS</th><th>Total height error</th><th>Clock error</th><th>Stalls detected</th><th>Cleared after release</th></tr></thead><tbody id="bench"></tbody></table></div><footer>Errors are averaged during the jam. Total height error is the absolute difference between the sums of desired and actual heights. Opposite errors can cancel. The simulated shared clock provides exact packet transit times.</footer></section>
+<footer>Click a tile to inspect it. Select a zone to inspect its centre cell. Reset restarts with the current settings. The fault demo starts a new run and releases the jam automatically. No camera, USB or physical motor access.</footer>
+</main><script>'use strict';
+const bound=x=>Math.max(0,Math.min(8,x));
+class SurfaceNetwork{
+ constructor({seed=11,pattern='Ripple',policy='Scheduled',loss=.06}={}){
+  this.seed=seed;this.pattern=pattern;this.policy=policy;this.loss=loss;this.frame=0;
+  this.cells=Array.from({length:81},(_,i)=>({id:i,x:i%9,y:Math.floor(i/9),zone:Math.floor(i/27)*3+Math.floor(i%9/3),h:4,target:4,jam:false,alarm:false,miss:0,ok:0,offset:0}));
+  this.zones=Array.from({length:9},()=>({queue:[],last:-1,clock:0,rate:0,offline:false}));
+  this.sent=0;this.lost=0;this.events=[];this.rows=[];this.travel=0;
+  for(const z of this.zones){z.clock=this.rand()*.3-.15;z.rate=(this.rand()-.5)*.012;}
+  this.log('Nine zones online');
+ }
+ rand(){this.seed=(1664525*this.seed+1013904223)>>>0;return this.seed/4294967296;}
+ get time(){return this.frame/30;}
+ log(text){this.events.unshift({time:this.time,text});this.events.length=Math.min(40,this.events.length);}
+ toggle(i){const c=this.cells[i];c.jam=!c.jam;this.log('Cell '+(i+1)+(c.jam?' jam injected':' jam released'));}
+ isolate(i){const z=this.zones[i];z.offline=!z.offline;z.queue=[];this.log('Zone '+(i+1)+(z.offline?' link down':' link restored'));}
+ wave(c,t){
+  const x=c.x-4,y=c.y-4;
+  const phase=this.pattern==='Sweep'?x*.8+y*.32:this.pattern==='Spiral'?Math.atan2(y,x)+Math.hypot(x,y)*.8:Math.hypot(x,y)*1.12;
+  return 4+3.3*Math.cos(phase-t*2.2);
+ }
+ tick(){
+  this.frame++;const now=this.time;
+  for(const z of this.zones){
+   z.clock+=(1+z.rate)/30;
+   if(this.frame%3===1){
+    this.sent++;const drop=this.rand()<this.loss,delay=1+Math.floor(this.rand()*6);
+    if(z.offline||drop)this.lost++;else z.queue.push({seq:this.frame,due:this.frame+delay});
+   }
+   for(const msg of z.queue)if(msg.due===this.frame&&msg.seq>z.last){
+    z.last=msg.seq;
+    // A shared simulation timebase supplies measured transit time for scheduled playback.
+    z.clock=(this.policy==='Immediate'?msg.seq:this.frame)/30;
+   }
+   z.queue=z.queue.filter(m=>m.due>this.frame);
+   const holding=z.last<0||this.frame-z.last>15;
+   if(z.hold!==undefined&&holding!==z.hold)this.log('Zone '+(this.zones.indexOf(z)+1)+(holding?' timed out':' synchronized'));
+   z.hold=holding;
+  }
+  // Only locally observed residuals from adjacent cells are exchanged.
+  const offsets=new Float64Array(81);
+  if(this.policy==='Recovery')for(const c of this.cells)if(c.alarm&&!this.zones[c.zone].hold){
+   const peers=this.cells.filter(p=>Math.abs(p.x-c.x)+Math.abs(p.y-c.y)===1&&!p.alarm&&!this.zones[p.zone].hold);
+   for(const p of peers)offsets[p.id]+=(this.wave(c,this.zones[c.zone].clock)-c.h)/peers.length;
+  }
+  let error=0,net=0,alarms=0,active=0,phase=0;
+  for(const c of this.cells){
+   const z=this.zones[c.zone],ideal=this.wave(c,now);
+   c.offset=offsets[c.id];c.target=z.hold?4:bound(this.wave(c,z.clock)+c.offset);
+   const prev=c.h,step=Math.max(-.42,Math.min(.42,c.target-c.h));
+   if(!c.jam)c.h+=step;
+   this.travel+=Math.abs(c.h-prev);
+   if(!z.hold){
+    const stuck=Math.abs(c.target-c.h)>.25&&Math.abs(c.h-prev)<.001;
+    c.miss=stuck?c.miss+1:0;c.ok=!stuck&&Math.abs(c.target-c.h)<.1?c.ok+1:0;
+    if(!c.alarm&&c.miss>=5){c.alarm=true;this.log('Cell '+(c.id+1)+' stalled');}
+    if(c.alarm&&c.ok>=6){c.alarm=false;this.log('Cell '+(c.id+1)+' tracking restored');}
+   }else c.ok=c.miss=0;
+   error+=(ideal-c.h)**2;net+=ideal-c.h;alarms+=Number(c.alarm);
+  }
+  for(const z of this.zones)if(!z.hold){active++;phase+=Math.abs(z.clock-now);}
+  this.stats={rms:Math.sqrt(error/81),volume:Math.abs(net),lag:active?1000*phase/active:null,active,alarms};
+  if(this.frame%3===0){this.rows.push([now,this.stats.rms,this.stats.volume,this.stats.lag,active,alarms,this.travel,this.sent,this.lost]);if(this.rows.length>6000)this.rows.shift();}
+ }
+}
+if(typeof module!=='undefined')module.exports={SurfaceNetwork};
+</script><script>'use strict';
+const $=id=>document.getElementById(id),summary=[
+  {
+    "policy": "Immediate",
+    "rms": 0.656,
+    "sum": 7.933,
+    "lag": 86.965,
+    "travel": 13318.239,
+    "detected": 24,
+    "recovered": 24
+  },
+  {
+    "policy": "Scheduled",
+    "rms": 0.342,
+    "sum": 4.232,
+    "lag": 0.186,
+    "travel": 11147.38,
+    "detected": 24,
+    "recovered": 24
+  },
+  {
+    "policy": "Recovery",
+    "rms": 0.366,
+    "sum": 2.639,
+    "lag": 0.186,
+    "travel": 11179.94,
+    "detected": 24,
+    "recovered": 24
+  }
+]
+,csv="policy,pattern,seed,mean_rms_mm,mean_abs_sum_mm,mean_lag_ms,detection_s,recovery_s,peak_alarms,travel_mm\nImmediate,Ripple,1,0.6536137693588425,10.867559906043875,86.55470045259966,0.2666666666666666,0.466666666666665,1,13365.68917223937\nImmediate,Ripple,2,0.6710625375709723,10.054433096362278,86.96465528801276,0.16666666666666696,0.5,1,13356.5891394664\nImmediate,Ripple,3,0.6445578776364476,10.000267739104931,85.58042725820177,0.2666666666666666,0.43333333333333357,1,13288.237126905298\nImmediate,Ripple,4,0.661657430770273,10.156063850646936,88.37933466069168,0.16666666666666696,0.466666666666665,1,13308.338966090772\nImmediate,Ripple,5,0.6492327651753985,10.262141741246618,85.99505324547057,0.20000000000000018,0.466666666666665,1,13261.04519169269\nImmediate,Ripple,6,0.6588834620561429,10.976499477505433,89.1308917702673,0.20000000000000018,0.43333333333333357,1,13284.976237026578\nImmediate,Ripple,7,0.6530256514117995,10.444828473309617,87.56295831570671,0.16666666666666696,0.466666666666665,1,13306.805187695973\nImmediate,Ripple,8,0.645171487644811,9.8271190239201,85.55067412431286,0.33333333333333304,0.43333333333333357,1,13260.41213892911\nImmediate,Sweep,1,0.6602009753654104,7.949993001192805,86.55470045259966,0.2666666666666666,0.466666666666665,1,13376.664664178275\nImmediate,Sweep,2,0.6713310011230851,7.852367400562534,86.96465528801276,0.16666666666666696,0.5,1,13347.461325269122\nImmediate,Sweep,3,0.6476484307820498,7.692049900637846,85.58042725820177,0.2666666666666666,0.43333333333333357,1,13311.16707245506\nImmediate,Sweep,4,0.6630203512737253,7.664667770830887,88.37933466069168,0.16666666666666696,0.466666666666665,1,13319.412478120124\nImmediate,Sweep,5,0.6495969339964699,7.610727741631885,85.99505324547057,0.20000000000000018,0.466666666666665,1,13279.958913322564\nImmediate,Sweep,6,0.663773204627931,7.548497806093644,89.1308917702673,0.20000000000000018,0.43333333333333357,1,13297.524523387312\nImmediate,Sweep,7,0.6587383631349383,8.110982529443561,87.56295831570671,0.16666666666666696,0.466666666666665,1,13319.583036650043\nImmediate,Sweep,8,0.646408600825515,7.919998026915898,85.55067412431286,0.33333333333333304,0.43333333333333357,1,13287.064576154151\nImmediate,Spiral,1,0.6585705301154194,5.196391457358964,86.55470045259966,0.2666666666666666,0.466666666666665,1,13378.015716865504\nImmediate,Spiral,2,0.6694026751504065,5.26179989173268,86.96465528801276,0.16666666666666696,0.5,1,13366.518952931288\nImmediate,Spiral,3,0.6479355495131668,6.307197725492086,85.58042725820177,0.2666666666666666,0.43333333333333357,1,13330.039103864114\nImmediate,Spiral,4,0.6604302998550906,5.203745847125919,88.37933466069168,0.16666666666666696,0.466666666666665,1,13332.713298290988\nImmediate,Spiral,5,0.650686406003333,6.451369285997049,85.99505324547057,0.20000000000000018,0.466666666666665,1,13296.888233103728\nImmediate,Spiral,6,0.6577539920157037,5.72571289291865,89.1308917702673,0.20000000000000018,0.43333333333333357,1,13312.367959901769\nImmediate,Spiral,7,0.651663574396444,5.352892202072095,87.56295831570671,0.16666666666666696,0.466666666666665,1,13362.700756387821\nImmediate,Spiral,8,0.6442870916931196,5.946860361785041,85.55067412431286,0.33333333333333304,0.43333333333333357,1,13287.571797066264\nScheduled,Ripple,1,0.3429220438490936,4.0738233629225915,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11141.939909274142\nScheduled,Ripple,2,0.342927036027365,4.057669291161146,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11143.362594311273\nScheduled,Ripple,3,0.3429430624247151,4.094411008360166,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11140.941279578445\nScheduled,Ripple,4,0.3429534812993158,4.079939932226786,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11142.61778008539\nScheduled,Ripple,5,0.3429600972047939,4.075093133516251,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11146.7967920956\nScheduled,Ripple,6,0.34108329789653624,4.090161894537099,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11133.743093761448\nScheduled,Ripple,7,0.34107147557486805,4.107264938897591,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11143.735276604993\nScheduled,Ripple,8,0.3440383439475226,4.098736589679768,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11130.365662005624\nScheduled,Sweep,1,0.34344745990600034,4.596353290269344,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11145.023308853159\nScheduled,Sweep,2,0.34345431438010426,4.613570001456551,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11151.250692942398\nScheduled,Sweep,3,0.34360454516765737,4.581946329374724,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11146.289389676145\nScheduled,Sweep,4,0.3436160684767953,4.599645892835314,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11145.36539174285\nScheduled,Sweep,5,0.34362519908599753,4.6019784438320785,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11152.332283184403\nScheduled,Sweep,6,0.34170687644922215,4.562645499216212,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11141.073350527467\nScheduled,Sweep,7,0.34169361015407457,4.5394726848575315,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11147.897298151891\nScheduled,Sweep,8,0.3445388629343917,4.624539405085205,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11135.402489782173\nScheduled,Spiral,1,0.3408826309750781,4.044426104014218,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11158.447234976058\nScheduled,Spiral,2,0.3408918471035395,4.0393231189706,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11169.340582918516\nScheduled,Spiral,3,0.3408412877613247,4.0274331988455065,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11155.31186092225\nScheduled,Spiral,4,0.34085128982798907,4.022833799342294,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11156.413984312385\nScheduled,Spiral,5,0.34085864507378133,4.032594543479674,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11159.61580595487\nScheduled,Spiral,6,0.33848170568984365,3.964851476826584,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11147.14886282724\nScheduled,Spiral,7,0.338490541555707,3.962078909930364,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11158.683299249395\nScheduled,Spiral,8,0.3421515348132847,4.074353043388674,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11144.027622531466\nRecovery,Ripple,1,0.3672082964593121,2.2926395122588907,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11176.65943615603\nRecovery,Ripple,2,0.3672372876346947,2.2895766249991243,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11178.08306262679\nRecovery,Ripple,3,0.36726945522235144,2.332490456692487,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11175.66290289439\nRecovery,Ripple,4,0.36731451979144475,2.323892577250047,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11177.340377407234\nRecovery,Ripple,5,0.36732451005312805,2.326469119279097,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11181.514484751679\nRecovery,Ripple,6,0.3655629265185784,2.336624295929182,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11168.463085933472\nRecovery,Ripple,7,0.36555577757188096,2.3348031983601016,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11178.456292637069\nRecovery,Ripple,8,0.3681096442567014,2.3444459809083753,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11165.085464802843\nRecovery,Sweep,1,0.367437667171417,2.8299598569788915,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11202.165461430634\nRecovery,Sweep,2,0.3674489688975395,2.8390478858722417,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11208.397102727256\nRecovery,Sweep,3,0.3675890789070219,2.8323038816174986,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11203.430323453118\nRecovery,Sweep,4,0.3676065669032315,2.837664553259331,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11202.50843987523\nRecovery,Sweep,5,0.3676018408501833,2.8467055593358896,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11209.47527906385\nRecovery,Sweep,6,0.3657844505033211,2.797675737107017,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11198.221323127835\nRecovery,Sweep,7,0.3657876662603157,2.7950457268163533,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11205.043847035571\nRecovery,Sweep,8,0.368462621060644,2.854541666058838,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11192.554416947893\nRecovery,Spiral,1,0.36503118817461006,2.7743124359316185,0.14844769933845922,0.20000000000000018,0.3999999999999986,1,11164.256379911552\nRecovery,Spiral,2,0.36504151396038353,2.7846101342250105,0.14752200147989028,0.20000000000000018,0.3999999999999986,1,11175.155044444107\nRecovery,Spiral,3,0.3650062222787904,2.774655541075509,0.18122019575582224,0.20000000000000018,0.3999999999999986,1,11161.117865521222\nRecovery,Spiral,4,0.36501867534403837,2.779330241782243,0.136174646225917,0.20000000000000018,0.3999999999999986,1,11162.224094326615\nRecovery,Spiral,5,0.3650224850722535,2.7752645264849147,0.19795974570046357,0.20000000000000018,0.3999999999999986,1,11165.425625572772\nRecovery,Spiral,6,0.3627602038699492,2.7041872127022617,0.22809669773289556,0.20000000000000018,0.3999999999999986,1,11152.964424566255\nRecovery,Spiral,7,0.3627720954603635,2.702782062901654,0.21516575268943483,0.20000000000000018,0.3999999999999986,1,11164.495354042381\nRecovery,Spiral,8,0.3662616941152887,2.8254340772658413,0.23023381494469392,0.20000000000000018,0.3999999999999986,1,11149.850198000207\n";
+let net,selected=40,playing=true,topView=false,rotation=0,hits=[],demo=false;
+const canvas=$('scene'),zoneButtons=[];
+function start(auto=false){
+ net=new SurfaceNetwork({pattern:$('pattern').value,policy:$('policy').value,loss:+$('loss').value/100});
+ selected=40;playing=true;demo=auto;net.tick();if(auto)net.log('Fault demo started');render();
+}
+function step(){
+ if(demo){
+  if(net.frame===150||net.frame===600)net.toggle(40);
+  if(net.frame===330||net.frame===420)net.isolate(2);
+  if(net.frame===660){demo=false;net.log('Fault demo complete');}
+ }
+ net.tick();
+}
+function prepare(c){
+ const w=c.clientWidth,h=c.clientHeight,r=Math.min(2,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r);}
+ const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return {g,w,h};
+}
+function draw(){
+ const {g,w,h}=prepare(canvas);hits=[];
+ const unit=topView?Math.min(w,h)/10:Math.min(w/19.8,h/11.7);
+ const xy=(x,y,z)=>topView?[w/2+unit*x,h/2+unit*y]:[w/2+unit*(x-y),h/2+unit*(.51*(x+y)+.82-z)];
+ function poly(pts,color,stroke=null,line=1){
+  const path=new Path2D();pts.forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));path.closePath();
+  g.fillStyle=color;g.fill(path);if(stroke){g.lineWidth=line;g.strokeStyle=stroke;g.stroke(path);}return path;
+ }
+ const corners=(x,y,z,r)=>[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]].map(([a,b])=>xy(a,b,z));
+ if(!topView){
+  g.shadowColor='#030914';g.shadowBlur=24;g.shadowOffsetY=14;poly(corners(0,0,-.19,4.73),'#060b13');g.shadowBlur=g.shadowOffsetY=0;
+  const u=corners(0,0,0,4.73),v=corners(0,0,-.24,4.73);
+  for(const i of [1,2])poly([u[i],u[i+1],v[i+1],v[i]],'#253d59','#425875');
+ }
+ poly(corners(0,0,0,4.73),'#0e1b2b','#53708b');
+ const ordered=net.cells.map(c=>{let x=c.x-4,y=c.y-4;for(let i=0;i<rotation;i++)[x,y]=[-y,x];return {c,x,y};}).sort((a,b)=>a.x+a.y-b.x-b.y);
+ for(const {c,x,y} of ordered){
+  const z=.24+c.h*.17,base=corners(x,y,0,.455),cap=corners(x,y,z,.455),zone=net.zones[c.zone];
+  const fill=c.alarm?'#ff806d':zone.hold?'#edb558':Math.abs(c.offset)>.02?'#b598fb':'hsl('+(220-c.h*7.2)+' 65% '+(43+c.h*2.6)+'%)';
+  if(!topView)for(const i of [1,2]){
+   const face=[cap[i],cap[i+1],base[i+1],base[i]];
+   poly(face,fill);poly(face,i===1?'#06102296':'#061022bd','#132539');
+  }
+  const path=poly(cap,fill,c.id===selected?'white':'#b8ecff59',c.id===selected?2.6:.75);
+  hits.push({path,id:c.id});
+  if(c.id===selected||topView&&unit>27){
+   const [cx,cy]=xy(x,y,z);g.fillStyle='#051627';g.textAlign='center';g.font='bold '+Math.max(9,Math.min(13,unit*.34))+'px ui-monospace,monospace';g.fillText(c.id+1,cx,cy+4);
+  }
+ }
+}
+function graph(){
+ const {g,w,h}=prepare($('chart')),data=net.rows.slice(-300),max=Math.max(1,Math.ceil(Math.max(0,...data.map(r=>r[1]))*2)/2);
+ g.font='11px ui-monospace,monospace';g.fillStyle='#a1b3c9';g.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=12+(h-33)*i/4;g.strokeStyle='#2a394e';g.beginPath();g.moveTo(49,y);g.lineTo(w-5,y);g.stroke();g.fillText((max*(4-i)/4).toFixed(2),3,y+4);}
+ g.beginPath();data.forEach((r,i)=>g.lineTo(49+i*(w-54)/299,12+(h-33)*(1-r[1]/max)));g.strokeStyle='#70ead4';g.lineWidth=2;g.stroke();
+ g.fillText('mm',3,h-2);g.fillText((data[0]?.[0]||0).toFixed(1)+' s',49,h-2);g.fillText(((data[0]?.[0]||0)+29.9).toFixed(1)+' s',w-60,h-2);
+}
+function render(){
+ const s=net.stats,c=net.cells[selected],z=net.zones[c.zone];
+ $('run').textContent=playing?'Pause':'Resume';$('clock').textContent=(!playing?'PAUSED · ':demo?'DEMO · ':'RUNNING · ')+net.time.toFixed(1)+' s';
+ $('active').textContent=s.active+' / 9';$('rms').textContent=s.rms.toFixed(2)+' mm';$('sum').textContent=s.volume.toFixed(2)+' mm';$('alarms').textContent=s.alarms+' / 81';
+ $('lag').textContent=s.lag===null?'No clocks':'Δ '+s.lag.toFixed(2)+' ms';
+ zoneButtons.forEach((b,i)=>{const a=net.zones[i];b.className=(i===c.zone?'active ':'')+(a.hold||a.offline?'down':'');b.textContent='Z'+(i+1)+' · '+(a.offline?'Off':a.hold?'Hold':'On');});
+ $('cell').textContent='Cell '+(selected+1)+' · Z'+(c.zone+1);$('cellState').textContent=c.alarm?'Stalled':z.hold?'Holding':Math.abs(c.offset)>.02?'Compensating':'Tracking';
+ $('height').textContent=c.h.toFixed(2)+' mm actual · '+c.target.toFixed(2)+' mm target';
+ $('jam').textContent=c.jam?'Release jam':'Jam cell';$('link').textContent=z.offline?'Restore zone':'Disconnect zone';
+ $('demo').textContent=demo?'End demo':'Run fault demo';
+ $('events').innerHTML=net.events.slice(0,12).map(e=>'<div><small>'+e.time.toFixed(2)+' s</small>'+e.text+'</div>').join('');
+ draw();graph();
+}
+function restore(){demo=false;for(const c of net.cells)if(c.jam)net.toggle(c.id);net.zones.forEach((z,i)=>{if(z.offline)net.isolate(i);});render();}
+for(let i=0;i<9;i++){const b=document.createElement('button');b.onclick=()=>{selected=10+3*(i%3)+27*Math.floor(i/3);render();};$('zones').append(b);zoneButtons.push(b);}
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),g=canvas.getContext('2d'),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;
+ const hit=hits.slice().reverse().find(h=>g.isPointInPath(h.path,x,y));if(hit){selected=hit.id;render();}};
+$('run').onclick=()=>{playing=!playing;render();};$('reset').onclick=()=>start();
+$('demo').onclick=()=>demo?restore():start(true);$('repair').onclick=restore;
+$('jam').onclick=()=>{demo=false;net.toggle(selected);render();};$('link').onclick=()=>{demo=false;net.isolate(net.cells[selected].zone);render();};
+for(const k of ['policy','pattern'])$(k).onchange=()=>{net[k]=$(k).value;net.log('Changed '+k+' to '+net[k]);render();};
+$('loss').oninput=()=>{net.loss=+$('loss').value/100;$('lossText').textContent=$('loss').value+'%';};
+function view(top){topView=top;$('top').classList.toggle('on',top);$('iso').classList.toggle('on',!top);render();}
+$('top').onclick=()=>view(true);$('iso').onclick=()=>view(false);$('turn').onclick=()=>{rotation=(rotation+1)%4;draw();};
+$('focus').onclick=()=>{$('focus').textContent=document.body.classList.toggle('focus')?'Exit presentation':'Presentation';render();};
+window.onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('focus'))$('focus').click();};
+function save(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$('export').onclick=()=>save('nexus-run.csv','time_s,rms_mm,total_height_error_mm,clock_error_ms,online,alarms,travel_mm,sent,lost\n'+net.rows.map(r=>r.join(',')).join('\n'));
+$('results').onclick=()=>save('nexus-trials.csv',csv);
+$('bench').innerHTML=summary.map(r=>'<tr>'+[r.policy==='Recovery'?'Scheduled + recovery':r.policy,r.rms+' mm',r.sum+' mm',r.lag+' ms',r.detected+'/24',r.recovered+'/24'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+start();window.onresize=render;
+let previous=performance.now(),acc=0;
+function loop(t){acc+=Math.min(200,t-previous);previous=t;let changed=false;while(acc>=1000/30){acc-=1000/30;if(playing){step();changed=true;}}if(changed)render();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script></html>
