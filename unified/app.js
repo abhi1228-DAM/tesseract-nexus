@@ -1,12 +1,17 @@
 'use strict';
 const vSummary=/*SUMMARY*/[],vCsv=/*CSV*/"";
 const $=id=>document.getElementById(id),vLabels={filtered:'V0.4 α–β',fixed:'Fixed Kalman',adaptive:'Adaptive Kalman'};
-let twin,renderer,playing=true,view='assembled',lastSeq=-1;
+let twin,renderer,playing=true,view='assembled',lastSeq=-1,playback=1;
 const pixel=$('camera').getContext('2d'),plot=$('plot').getContext('2d');
 const zoneButtons=Array.from({length:9},(_,i)=>{
  const b=document.createElement('button');$('links').append(b);
  b.onclick=()=>{twin.link(i,!twin.zones[i].down);metrics();};return b;
 });
+const healthCells=Array.from({length:81},(_,i)=>{const e=document.createElement('span');e.textContent=i+1;$('healthGrid').append(e);return e;});
+$('speed-select').onchange=()=>{playback=Number($('speed-select').value);};
+$('homeView').onclick=()=>{if(renderer){renderer.yaw=.70;renderer.pitch=.68;renderer.zoom=1;}};
+$('present').onclick=()=>{const on=document.body.classList.toggle('present');$('present').textContent=on?'Exit presentation':'Present';};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('present'))$('present').click();});
 function fresh(){
  const profile=$('scenario').value;
  twin=new Mission({scripted:profile!=='Reference',stress:profile.startsWith('Noisy')?'variable':'clear',damping:!profile.endsWith('baseline')});
@@ -28,19 +33,31 @@ canvas.addEventListener('wheel',e=>{if(renderer){e.preventDefault();renderer.zoo
 function download(name,csv){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
 $('export').onclick=()=>download('mission.csv','time_s,stage,estimated_x_pitch,estimated_y_pitch,radius_mm,zones_online,sent,dropped,probes,diagnosed_cells,true_error_mm,true_speed_mm_s,total_travel_mm\n'+twin.traceRows.map(r=>r.join(',')).join('\n'));
 $('results').onclick=()=>download('mission-trials.csv',vCsv);
+const reserved=vSummary.find(r=>r.profile==='Reserved'),baseline=vSummary.find(r=>r.profile==='Reserved baseline');
+if(reserved&&baseline)$('comparison').innerHTML=[baseline,reserved].map((r,i)=>'<div class="bench-card"><small>'+ (i?'Reserved · damping enabled':'Reserved · baseline')+'</small><b>'+r.settled+' / 12 settled</b><div class="bar"><i style="width:'+100*r.settled/12+'%"></i></div><small>Mean final error '+r.error.toFixed(2)+' mm</small></div>').join('');
 $('bench').innerHTML=vSummary.map(r=>'<tr>'+[r.profile,r.settled+'/12',r.error+' mm',...[r.detected,r.cleared,r.resumed].map(n=>r.profile==='Reference'?'—':n+'/12'),r.falseFlags].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
 function metrics(){
+ $('ballSpeed').textContent=(twin.speed*40).toFixed(1);
+ $('settleState').textContent=twin.hold>=.5?'Settled ≥ 0.5 s':twin.rest?'Neutral near target':'Below 6 mm/s to settle';
+ $('linkState').textContent=twin.online===9?'All online':(9-twin.online)+' held';
+ $('missionProgress').style.width=Math.min(100,twin.time/36*100)+'%';
+ $('clockLabel').textContent=twin.time.toFixed(1)+' / 36 s';
+ $('milestones').hidden=!twin.scripted;
+ $('timelineNote').textContent=twin.scripted?'Scheduled events · manual controls can change this run.':'Reference run · no scheduled faults.';
+ for(const e of $('milestones').children)e.classList.toggle('done',twin.time>=Number(e.dataset.time));
+ $('jam').textContent=twin.actual.has(40)?'Release tile 41':'Jam tile 41';
+ healthCells.forEach((e,i)=>{const zone=3*Math.floor(i/27)+Math.floor(i%9/3),f=twin.diagnosed.has(i),a=twin.actual.has(i),h=twin.zones[zone].held;e.className=[h?'held':'',f?'flagged':'',a?'jammed':''].join(' ');const title='Tile '+(i+1)+' · zone '+(zone+1)+(f?' · flagged':'')+(a?' · injected jam':'')+(h?' · held':'');if(e.title!==title)e.title=title;});
  $('sensor').textContent=twin.measurement?'Marker visible':'No marker';
- $('filterState').textContent=twin.pose()?'Tracking':'Hold';
+ $('filterState').textContent=twin.pose()?'Tracking':'Hold';$('filterState').parentElement.classList.toggle('warning',!twin.pose());$('linkState').parentElement.classList.toggle('warning',twin.online<9);$('sensor').parentElement.classList.toggle('warning',!twin.measurement);
  $('diagnostic').textContent=twin.phase==='Scan'?'Probe '+twin.scanIndex+'/48':twin.diagnosed.size+' flagged';
- $('network').textContent=twin.online+' / 9 zones';
+ $('network').textContent=twin.online+' / 9';
  $('packets').textContent=twin.dropped+' of '+twin.sent+' packets lost';
  $('log').textContent=twin.log.slice(0,8).map(x=>x.time.toFixed(2)+' s   '+x.text).join('\n');
  zoneButtons.forEach((b,i)=>{const z=twin.zones[i];b.className=z.down||z.held?'lost':'';b.textContent='Z'+(i+1)+' · '+(z.down?'Off':z.held?'Hold':'On');});
  const p=twin.pose(),f=twin.lastReceived,d=twin.measurement,e=twin.filter.estimate?.(twin.time);
  $('radius').textContent=e?(e.radius*40).toFixed(1):'—';$('noise').textContent=twin.filter.r===undefined?'—':(Math.sqrt(twin.filter.r)*40).toFixed(1);$('rejected').textContent=twin.filter.rejected;$('coverage').textContent=twin.uncertaintyN?(100*twin.covered/twin.uncertaintyN).toFixed(1)+'%':'—';
  $('status').textContent=playing?(twin.rest&&twin.stage==='Transport'?'SETTLING':twin.stage.toUpperCase()):'PAUSED';
- $('status').classList.toggle('statehold',!p);$('run').textContent=playing?'Pause':'Run';$('cover').textContent=twin.manualOcclusion?'Uncover camera':'Cover camera';
+ $('status').classList.toggle('statehold',!p||twin.online<9);$('run').textContent=playing?'Pause':'Run';$('cover').textContent=twin.manualOcclusion?'Uncover camera':'Cover camera';
  $('simTime').textContent=twin.time.toFixed(2)+' s';$('error').textContent=(twin.error*40).toFixed(1);$('tracking').textContent=p&&twin.vision!=='ideal'?(Math.hypot(p.x-twin.x,p.y-twin.y)*40).toFixed(1):'—';
  $('guard').textContent=twin.guardTime.toFixed(1);$('faults').textContent=twin.diagnosed.size+' / '+twin.actual.size;$('route').textContent=twin.routeState;
  $('age').textContent=f?Math.round((twin.time-f.captureTime)*1000)+' ms':'—';$('frames').textContent=twin.validFrames+' / '+(twin.frames-twin.queue.length);
@@ -52,5 +69,5 @@ function metrics(){
  for(const [k,color] of [[1,'#ffc578'],[3,'#70e8cc']]){plot.strokeStyle=color;plot.lineWidth=2.5;plot.beginPath();let open=false;data.forEach((r,i)=>{if(r[k]===''){open=false;return;}const x=i*540/119,y=115-25*r[k];if(open)plot.lineTo(x,y);else plot.moveTo(x,y);open=true;});plot.stroke();}
 }
 fresh();let prev=performance.now(),acc=0,lastRender=-Infinity;
-function loop(now){acc+=Math.max(0,Math.min(.2,(now-prev)/1000));prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
+function loop(now){acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
