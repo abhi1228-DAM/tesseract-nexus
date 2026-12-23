@@ -7,7 +7,7 @@ import webbrowser
 ROOT = Path(__file__).resolve().parents[1]
 LABS = dict(mission='Mission', surface='Surface', vision='Vision', adaptive='Adaptive',
             diagnosis='Intelligence', cell='Cell')
-ASSETS = {'/': 'studio/index.html', '/studio.js': 'studio/studio.js',
+ASSETS = {'/sole': 'Nexus-Locomotion.html', '/': 'studio/index.html', '/studio.js': 'studio/studio.js',
           '/bridge.js': 'studio/bridge.js', '/style.css': 'studio/style.css',
           '/embedded.css': 'studio/embedded.css'}
 for name in ('style.css', 'core.js', 'app.js', 'target.html', 'summary.json'):
