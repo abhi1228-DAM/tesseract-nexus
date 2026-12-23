@@ -49,7 +49,7 @@ body.field .viewport{position:fixed;inset:0;width:100%;height:100dvh!important;z
 @media(max-width:950px){.kt{top:12%;right:2%;padding:6px}.kt small,#waveTime{display:none}.probe{top:12%;padding:5px;width:auto}.probe #scope,.probe #slice,.probe #locked{display:none}.probe button,.kt button{margin:0}#probeH{font-size:18px}#kinetic button{font-size:11px!important;padding:7px}.khint{font-size:10px;padding:0 12px}}
 </style></head><body><main>
 <header><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tesseract <em>Nexus</em></div><span class="pill">SIMULATION ONLY · V1.3</span></header>
-<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="launchNight">Night Flight</button><button id="launchField">◈ Kinetic lab</button><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
+<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="launchTi">Titanium</button><button id="launchNight">Night Flight</button><button id="launchField">◈ Kinetic lab</button><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
 <section class="metrics" aria-label="Live mission metrics">
 <div class="metric"><label>Target error · truth</label><b><span id="error">—</span> <small>mm</small></b><small>Goal radius 8.8 mm</small></div>
 <div class="metric"><label>Ball speed · truth</label><b><span id="ballSpeed">—</span> <small>mm/s</small></b><small id="settleState">Awaiting motion</small></div>
@@ -114,12 +114,36 @@ body.flying{overflow:hidden}body.flying main{display:none}body.flying #night{dis
 #nfPin:before{content:"";position:absolute;width:36px;height:1px;background:#b1e5ef;transform:rotate(45deg);transform-origin:left;left:-25px;top:-24px}
 #nfPin:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:white;left:-27px;top:-26px}
 @media(max-width:900px){#nfPin{display:none}}
+#tiPanel{display:none}
+body.flying #night.titanium{--side:clamp(290px,24vw,405px);--ice:#008981;background:#ecebe6;color:#101518}
+.titanium .nf-shade,.titanium .nf-data h2{display:none}
+.titanium #flightScene{inset:72px var(--side) 88px 0;width:calc(100% - var(--side));height:calc(100% - 160px)}
+.titanium .nf-head{inset:0 0 auto;padding:0 3%;height:72px;border-color:#bdc2bd}
+#night.titanium .nf-head span,#night.titanium label,.titanium .nf-note{color:#334241}
+.titanium .nf-head i{box-shadow:none;border-radius:2px;transform:rotate(45deg);width:16px;height:16px}
+#night.titanium button{color:#152020;background:#ffffff80;border:1px solid #c2c9c7;border-radius:7px}
+#night.titanium button:hover,#night.titanium button[aria-pressed=true],#night.titanium #nfPlay{color:white;background:#007d76;border-color:#007d76;box-shadow:none}
+.titanium .nf-data{top:90px;left:2%;display:flex;gap:2.3vw}
+.titanium .nf-data div{margin:0;padding-left:10px}.titanium .nf-data b{font-size:clamp(17px,1.7vw,27px)}
+.titanium #tiPanel{display:block;position:absolute;right:0;top:72px;width:var(--side);bottom:88px;background:#f8f8f4;border-left:1px solid #c6cbc6;padding:22px;overflow:auto}
+#tiPanel h2{font-size:28px;letter-spacing:-1px;margin-bottom:12px}
+#tiPanel .tiSpecs{display:flex;justify-content:space-between;border-block:1px solid #cbd1ce;padding:14px 0;margin-bottom:18px}
+#tiPanel b{display:block;font-size:16px;margin-top:4px}
+#tiPanel #elevation{width:100%;margin:12px 0 18px}
+.titanium .nf-mini{position:static;background:#102226;color:#ecf8f5;padding:13px;border-radius:10px}
+.titanium #overhead{width:min(21vh,95%)}#night.titanium .nf-mini button{background:#24514e;color:white}
+#night.titanium .nf-mini button[aria-pressed=true]{background:#008881}
+.titanium .nf-dock{bottom:0;left:0;right:0;height:88px;transform:none;background:#fafaf7;border-radius:0;border:0;border-top:1px solid #bec8c4;justify-content:center}
+.titanium #nfStatus{left:2%;right:auto;bottom:110px;background:#101718;color:white}
+.titanium .nf-note{bottom:110px;right:calc(var(--side) + 12px);left:auto;font-size:9px;max-width:35%;text-align:right}
+@media(max-width:800px){#night.titanium .nf-head{height:56px}.titanium #flightScene{inset:56px 0 auto;width:100%;height:calc(100% - 345px)}.titanium .nf-data{top:65px;gap:10px}.titanium .nf-data div{padding-left:4px}.titanium #tiPanel{top:auto;left:0;bottom:76px;height:209px;width:100%;padding:9px 12px;display:grid;grid-template-columns:1fr 140px;gap:9px}.titanium #tiPanel h2{font-size:18px;margin:0}.titanium #tiPanel .tiSpecs{margin:6px 0;padding:6px 0}.titanium #tiPanel b{font-size:12px}.titanium #overhead{width:104px}.titanium .nf-dock{height:76px}.titanium .nf-note{display:none}.titanium #nfStatus{bottom:292px;font-size:10px}.titanium #tiPanel #elevation{max-height:80px}}
 </style>
 <div id="night">
 <canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
-<div class="nf-head"><i></i><strong>Tesseract Nexus</strong><span>Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
+<div class="nf-head"><i></i><strong>Tesseract Nexus</strong><span id="finish">Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
 <div class="nf-data"><h2>Wave<br>transport</h2><div><label>Ball X · mm</label><b id="nfX"></b></div><div><label>Ball Y · mm</label><b id="nfY"></b></div><div><label>Speed · mm/s</label><b id="nfV"></b></div><div><label>Target error · mm</label><b id="nfE"></b></div></div>
 <div class="nf-mini">Overhead · 9 × 9<canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
+<div id="tiPanel"><div><h2>Motion profile</h2><div class="tiSpecs"><div><label>Grid</label><b>9 × 9</b></div><div><label>Pitch</label><b>40 mm</b></div><div><label>Stroke</label><b>8 mm</b></div></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
 <div id="nfPin" hidden></div><div id="nfStatus"></div>
 <div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button></div>
 <div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
@@ -1320,7 +1344,7 @@ if(location.hash==='#kinetic')toggleField(true);
 
 </script><script>
 // Dedicated scene for the mission's actual state. All dimensions in cell pitches.
-let flying=false,flightGL,autoRoute=false,waypoint=0,flightYaw=.48,flightPitch=.32,flightDist=5.9,follow=true,flightDrag,routeStart=0;
+let titanium=false,flying=false,flightGL,autoRoute=false,waypoint=0,flightYaw=.48,flightPitch=.32,flightDist=5.9,follow=true,flightDrag,routeStart=0;
 const route=[[3.2,0],[0,3],[-3,-2],[2.5,2.5],[-3.2,0]];
 const flightCanvas=$('flightScene'),mapCanvas=$('overhead');
 function initFlight(){
@@ -1335,7 +1359,7 @@ function initFlight(){
  uniform mat4 vp;uniform vec3 offset,focus;varying vec3 p,n;varying float mat;
  void main(){p=pos+offset;n=nor;mat=kind;gl_Position=vp*vec4(p-focus,1.);}`);
  shader(gl.FRAGMENT_SHADER,`precision highp float;
- varying vec3 p,n;varying float mat; uniform vec3 eye,ball;uniform float fault;
+ varying vec3 p,n;varying float mat; uniform vec3 eye,ball;uniform float fault,ti;
  void main(){
  vec3 N=normalize(n),V=normalize(eye-p),R=reflect(-V,N);
  float fres=pow(1.-max(dot(N,V),0.),3.);
@@ -1352,12 +1376,30 @@ function initFlight(){
  if(mat<.5)c+=frost*.19*pow(1.-N.y,2.);
  if(mat>.5&&mat<1.5)c+=frost*.22;
  if(mat>3.5)c=vec3(.63,.18,.006)+warm*(fres*2.+.32-N.y*.44)+vec3(.75,.62,.38)*strip+vec3(1.,.93,.68)*(shine*2.+pow(max(0.,dot(R,normalize(vec3(.62,.8,-.4)))),80.)+fres*.42);
+ if(ti>.5){
+  float light=max(0.,dot(N,normalize(vec3(-.46,1.,.52))));
+  float chrome=.18+.66*strip+.52*line+.19*abs(R.x)+.22*cos(R.x*10.);
+  if(mat<.5||abs(mat-2.)<.1){
+   c=vec3(.025,.66,.62)*(.47+.7*light)+vec3(.028,.08,.085)*N.y+fres*.19+shine*.36;
+   c*=1.-.46*exp(-4.*distance(p.xz,ball.xz));
+   if(fault>.5&&mat>1.)c=warm;
+  }else if(mat<1.5)c=vec3(.93,.96,1.)*chrome;
+  else if(mat<3.5||abs(mat-5.)<.1){
+   c=vec3(.015,.019,.024)+vec3(.066,.071,.081)*light+fres*.093+.048*strip+.045*line;
+   if(N.y>.9)c*=.58+.42*smoothstep(.18,.48,length(fract(p.xz+.5)-.5));
+  }else if(mat>5.5){
+   vec2 q=abs(p.xz)-4.7;
+   float edge=length(max(q,vec2(0.)));
+   c=vec3(.925,.922,.904)-.32*exp(-1.45*edge)-.18*exp(-.38*edge);
+  }
+  gl_FragColor=vec4(c,1.);return;
+ }
  float fog=smoothstep(6.,16.,distance(eye,p));
  gl_FragColor=vec4(mix(c,vec3(.012,.041,.063),fog*.85),1.);
  }`);
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
  gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.clearColor(.006,.023,.039,1);
- const u={};for(const key of ['vp','offset','focus','eye','ball','fault'])u[key]=gl.getUniformLocation(pr,key);
+ const u={};for(const key of ['vp','offset','focus','eye','ball','fault','ti'])u[key]=gl.getUniformLocation(pr,key);
  const data=[];
  function face(a,b,c,d,m){
   const n=V.norm(V.cross(V.sub(b,a),V.sub(c,a)));
@@ -1385,24 +1427,52 @@ function initFlight(){
  const count=data.length/7;
  const sphere=new Mesh();sphere.sphere(0,0,0,.409,C.gold);
  for(let i=0;i<sphere.a.length;i+=10)data.push(...sphere.a.slice(i,i+6),4);
+ const endBall=data.length/7;
+ // Machined plate with a double bevel, dark lower lip and studio floor.
+ layer(4.72,.33,-1.86,4.86,.37,-1.72,5);
+ layer(4.86,.37,-1.72,4.86,.37,-.88,5);
+ layer(4.86,.37,-.88,4.79,.32,-.81,5);
+ layer(4.79,.32,-.81,.001,.0005,-.81,5);
+ face([-150,-1.88,-150],[-150,-1.88,150],[150,-1.88,150],[150,-1.88,-150],6);
+ const endBase=data.length/7;
+ layer(.32,.319,-.81,.32,.319,-.76,3);
+ layer(.32,.319,-.76,.285,.284,-.735,1);
+ layer(.285,.284,-.735,.232,.231,-.735,3);
+ const endSocket=data.length/7;
+ layer(.075,.074,-.81,.075,.074,-.792,1);
+ layer(.075,.074,-.792,.036,.035,-.792,1);
+ layer(.036,.035,-.792,.001,.0005,-.792,3);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
  for(const [name,num,off] of [['pos',3,0],['nor',3,12],['kind',1,24]]){
   const j=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,num,gl.FLOAT,false,28,off);
  }
- return {gl,u,count,ballCount:data.length/7-count};
+ return {gl,u,count,ballCount:endBall-count,endBall,endBase,endSocket,end:data.length/7};
 }
 function drawNight(){
  const {gl,u,count,ballCount}=flightGL,ratio=Math.min(1.65,devicePixelRatio||1);
  const w=Math.max(1,Math.round(flightCanvas.clientWidth*ratio)),h=Math.max(1,Math.round(flightCanvas.clientHeight*ratio));
  if(flightCanvas.width!==w||flightCanvas.height!==h){flightCanvas.width=w;flightCanvas.height=h;}
- const d=flightDist*Math.max(1,.78*h/w),a=flightYaw,b=flightPitch;
+ const d=flightDist*Math.max(1,(titanium?1.03:.78)*h/w),a=flightYaw,b=flightPitch;
  const eye=[d*Math.sin(a)*Math.cos(b),d*Math.sin(b),d*Math.cos(a)*Math.cos(b)];
  const ball=[twin.x,1.2*twin.field(twin.x,twin.y).h+.414,twin.y];
  const focus=follow?[twin.x,ball[1]-.34,twin.y]:[0,.52,0];
  const vp=camera(eye,w/h);
- for(let j=0;j<16;j+=4){vp[j]+=(w>h?.115:0)*vp[j+3];vp[j+1]+=(w>h?.005:-.2)*vp[j+3];}
+ for(let j=0;j<16;j+=4){vp[j]+=(titanium?0:w>h?.115:0)*vp[j+3];vp[j+1]+=(titanium?.21:w>h?.005:-.2)*vp[j+3];}
+ gl.uniform1f(u.ti,titanium?1:0);
+ if(titanium)gl.clearColor(.925,.922,.904,1);else gl.clearColor(.006,.023,.039,1);
  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniformMatrix4fv(u.vp,false,vp);gl.uniform3fv(u.focus,focus);gl.uniform3fv(u.eye,eye.map((x,i)=>x+focus[i]));gl.uniform3fv(u.ball,ball);
+ if(titanium){
+  const {endBall,endBase,endSocket,end}=flightGL;
+  gl.uniform3f(u.offset,0,0,0);gl.drawArrays(gl.TRIANGLES,endBall,endBase-endBall);
+  for(const c of twin.cells){
+   gl.uniform3f(u.offset,c.x,0,c.y);gl.drawArrays(gl.TRIANGLES,endBase,endSocket-endBase);
+  }
+  for(const i of [-1,1])for(const j of [-1,1]){
+   gl.uniform3f(u.offset,i*4.53,0,j*4.53);gl.drawArrays(gl.TRIANGLES,endSocket,end-endSocket);
+  }
+  drawElevation();
+ }
  for(const c of twin.cells){
   gl.uniform3f(u.offset,c.x,c.h*1.2,c.y);gl.uniform1f(u.fault,twin.diagnosed.has(c.id)?1:0);gl.drawArrays(gl.TRIANGLES,0,count);
  }
@@ -1417,7 +1487,7 @@ function drawNight(){
   const score=Math.hypot(px-.72,py-.635);
   if(!best||score<best.score)best={px,py,score,c};
  }
- const tag=$('nfPin');tag.hidden=!best||best.score>.115||w<h;
+ const tag=$('nfPin');tag.hidden=titanium||!best||best.score>.115||w<h;
  if(!tag.hidden){
   tag.style.left=best.px*100+'%';tag.style.top=best.py*100+'%';
   tag.textContent='TILE '+(best.c.id+1)+'  /  '+(best.c.h*8).toFixed(2)+' mm';
@@ -1437,9 +1507,29 @@ function drawNight(){
  $('nfPlay').textContent=playing?'Ⅱ':'▶';$('nfPlay').setAttribute('aria-label',playing?'Pause':'Resume');
  $('tourRoute').setAttribute('aria-pressed',String(autoRoute));$('nfCam').textContent=follow?'Overview':'Follow';
 }
-function setFlight(on){
+function drawElevation(){
+ const g=$('elevation').getContext('2d'),row=clamp(Math.round(twin.y)+4,0,8);
+ $('rowNumber').textContent='Row '+(row+1);
+ g.clearRect(0,0,540,148);
+ for(let i=0;i<9;i++){
+  const c=twin.cells[row*9+i],x=30+i*60,y=101-c.h*91;
+  const chrome=g.createLinearGradient(x-11,0,x+11,0);
+  ['#40474b','#fff','#929a9d','#34383d'].forEach((v,j)=>chrome.addColorStop(j/3,v));
+  g.fillStyle=chrome;g.fillRect(x-11,y,22,138-y);
+  g.fillStyle='#108e88';g.beginPath();g.roundRect(x-26,y,52,17,6);g.fill();
+ }
+ g.fillStyle='#101519';g.fillRect(0,132,540,16);
+}
+function setFlight(on,metal=false){
  if(on===flying)return;
  if(on&&!flightGL){try{flightGL=initFlight();}catch(e){alert(e.message);return;}}
+ if(on){
+  titanium=metal;follow=!metal;flightPitch=metal?.57:.32;flightDist=metal?14.6:5.9;flightYaw=metal?.58:.48;
+  const mini=mapCanvas.parentElement;
+  if(metal)$('tiPanel').append(mini);else $('night').append(mini);
+  $('night').classList.toggle('titanium',metal);
+  $('finish').textContent=metal?'Titanium · Simulation':'Night Flight · Simulation';
+ }
  flying=on;document.body.classList.toggle('flying',on);lastRender=-Infinity;
  if(on){$('nfExit').focus();drawNight();}
  else{autoRoute=false;$('launchNight').focus({preventScroll:true});metrics();}
@@ -1447,13 +1537,14 @@ function setFlight(on){
 function advanceRoute(delta){
  waypoint=(waypoint+delta+route.length)%route.length;twin.setTarget(...route[waypoint]);routeStart=twin.time;
 }
+$('launchTi').onclick=()=>setFlight(true,true);
 $('launchNight').onclick=()=>setFlight(true);
-$('nfExit').onclick=()=>{setFlight(false);if(location.hash==='#night')location.hash='';};
+$('nfExit').onclick=()=>{setFlight(false);if(['#night','#titanium'].includes(location.hash))location.hash='';};
 $('nfRestart').onclick=()=>{fresh();waypoint=0;routeStart=0;playing=true;};
 $('nfPlay').onclick=()=>playing=!playing;
 $('nfNext').onclick=()=>advanceRoute(1);$('nfPrev').onclick=()=>advanceRoute(-1);
 $('tourRoute').onclick=()=>{autoRoute=!autoRoute;if(autoRoute)advanceRoute(1);};
-$('nfCam').onclick=()=>{follow=!follow;flightDist=follow?5.9:14;flightPitch=follow?.32:.79;flightYaw=.48;};
+$('nfCam').onclick=()=>{follow=!follow;flightDist=follow?5.9:titanium?14.6:14;flightPitch=follow?.32:titanium?.57:.79;flightYaw=.48;};
 mapCanvas.onclick=e=>{
  const r=mapCanvas.getBoundingClientRect();autoRoute=false;
  twin.setTarget(Math.floor(9*(e.clientX-r.left)/r.width)-4,Math.floor(9*(e.clientY-r.top)/r.height)-4);
@@ -1463,6 +1554,7 @@ flightCanvas.onpointermove=e=>{if(flightDrag){flightYaw=flightDrag[2]+.007*(e.cl
 flightCanvas.onpointerup=flightCanvas.onpointercancel=()=>flightDrag=null;
 flightCanvas.onwheel=e=>{e.preventDefault();flightDist=clamp(flightDist*Math.exp(e.deltaY*.001),3,20);};
 document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape')$('nfExit').click();});
+if(location.hash==='#titanium'){autoRoute=true;setFlight(true,true);}
 if(location.hash==='#night'){autoRoute=true;setFlight(true);}
 
 </script></body></html>

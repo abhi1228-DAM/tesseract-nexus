@@ -2,6 +2,10 @@
 
 Launch with `python3 studio/serve.py --open` (loopback port 8880). Alternatively open Nexus-Mission.html directly. Mission control starts the Compound profile automatically. Reset restarts it. The six earlier labs remain independent comparison tools. The Surface demo button opens the earlier ripple experiment. Use Mission control for the integrated run.
 
+## Titanium
+
+Open [Titanium](http://127.0.0.1:8880/lab/mission#titanium) with Studio running, or select Titanium in Mission control. The amber ball follows a simulated route over 81 teal caps. Drag to orbit, scroll to zoom, or select Follow for a close view. Click the overhead map to steer manually and select Auto route to resume. The elevation panel shows the nine pins in the row nearest the ball. Vertical travel is exaggerated 6× in the 3D view.
+
 ## One simulated plant
 
 A 20 Hz synthetic raster camera observes one rolling object. Pixel segmentation and the adaptive Kalman filter estimate pose and covariance. The planner uses the estimate and diagnosed fault map to allocate height commands across 81 pins. Nine virtual zones accept commands at 30 Hz with 6% packet loss and one or two ticks of delay. A shared two-tick playback deadline aligns deliveries. Missing packets retain the most recent command until its age exceeds six ticks. Any expired zone or invalid pose requests neutral across all pins and invalidates queued motion. The simulation replans on recovery. Neutral can still allow drift.

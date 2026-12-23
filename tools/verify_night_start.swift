@@ -23,6 +23,7 @@ final class Test: NSObject, WKNavigationDelegate {
                 (()=>{
                   if(window.faultsAtLoad.length)throw Error(window.faultsAtLoad.join(', '));
                   if(!flying||!playing||!autoRoute||flightGL.gl.getError())throw Error('Inactive flight');
+                  if(location.hash==='#titanium' && (!titanium || !document.getElementById('tiPanel').contains(mapCanvas) || !document.getElementById('rowNumber').textContent))throw Error('Titanium layout');
                   const sample={time:twin.time,x:twin.x,y:twin.y,waypoint};
                   const last=window.lastFlight;
                   if(!sample.time || (last && sample.time<=last.time))throw Error('Clock stalled');
@@ -33,7 +34,7 @@ final class Test: NSObject, WKNavigationDelegate {
                 """){result,error in
                     guard error==nil,let value=result as? String else{print(error as Any);exit(1)}
                     print(value)
-                    if delay==18{print("PASS live Night Flight startup and motion");exit(0)}
+                    if delay==18{print("PASS live 3D startup and motion");exit(0)}
                 }
             }
         }
