@@ -28,6 +28,18 @@ final class Test: NSObject, WKNavigationDelegate {
                   const last=window.lastFlight;
                   if(!sample.time || (last && sample.time<=last.time))throw Error('Clock stalled');
                   if(last && Math.hypot(sample.x-last.x,sample.y-last.y)<.1)throw Error('No ball motion');
+                  if(titanium){
+                    if(!last){
+                      $('tiMenu').click();$('tiSplit').click();drawNight();
+                      if(!exploded||detail||!zones().every(Number.isFinite))throw Error('Exploded assembly');
+                    }else if(exploded){
+                      $('tiMenu').click();$('tiGrid').click();drawNight();
+                      if(!detail||exploded)throw Error('Full array');
+                    }else{
+                      $('tiGrid').click();drawNight();
+                      if(detail||flightGL.gl.getError())throw Error('Return to prototype');
+                    }
+                  }
                   window.lastFlight=sample;
                   return JSON.stringify(sample);
                 })()

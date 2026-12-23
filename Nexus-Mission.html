@@ -114,38 +114,51 @@ body.flying{overflow:hidden}body.flying main{display:none}body.flying #night{dis
 #nfPin:before{content:"";position:absolute;width:36px;height:1px;background:#b1e5ef;transform:rotate(45deg);transform-origin:left;left:-25px;top:-24px}
 #nfPin:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:white;left:-27px;top:-26px}
 @media(max-width:900px){#nfPin{display:none}}
-#tiPanel{display:none}
-body.flying #night.titanium{--side:clamp(290px,24vw,405px);--ice:#008981;background:#ecebe6;color:#101518}
-.titanium .nf-shade,.titanium .nf-data h2{display:none}
-.titanium #flightScene{inset:72px var(--side) 88px 0;width:calc(100% - var(--side));height:calc(100% - 160px)}
-.titanium .nf-head{inset:0 0 auto;padding:0 3%;height:72px;border-color:#bdc2bd}
-#night.titanium .nf-head span,#night.titanium label,.titanium .nf-note{color:#334241}
-.titanium .nf-head i{box-shadow:none;border-radius:2px;transform:rotate(45deg);width:16px;height:16px}
-#night.titanium button{color:#152020;background:#ffffff80;border:1px solid #c2c9c7;border-radius:7px}
-#night.titanium button:hover,#night.titanium button[aria-pressed=true],#night.titanium #nfPlay{color:white;background:#007d76;border-color:#007d76;box-shadow:none}
-.titanium .nf-data{top:90px;left:2%;display:flex;gap:2.3vw}
-.titanium .nf-data div{margin:0;padding-left:10px}.titanium .nf-data b{font-size:clamp(17px,1.7vw,27px)}
-.titanium #tiPanel{display:block;position:absolute;right:0;top:72px;width:var(--side);bottom:88px;background:#f8f8f4;border-left:1px solid #c6cbc6;padding:22px;overflow:auto}
-#tiPanel h2{font-size:28px;letter-spacing:-1px;margin-bottom:12px}
-#tiPanel .tiSpecs{display:flex;justify-content:space-between;border-block:1px solid #cbd1ce;padding:14px 0;margin-bottom:18px}
-#tiPanel b{display:block;font-size:16px;margin-top:4px}
-#tiPanel #elevation{width:100%;margin:12px 0 18px}
-.titanium .nf-mini{position:static;background:#102226;color:#ecf8f5;padding:13px;border-radius:10px}
-.titanium #overhead{width:min(21vh,95%)}#night.titanium .nf-mini button{background:#24514e;color:white}
-#night.titanium .nf-mini button[aria-pressed=true]{background:#008881}
-.titanium .nf-dock{bottom:0;left:0;right:0;height:88px;transform:none;background:#fafaf7;border-radius:0;border:0;border-top:1px solid #bec8c4;justify-content:center}
-.titanium #nfStatus{left:2%;right:auto;bottom:110px;background:#101718;color:white}
-.titanium .nf-note{bottom:110px;right:calc(var(--side) + 12px);left:auto;font-size:9px;max-width:35%;text-align:right}
-@media(max-width:800px){#night.titanium .nf-head{height:56px}.titanium #flightScene{inset:56px 0 auto;width:100%;height:calc(100% - 345px)}.titanium .nf-data{top:65px;gap:10px}.titanium .nf-data div{padding-left:4px}.titanium #tiPanel{top:auto;left:0;bottom:76px;height:209px;width:100%;padding:9px 12px;display:grid;grid-template-columns:1fr 140px;gap:9px}.titanium #tiPanel h2{font-size:18px;margin:0}.titanium #tiPanel .tiSpecs{margin:6px 0;padding:6px 0}.titanium #tiPanel b{font-size:12px}.titanium #overhead{width:104px}.titanium .nf-dock{height:76px}.titanium .nf-note{display:none}.titanium #nfStatus{bottom:292px;font-size:10px}.titanium #tiPanel #elevation{max-height:80px}}
+#tiPanel,.tiOnly{display:none}
+body.flying #night.titanium{--side:clamp(250px,22vw,336px);--ice:#61eed6;background:#10161e;color:#f6f8fb;--edge:#ffffff1c}
+#night.titanium.fold{--side:0px}
+.titanium .nf-shade,.titanium .nf-data h2,.titanium.fold #tiPanel{display:none}
+.titanium #flightScene{inset:64px 0 80px var(--side);width:calc(100% - var(--side));height:calc(100% - 144px)}
+#night.titanium .nf-head{inset:0 0 auto;padding:0 22px;height:64px;gap:14px;border-color:var(--edge);background:#10141a}
+.titanium .nf-head i{transform:rotate(45deg);box-shadow:none;border-radius:2px;width:15px;height:15px;background:none;border:3px solid var(--ice)}
+#night.titanium button{border:1px solid var(--edge);background:#ffffff09;border-radius:8px;font-size:13px;color:#ebf3fa;padding:10px 14px}
+#night.titanium button:hover,#night.titanium button:focus-visible{border-color:var(--ice)}
+#night.titanium button[aria-pressed=true]{background:#164442;color:var(--ice)}
+#night.titanium #nfPlay{background:var(--ice);color:#081e20;box-shadow:none;height:46px;width:50px}
+.titanium .tiOnly,.titanium #tiPanel{display:block}
+.titanium #tiPanel{position:absolute;inset:64px auto 0 0;width:var(--side);background:linear-gradient(145deg,#1d242d,#101419 72%);border-right:1px solid var(--edge);padding:20px;overflow:auto}
+#night.titanium label,.titanium .nf-mini,.titanium .nf-head span{font:10px ui-monospace,monospace;letter-spacing:.1em;color:#adc0d1}
+#tiLive{display:block;font-size:27px;font-weight:350;letter-spacing:-1px;margin:7px 0 16px}
+#tiLive:before{content:'';display:inline-block;width:8px;height:8px;background:var(--ice);border-radius:50%;margin:0 10px 5px 0}
+.titanium .nf-data{position:static;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:18px}
+.titanium .nf-data div{margin:0;background:#ffffff07;border:1px solid var(--edge);border-radius:8px;padding:10px 8px}
+.titanium .nf-data b{font-size:22px;font-weight:350;margin-top:5px}
+#night.titanium .nf-data label{letter-spacing:0;font-size:10px}
+.titanium #elevation{display:block;width:100%;margin:10px 0 16px}
+.titanium .nf-mini{position:static;text-align:left;border:none;border-top:1px solid var(--edge);border-radius:0;padding:16px 0 0;background:transparent}
+.titanium #overhead{width:min(100%,26vh);margin:12px auto}
+.titanium #tourRoute{width:100%}
+.titanium .nf-dock{inset:auto 0 0 var(--side);justify-content:center;background:#14191f;transform:none;height:80px;border:0;border-top:1px solid var(--edge);border-radius:0}
+.titanium .nf-note{left:var(--side);right:0;bottom:93px;color:#c6d3df;pointer-events:none;font-size:9px;letter-spacing:.09em}
+.titanium #nfStatus{left:calc(var(--side) + 24px);right:auto;bottom:117px;background:#0e151ddd;color:#defaf5;border:1px solid var(--edge);font-size:11px}
+#tiTitle,#tiCard{position:absolute;top:84px;pointer-events:none}
+#tiTitle{left:calc(var(--side) + 25px)}
+#tiName{display:block;font-size:clamp(21px,2.2vw,35px);letter-spacing:-.04em;font-weight:350;margin:4px 0}
+#tiCard{right:22px;background:linear-gradient(120deg,#193742d9,#243246aa);backdrop-filter:blur(14px);padding:14px 19px;border-radius:12px;border:1px solid var(--edge)}
+#tiPath{display:block;font-size:19px;font-weight:400;margin-top:4px}
+@media(max-width:1050px){#night.titanium button{padding:9px 8px;font-size:12px}.titanium .nf-dock{gap:4px}.titanium .nf-note{font-size:8px}}
+@media(max-width:900px){.titanium #flightScene{left:0;width:100%;height:calc(100% - 182px)}.titanium #tiPanel{z-index:4;box-shadow:12px 0 45px #0005}.titanium .nf-dock{left:0;flex-wrap:wrap;height:118px;padding:10px 6%}.titanium .nf-note,.titanium #tiCard,.titanium .nf-head span{display:none}.titanium #nfStatus{left:15px;bottom:128px}#tiTitle{left:15px}#night.titanium .nf-head{gap:10px;padding:0 12px}.titanium #nfExit{margin-left:auto}}
 </style>
 <div id="night">
 <canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
-<div class="nf-head"><i></i><strong>Tesseract Nexus</strong><span id="finish">Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
+<div class="nf-head"><button class="tiOnly" id="tiMenu" aria-label="Toggle telemetry" aria-expanded="true">☰</button><i></i><strong>Tesseract Nexus</strong><span id="finish">Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
 <div class="nf-data"><h2>Wave<br>transport</h2><div><label>Ball X · mm</label><b id="nfX"></b></div><div><label>Ball Y · mm</label><b id="nfY"></b></div><div><label>Speed · mm/s</label><b id="nfV"></b></div><div><label>Target error · mm</label><b id="nfE"></b></div></div>
 <div class="nf-mini">Overhead · 9 × 9<canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
-<div id="tiPanel"><div><h2>Motion profile</h2><div class="tiSpecs"><div><label>Grid</label><b>9 × 9</b></div><div><label>Pitch</label><b>40 mm</b></div><div><label>Stroke</label><b>8 mm</b></div></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
+<div id="tiPanel"><div><label>System telemetry</label><b id="tiLive"></b><div id="tiStats"></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
+<div class="tiOnly" id="tiTitle"><label>Titanium &nbsp; / &nbsp; Digital twin</label><b id="tiName"></b><span id="tiMode"></span></div>
+<div class="tiOnly" id="tiCard"><label>Ball route</label><b id="tiPath"></b></div>
 <div id="nfPin" hidden></div><div id="nfStatus"></div>
-<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button></div>
+<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button><button class="tiOnly" id="tiHome">Recenter</button><button class="tiOnly" id="tiGrid"></button><button class="tiOnly" id="tiSplit">Explode</button></div>
 <div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
 </div>
 <script>
@@ -1356,8 +1369,9 @@ function initFlight(){
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(pr,sh);
  }
  shader(gl.VERTEX_SHADER,`attribute vec3 pos,nor;attribute float kind;
- uniform mat4 vp;uniform vec3 offset,focus;varying vec3 p,n;varying float mat;
- void main(){p=pos+offset;n=nor;mat=kind;gl_Position=vp*vec4(p-focus,1.);}`);
+ uniform float angle;uniform mat4 vp;uniform vec3 offset,focus;varying vec3 p,n;varying float mat;
+ void main(){float a=cos(angle),b=sin(angle);mat3 rot=mat3(a,b,0.,-b,a,0.,0.,0.,1.);
+ p=rot*pos+offset;n=rot*nor;mat=kind;gl_Position=vp*vec4(p-focus,1.);}`);
  shader(gl.FRAGMENT_SHADER,`precision highp float;
  varying vec3 p,n;varying float mat; uniform vec3 eye,ball;uniform float fault,ti;
  void main(){
@@ -1380,26 +1394,35 @@ function initFlight(){
   float light=max(0.,dot(N,normalize(vec3(-.46,1.,.52))));
   float chrome=.18+.66*strip+.52*line+.19*abs(R.x)+.22*cos(R.x*10.);
   if(mat<.5||abs(mat-2.)<.1){
-   c=vec3(.025,.66,.62)*(.47+.7*light)+vec3(.028,.08,.085)*N.y+fres*.19+shine*.36;
-   c*=1.-.46*exp(-4.*distance(p.xz,ball.xz));
+   c=vec3(.08,.49,.48)*(.43+.63*light)+vec3(.028,.08,.085)*N.y+fres*.19+shine*.36;
+   c*=1.-.78*exp(-2.1*dot(p.xz-ball.xz,p.xz-ball.xz));
    if(fault>.5&&mat>1.)c=warm;
   }else if(mat<1.5)c=vec3(.93,.96,1.)*chrome;
   else if(mat<3.5||abs(mat-5.)<.1){
    c=vec3(.015,.019,.024)+vec3(.066,.071,.081)*light+fres*.093+.048*strip+.045*line;
    if(N.y>.9)c*=.58+.42*smoothstep(.18,.48,length(fract(p.xz+.5)-.5));
+  }else if(mat>11.5){
+   gl_FragColor=vec4(.56,.77,.98,.021+.055*strip+.04*line+.12*pow(1.-abs(dot(N,V)),3.));return;
+  }else if(mat>6.5){
+   c=mat<7.5?vec3(.04,.21,.59):mat<8.5?vec3(.93,.95,1.):mat<9.5?vec3(.91,.17,.04):mat<10.5?vec3(.95,.61,.1):vec3(.055);
+   c=c*(.42+.68*light)+fres*.14+shine*.4;
   }else if(mat>5.5){
    vec2 q=abs(p.xz)-4.7;
    float edge=length(max(q,vec2(0.)));
-   c=vec3(.925,.922,.904)-.32*exp(-1.45*edge)-.18*exp(-.38*edge);
+   vec2 grid=abs(fract(p.xz*.5)-.5);
+   c=(vec3(.055,.077,.103)+vec3(.16,.21,.26)*exp(-.085*length(p.xz+vec2(-3.,7.)))+.036*(1.-smoothstep(.0,.009,min(grid.x,grid.y))))*(1.-.86*exp(-.86*edge));
+  }else{
+   c=vec3(1.,.42,.055)*(.5+.69*light)+fres*.26+shine*.11;
   }
-  gl_FragColor=vec4(c,1.);return;
+  float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.54)-.5;
+  gl_FragColor=vec4(c+grain*(mat==4.?.095:.026),1.);return;
  }
  float fog=smoothstep(6.,16.,distance(eye,p));
  gl_FragColor=vec4(mix(c,vec3(.012,.041,.063),fog*.85),1.);
  }`);
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
  gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.clearColor(.006,.023,.039,1);
- const u={};for(const key of ['vp','offset','focus','eye','ball','fault','ti'])u[key]=gl.getUniformLocation(pr,key);
+ const u={};for(const key of ['vp','offset','focus','eye','ball','fault','ti','angle'])u[key]=gl.getUniformLocation(pr,key);
  const data=[];
  function face(a,b,c,d,m){
   const n=V.norm(V.cross(V.sub(b,a),V.sub(c,a)));
@@ -1442,11 +1465,117 @@ function initFlight(){
  layer(.075,.074,-.81,.075,.074,-.792,1);
  layer(.075,.074,-.792,.036,.035,-.792,1);
  layer(.036,.035,-.792,.001,.0005,-.792,3);
+ const end=data.length/7;
+ // Prototype geometry, in pitches of the underlying 9 × 9 simulation.
+ const parts={};
+ function part(name,build){
+  const start=data.length/7,m=new Mesh();
+  build(m);
+  for(let i=0;i<m.a.length;i+=10)data.push(...m.a.slice(i,i+6),m.a[i+9]);
+  parts[name]=[start,data.length/7-start];
+ }
+ const metal=1,black=3,blue=7,white=8;
+ part('frame',m=>{
+  const box=(...v)=>m.box(...v,C.black,black),rod=(a,b,r,k)=>m.rod(a,b,r,C.black,k);
+  m.box(0,-2.88,1.41,2.38,.1,1.06,C.teal,0);
+  box(0,-2.77,1.41,.68,.13,.66);
+  for(const side of [-1,1])for(let j=-8;j<=8;j++)
+   m.box(j*.131,-2.84,1.41+side*.44,.048,.26,.056,C.silver,1);
+  for(let k=0;k<3;k++){
+   const a=[-4.34,-4.18+k*.12,1.8],b=[-.94,-3.15+k*.12,1.68];
+   rod(a,b,.055,9+k);rod(b,[.92,b[1],1.68],.055,9+k);
+   rod([.92,b[1],1.68],[4.34,a[1],1.8],.055,9+k);
+  }
+  box(0,-4.82,0,10,.45,10);
+  for(const i of [-1,1]){
+   box(i*4.78,-.27,0,.3,.35,9.45);
+   for(const j of [-1,1]){
+    const x=i*4.76,z=j*4.76;
+    box(x,-2.31,z,.48,4.66,.48);
+    rod([x,.02,z],[x,.09,z],.17,metal);rod([x,.09,z],[x,.1,z],.075,black);
+    rod([x,-5,z],[x,-5.24,z],.24,black);
+    for(const y of [-.55,-4.3])rod([x,y,z+j*.23],[x,y,z+j*.31],.105,metal);
+   }
+   for(const z of [-4.55,0]){
+    rod([i*4.78,-4.6,z],[i*4.78,-.4,z+4.55],.18,black);
+    rod([i*4.78,-.4,z],[i*4.78,-4.6,z+4.55],.18,black);
+   }
+  }
+  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+   const x=i*3,z=j*3;
+   box(x,-4.48,z,1.94,.24,1.35);
+   m.box(x,-3.82,z,1.38,1.16,1,C.blue,blue);
+   m.box(x,-3.44,z,1.75,.12,1.08,C.blue,blue);
+   rod([x,-3.65,z+.46],[x,-3.65,z+.68],.3,blue);
+   for(const s of [-1,1])rod([x+s*.78,-4.38,z],[x+s*.78,-3.31,z],.068,metal);
+   for(let k=0;k<3;k++){
+    const a=[x+.65,-3.92+k*.095,z],b=[x+1.09,-4.37+k*.095,z+.2];
+    rod(a,b,.044,9+k);rod(b,[x+1.09,b[1],z-1.55],.044,9+k);
+   }
+  }
+ });
+ part('shield',m=>{
+  m.box(0,-2.38,5,9.08,4.18,.04,C.white,12);
+  for(const y of [-.29,-4.47])m.rod([-4.54,y,5],[4.54,y,5],.025,C.white,1);
+  for(const x of [-4.54,4.54])m.rod([x,-4.47,5],[x,-.29,5],.025,C.white,1);
+ });
+ part('cap',m=>{
+  layer(1.38,.19,-.36,1.47,.23,-.28,0);
+  layer(1.47,.23,-.28,1.47,.23,-.064,0);
+  layer(1.47,.23,-.064,1.42,.2,-.01,2);
+  layer(1.42,.2,-.01,1.38,.19,0,0);
+  layer(1.38,.19,0,.001,.0005,0,0);
+  m.box(0,-.36,0,2.74,.04,2.74,C.black,3);
+ });
+ part('slider',m=>{
+  m.box(0,-.54,0,1.36,.32,1.4,C.black,3);
+  m.box(0,-1.39,.52,.38,1.46,.34,C.silver,1);
+  m.rod([0,-2,.5],[0,-2,.98],.128,C.silver,1);
+ });
+ part('link',m=>m.rod([0,0,0],[1.65,0,0],.065,C.silver,1));
+ part('horn',m=>{
+  m.rod([0,0,0],[.77,0,0],.12,C.white,white);
+  for(const x of [0,.77]){
+   m.rod([x,0,-.13],[x,0,.13],x?.15:.22,C.white,white);
+   m.rod([x,0,.13],[x,0,.17],.085,C.silver,1);
+  }
+ });
+ part('orange',m=>{
+  m.sphere(0,0,0,1.03,C.gold);
+  for(let i=9;i<m.a.length;i+=10)m.a[i]=4;
+ });
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
  for(const [name,num,off] of [['pos',3,0],['nor',3,12],['kind',1,24]]){
   const j=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,num,gl.FLOAT,false,28,off);
  }
- return {gl,u,count,ballCount:endBall-count,endBall,endBase,endSocket,end:data.length/7};
+ return {gl,u,count,ballCount:endBall-count,endBall,endBase,endSocket,end,parts};
+}
+let detail=false,exploded=false;
+function zones(){
+ const h=Array(9).fill(0);
+ for(const c of twin.cells)h[Math.floor((c.y+4)/3)*3+Math.floor((c.x+4)/3)]+=c.h/9;
+ return h;
+}
+function drawPrototype(heights){
+ const {gl,u,parts}=flightGL;
+ function draw(name,x=0,y=0,z=0,angle=0){
+  gl.uniform1f(u.angle,angle);gl.uniform3f(u.offset,x,y,z);
+  gl.drawArrays(gl.TRIANGLES,...parts[name]);
+ }
+ draw('frame');
+ heights.forEach((h,i)=>{
+  const x=(i%3-1)*3,z=(Math.floor(i/3)-1)*3,lift=h*1.2;
+  draw('cap',x,lift+(exploded?1.7:0),z);
+  draw('slider',x,lift,z);
+  // Two rigid links meet at the elbow between the motor and the vertical slide.
+  const span=1.65+lift,angle=Math.asin((span*span+.77**2-1.65**2)/(2*span*.77));
+  draw('horn',x,-3.65,z+.8,angle);
+  draw('link',x,lift-2,z+.8,Math.atan2(.77*Math.sin(angle)-span,.77*Math.cos(angle)));
+ });
+ if(!exploded){
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthMask(false);draw('shield');gl.depthMask(true);gl.disable(gl.BLEND);
+ }
 }
 function drawNight(){
  const {gl,u,count,ballCount}=flightGL,ratio=Math.min(1.65,devicePixelRatio||1);
@@ -1454,29 +1583,38 @@ function drawNight(){
  if(flightCanvas.width!==w||flightCanvas.height!==h){flightCanvas.width=w;flightCanvas.height=h;}
  const d=flightDist*Math.max(1,(titanium?1.03:.78)*h/w),a=flightYaw,b=flightPitch;
  const eye=[d*Math.sin(a)*Math.cos(b),d*Math.sin(b),d*Math.cos(a)*Math.cos(b)];
- const ball=[twin.x,1.2*twin.field(twin.x,twin.y).h+.414,twin.y];
- const focus=follow?[twin.x,ball[1]-.34,twin.y]:[0,.52,0];
+ const proto=titanium&&!detail,heights=proto?zones():null;
+ const lift=proto?Math.max(...heights.map((h,i)=>{
+  const gap=Math.hypot(Math.max(0,Math.abs(twin.x-(i%3-1)*3)-1.47),Math.max(0,Math.abs(twin.y-(Math.floor(i/3)-1)*3)-1.47));
+  return gap>1.03?-1:h*1.2+Math.sqrt(1.03**2-gap*gap);
+ })):0;
+ const ball=proto?[twin.x,lift+(exploded?1.7:0),twin.y]:[twin.x,1.2*twin.field(twin.x,twin.y).h+.414,twin.y];
+ const focus=follow?[twin.x,ball[1]-.34,twin.y]:proto?[0,exploded?-.55:-1.28,0]:[0,.52,0];
  const vp=camera(eye,w/h);
- for(let j=0;j<16;j+=4){vp[j]+=(titanium?0:w>h?.115:0)*vp[j+3];vp[j+1]+=(titanium?.21:w>h?.005:-.2)*vp[j+3];}
+ for(let j=0;j<16;j+=4){vp[j]+=(titanium?0:w>h?.115:0)*vp[j+3];vp[j+1]+=(proto?.11:titanium?.14:w>h?.005:-.2)*vp[j+3];}
  gl.uniform1f(u.ti,titanium?1:0);
- if(titanium)gl.clearColor(.925,.922,.904,1);else gl.clearColor(.006,.023,.039,1);
+ if(titanium)gl.clearColor(.055,.077,.103,1);else gl.clearColor(.006,.023,.039,1);
  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniformMatrix4fv(u.vp,false,vp);gl.uniform3fv(u.focus,focus);gl.uniform3fv(u.eye,eye.map((x,i)=>x+focus[i]));gl.uniform3fv(u.ball,ball);
  if(titanium){
   const {endBall,endBase,endSocket,end}=flightGL;
-  gl.uniform3f(u.offset,0,0,0);gl.drawArrays(gl.TRIANGLES,endBall,endBase-endBall);
+  gl.uniform1f(u.angle,0);gl.uniform1f(u.fault,0);
+  gl.uniform3f(u.offset,0,proto?-3.37:0,0);gl.drawArrays(gl.TRIANGLES,proto?endBase-6:endBall,proto?6:endBase-endBall);
+  if(proto)drawPrototype(heights);
+  else {
   for(const c of twin.cells){
    gl.uniform3f(u.offset,c.x,0,c.y);gl.drawArrays(gl.TRIANGLES,endBase,endSocket-endBase);
   }
   for(const i of [-1,1])for(const j of [-1,1]){
    gl.uniform3f(u.offset,i*4.53,0,j*4.53);gl.drawArrays(gl.TRIANGLES,endSocket,end-endSocket);
   }
+  }
   drawElevation();
  }
- for(const c of twin.cells){
+ if(!proto)for(const c of twin.cells){
   gl.uniform3f(u.offset,c.x,c.h*1.2,c.y);gl.uniform1f(u.fault,twin.diagnosed.has(c.id)?1:0);gl.drawArrays(gl.TRIANGLES,0,count);
  }
- gl.uniform3fv(u.offset,ball);gl.drawArrays(gl.TRIANGLES,count,ballCount);
+ gl.uniform3fv(u.offset,ball);if(proto)gl.drawArrays(gl.TRIANGLES,...flightGL.parts.orange);else gl.drawArrays(gl.TRIANGLES,count,ballCount);
  // Pin a label to a visible actuator using the actual view-projection matrix.
  let best=null;
  for(const c of twin.cells){
@@ -1508,6 +1646,13 @@ function drawNight(){
  $('tourRoute').setAttribute('aria-pressed',String(autoRoute));$('nfCam').textContent=follow?'Overview':'Follow';
 }
 function drawElevation(){
+ $('tiSplit').textContent=exploded?'Assemble':'Explode';
+ $('tiGrid').textContent=detail?'3 × 3 prototype':'9 × 9 array';
+ $('tiSplit').setAttribute('aria-pressed',String(exploded));
+ $('tiName').textContent=detail?'Full array':exploded?'Exploded view':'Servo assembly';
+ $('tiMode').textContent=detail?'81 individual cells':'9 zone averages';
+ $('tiLive').textContent=playing?'Running':'Paused';
+ $('tiPath').textContent=autoRoute?'Auto · '+(waypoint+1)+' / 5':'Manual';
  const g=$('elevation').getContext('2d'),row=clamp(Math.round(twin.y)+4,0,8);
  $('rowNumber').textContent='Row '+(row+1);
  g.clearRect(0,0,540,148);
@@ -1524,9 +1669,10 @@ function setFlight(on,metal=false){
  if(on===flying)return;
  if(on&&!flightGL){try{flightGL=initFlight();}catch(e){alert(e.message);return;}}
  if(on){
-  titanium=metal;follow=!metal;flightPitch=metal?.57:.32;flightDist=metal?14.6:5.9;flightYaw=metal?.58:.48;
+  titanium=metal;follow=!metal;flightPitch=.32;flightDist=5.9;flightYaw=.48;if(metal)tiHome();
   const mini=mapCanvas.parentElement;
-  if(metal)$('tiPanel').append(mini);else $('night').append(mini);
+  if(metal){$('tiPanel').append(mini);$('tiStats').append(document.querySelector('.nf-data'));autoRoute=true;}
+  else {$('night').append(mini,document.querySelector('.nf-data'));}
   $('night').classList.toggle('titanium',metal);
   $('finish').textContent=metal?'Titanium · Simulation':'Night Flight · Simulation';
  }
@@ -1544,7 +1690,7 @@ $('nfRestart').onclick=()=>{fresh();waypoint=0;routeStart=0;playing=true;};
 $('nfPlay').onclick=()=>playing=!playing;
 $('nfNext').onclick=()=>advanceRoute(1);$('nfPrev').onclick=()=>advanceRoute(-1);
 $('tourRoute').onclick=()=>{autoRoute=!autoRoute;if(autoRoute)advanceRoute(1);};
-$('nfCam').onclick=()=>{follow=!follow;flightDist=follow?5.9:titanium?14.6:14;flightPitch=follow?.32:titanium?.57:.79;flightYaw=.48;};
+$('nfCam').onclick=()=>{if(titanium&&follow)return tiHome();follow=!follow;flightDist=follow?5.9:titanium?14.6:14;flightPitch=follow?.32:titanium?.57:.79;flightYaw=.48;};
 mapCanvas.onclick=e=>{
  const r=mapCanvas.getBoundingClientRect();autoRoute=false;
  twin.setTarget(Math.floor(9*(e.clientX-r.left)/r.width)-4,Math.floor(9*(e.clientY-r.top)/r.height)-4);
@@ -1554,6 +1700,18 @@ flightCanvas.onpointermove=e=>{if(flightDrag){flightYaw=flightDrag[2]+.007*(e.cl
 flightCanvas.onpointerup=flightCanvas.onpointercancel=()=>flightDrag=null;
 flightCanvas.onwheel=e=>{e.preventDefault();flightDist=clamp(flightDist*Math.exp(e.deltaY*.001),3,20);};
 document.addEventListener('keydown',e=>{if(flying&&e.key==='Escape')$('nfExit').click();});
+function tiHome(){
+ follow=false;flightYaw=detail?.55:-.49;flightPitch=detail?.59:exploded?.26:.41;
+ flightDist=detail?14.6:exploded?18.8:16.8;
+}
+$('tiGrid').onclick=()=>{detail=!detail;exploded=false;tiHome();};
+$('tiSplit').onclick=()=>{detail=false;exploded=!exploded;tiHome();};
+$('tiHome').onclick=tiHome;
+$('tiMenu').onclick=()=>{
+ const closed=$('night').classList.toggle('fold');
+ $('tiMenu').setAttribute('aria-expanded',String(!closed));
+};
+if(innerWidth<=900)$('tiMenu').click();
 if(location.hash==='#titanium'){autoRoute=true;setFlight(true,true);}
 if(location.hash==='#night'){autoRoute=true;setFlight(true);}
 

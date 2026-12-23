@@ -28,37 +28,50 @@ body.flying{overflow:hidden}body.flying main{display:none}body.flying #night{dis
 #nfPin:before{content:"";position:absolute;width:36px;height:1px;background:#b1e5ef;transform:rotate(45deg);transform-origin:left;left:-25px;top:-24px}
 #nfPin:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:white;left:-27px;top:-26px}
 @media(max-width:900px){#nfPin{display:none}}
-#tiPanel{display:none}
-body.flying #night.titanium{--side:clamp(290px,24vw,405px);--ice:#008981;background:#ecebe6;color:#101518}
-.titanium .nf-shade,.titanium .nf-data h2{display:none}
-.titanium #flightScene{inset:72px var(--side) 88px 0;width:calc(100% - var(--side));height:calc(100% - 160px)}
-.titanium .nf-head{inset:0 0 auto;padding:0 3%;height:72px;border-color:#bdc2bd}
-#night.titanium .nf-head span,#night.titanium label,.titanium .nf-note{color:#334241}
-.titanium .nf-head i{box-shadow:none;border-radius:2px;transform:rotate(45deg);width:16px;height:16px}
-#night.titanium button{color:#152020;background:#ffffff80;border:1px solid #c2c9c7;border-radius:7px}
-#night.titanium button:hover,#night.titanium button[aria-pressed=true],#night.titanium #nfPlay{color:white;background:#007d76;border-color:#007d76;box-shadow:none}
-.titanium .nf-data{top:90px;left:2%;display:flex;gap:2.3vw}
-.titanium .nf-data div{margin:0;padding-left:10px}.titanium .nf-data b{font-size:clamp(17px,1.7vw,27px)}
-.titanium #tiPanel{display:block;position:absolute;right:0;top:72px;width:var(--side);bottom:88px;background:#f8f8f4;border-left:1px solid #c6cbc6;padding:22px;overflow:auto}
-#tiPanel h2{font-size:28px;letter-spacing:-1px;margin-bottom:12px}
-#tiPanel .tiSpecs{display:flex;justify-content:space-between;border-block:1px solid #cbd1ce;padding:14px 0;margin-bottom:18px}
-#tiPanel b{display:block;font-size:16px;margin-top:4px}
-#tiPanel #elevation{width:100%;margin:12px 0 18px}
-.titanium .nf-mini{position:static;background:#102226;color:#ecf8f5;padding:13px;border-radius:10px}
-.titanium #overhead{width:min(21vh,95%)}#night.titanium .nf-mini button{background:#24514e;color:white}
-#night.titanium .nf-mini button[aria-pressed=true]{background:#008881}
-.titanium .nf-dock{bottom:0;left:0;right:0;height:88px;transform:none;background:#fafaf7;border-radius:0;border:0;border-top:1px solid #bec8c4;justify-content:center}
-.titanium #nfStatus{left:2%;right:auto;bottom:110px;background:#101718;color:white}
-.titanium .nf-note{bottom:110px;right:calc(var(--side) + 12px);left:auto;font-size:9px;max-width:35%;text-align:right}
-@media(max-width:800px){#night.titanium .nf-head{height:56px}.titanium #flightScene{inset:56px 0 auto;width:100%;height:calc(100% - 345px)}.titanium .nf-data{top:65px;gap:10px}.titanium .nf-data div{padding-left:4px}.titanium #tiPanel{top:auto;left:0;bottom:76px;height:209px;width:100%;padding:9px 12px;display:grid;grid-template-columns:1fr 140px;gap:9px}.titanium #tiPanel h2{font-size:18px;margin:0}.titanium #tiPanel .tiSpecs{margin:6px 0;padding:6px 0}.titanium #tiPanel b{font-size:12px}.titanium #overhead{width:104px}.titanium .nf-dock{height:76px}.titanium .nf-note{display:none}.titanium #nfStatus{bottom:292px;font-size:10px}.titanium #tiPanel #elevation{max-height:80px}}
+#tiPanel,.tiOnly{display:none}
+body.flying #night.titanium{--side:clamp(250px,22vw,336px);--ice:#61eed6;background:#10161e;color:#f6f8fb;--edge:#ffffff1c}
+#night.titanium.fold{--side:0px}
+.titanium .nf-shade,.titanium .nf-data h2,.titanium.fold #tiPanel{display:none}
+.titanium #flightScene{inset:64px 0 80px var(--side);width:calc(100% - var(--side));height:calc(100% - 144px)}
+#night.titanium .nf-head{inset:0 0 auto;padding:0 22px;height:64px;gap:14px;border-color:var(--edge);background:#10141a}
+.titanium .nf-head i{transform:rotate(45deg);box-shadow:none;border-radius:2px;width:15px;height:15px;background:none;border:3px solid var(--ice)}
+#night.titanium button{border:1px solid var(--edge);background:#ffffff09;border-radius:8px;font-size:13px;color:#ebf3fa;padding:10px 14px}
+#night.titanium button:hover,#night.titanium button:focus-visible{border-color:var(--ice)}
+#night.titanium button[aria-pressed=true]{background:#164442;color:var(--ice)}
+#night.titanium #nfPlay{background:var(--ice);color:#081e20;box-shadow:none;height:46px;width:50px}
+.titanium .tiOnly,.titanium #tiPanel{display:block}
+.titanium #tiPanel{position:absolute;inset:64px auto 0 0;width:var(--side);background:linear-gradient(145deg,#1d242d,#101419 72%);border-right:1px solid var(--edge);padding:20px;overflow:auto}
+#night.titanium label,.titanium .nf-mini,.titanium .nf-head span{font:10px ui-monospace,monospace;letter-spacing:.1em;color:#adc0d1}
+#tiLive{display:block;font-size:27px;font-weight:350;letter-spacing:-1px;margin:7px 0 16px}
+#tiLive:before{content:'';display:inline-block;width:8px;height:8px;background:var(--ice);border-radius:50%;margin:0 10px 5px 0}
+.titanium .nf-data{position:static;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:18px}
+.titanium .nf-data div{margin:0;background:#ffffff07;border:1px solid var(--edge);border-radius:8px;padding:10px 8px}
+.titanium .nf-data b{font-size:22px;font-weight:350;margin-top:5px}
+#night.titanium .nf-data label{letter-spacing:0;font-size:10px}
+.titanium #elevation{display:block;width:100%;margin:10px 0 16px}
+.titanium .nf-mini{position:static;text-align:left;border:none;border-top:1px solid var(--edge);border-radius:0;padding:16px 0 0;background:transparent}
+.titanium #overhead{width:min(100%,26vh);margin:12px auto}
+.titanium #tourRoute{width:100%}
+.titanium .nf-dock{inset:auto 0 0 var(--side);justify-content:center;background:#14191f;transform:none;height:80px;border:0;border-top:1px solid var(--edge);border-radius:0}
+.titanium .nf-note{left:var(--side);right:0;bottom:93px;color:#c6d3df;pointer-events:none;font-size:9px;letter-spacing:.09em}
+.titanium #nfStatus{left:calc(var(--side) + 24px);right:auto;bottom:117px;background:#0e151ddd;color:#defaf5;border:1px solid var(--edge);font-size:11px}
+#tiTitle,#tiCard{position:absolute;top:84px;pointer-events:none}
+#tiTitle{left:calc(var(--side) + 25px)}
+#tiName{display:block;font-size:clamp(21px,2.2vw,35px);letter-spacing:-.04em;font-weight:350;margin:4px 0}
+#tiCard{right:22px;background:linear-gradient(120deg,#193742d9,#243246aa);backdrop-filter:blur(14px);padding:14px 19px;border-radius:12px;border:1px solid var(--edge)}
+#tiPath{display:block;font-size:19px;font-weight:400;margin-top:4px}
+@media(max-width:1050px){#night.titanium button{padding:9px 8px;font-size:12px}.titanium .nf-dock{gap:4px}.titanium .nf-note{font-size:8px}}
+@media(max-width:900px){.titanium #flightScene{left:0;width:100%;height:calc(100% - 182px)}.titanium #tiPanel{z-index:4;box-shadow:12px 0 45px #0005}.titanium .nf-dock{left:0;flex-wrap:wrap;height:118px;padding:10px 6%}.titanium .nf-note,.titanium #tiCard,.titanium .nf-head span{display:none}.titanium #nfStatus{left:15px;bottom:128px}#tiTitle{left:15px}#night.titanium .nf-head{gap:10px;padding:0 12px}.titanium #nfExit{margin-left:auto}}
 </style>
 <div id="night">
 <canvas id="flightScene" aria-label="3D simulation. Drag to orbit and scroll to zoom."></canvas><div class="nf-shade"></div>
-<div class="nf-head"><i></i><strong>Tesseract Nexus</strong><span id="finish">Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
+<div class="nf-head"><button class="tiOnly" id="tiMenu" aria-label="Toggle telemetry" aria-expanded="true">☰</button><i></i><strong>Tesseract Nexus</strong><span id="finish">Night Flight · Simulation</span><button id="nfExit">Exit</button></div>
 <div class="nf-data"><h2>Wave<br>transport</h2><div><label>Ball X · mm</label><b id="nfX"></b></div><div><label>Ball Y · mm</label><b id="nfY"></b></div><div><label>Speed · mm/s</label><b id="nfV"></b></div><div><label>Target error · mm</label><b id="nfE"></b></div></div>
 <div class="nf-mini">Overhead · 9 × 9<canvas id="overhead" width="360" height="360" aria-label="Click to set destination"></canvas><button id="tourRoute">Auto route</button></div>
-<div id="tiPanel"><div><h2>Motion profile</h2><div class="tiSpecs"><div><label>Grid</label><b>9 × 9</b></div><div><label>Pitch</label><b>40 mm</b></div><div><label>Stroke</label><b>8 mm</b></div></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
+<div id="tiPanel"><div><label>System telemetry</label><b id="tiLive"></b><div id="tiStats"></div><label>Pin elevation · <span id="rowNumber"></span></label><canvas id="elevation" width="540" height="148"></canvas></div></div>
+<div class="tiOnly" id="tiTitle"><label>Titanium &nbsp; / &nbsp; Digital twin</label><b id="tiName"></b><span id="tiMode"></span></div>
+<div class="tiOnly" id="tiCard"><label>Ball route</label><b id="tiPath"></b></div>
 <div id="nfPin" hidden></div><div id="nfStatus"></div>
-<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button></div>
+<div class="nf-dock"><button id="nfRestart">Restart</button><button id="nfPrev">◀ Prev</button><button id="nfPlay" aria-label="Pause">Ⅱ</button><button id="nfNext">Next ▶</button><button id="nfCam">Follow</button><button class="tiOnly" id="tiHome">Recenter</button><button class="tiOnly" id="tiGrid"></button><button class="tiOnly" id="tiSplit">Explode</button></div>
 <div class="nf-note">Drag to orbit · Click map to steer · Simulated position · Vertical travel amplified 6×</div>
 </div>
