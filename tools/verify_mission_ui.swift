@@ -28,6 +28,13 @@ final class Test: NSObject, WKNavigationDelegate {
               check(renderer.hits.length===81,'81 tiles');
               check(document.querySelectorAll('#healthGrid span').length===81,'health grid');
               check(document.querySelectorAll('#healthGrid .flagged').length===1,'flag');
+              document.querySelector('[data-tab="diagnostics"]').click();
+              check(!document.querySelector('[data-pane="diagnostics"]').hidden,'diagnostic tab');
+              document.querySelectorAll('#healthGrid span')[0].click();
+              check(el('selectedCell').textContent.includes('Tile 1 ·'),'select tile');
+              document.querySelector('[data-tab="telemetry"]').click();
+              check(!document.querySelector('[data-pane="telemetry"]').hidden,'telemetry tab');
+              document.querySelector('[data-tab="control"]').click();
               check(twin.zones[2].held&&document.querySelectorAll('#healthGrid .held').length===9,'zone hold');
               check(twin.pose(),'pose');
               check(el('bench').children.length===6&&el('comparison').children.length===2,'benchmark');
@@ -35,7 +42,7 @@ final class Test: NSObject, WKNavigationDelegate {
               check(el('milestones').children[2].classList.contains('done'),'timeline');
               el('speed-select').value='2';el('speed-select').dispatchEvent(new Event('change'));check(playback===2,'playback');
               document.querySelector('[data-view="exploded"]').click();check(view==='exploded','view');
-              el('homeView').click();check(renderer.zoom===1,'reset view');
+              el('homeView').click();check(renderer.zoom===.80,'reset view');
               el('present').click();check(document.body.classList.contains('present'),'present');
               el('present').click();check(!document.body.classList.contains('present'),'exit present');
               check(document.documentElement.scrollWidth<=innerWidth,'overflow');

@@ -1,3 +1,8 @@
 html,body{background:#090f19!important;color:#edf4ff}body main{max-width:1550px!important;padding:16px 22px 28px!important;margin:auto}main>header,main>.heading h1,main>.heading p,main>.intro h1,main>h1{display:none!important}main>.heading{margin:0 0 12px!important;justify-content:flex-end!important}main>.heading>div:first-child:empty{display:none}.heading #clock{margin-right:auto}body.studio-demo #demo{display:none}body.studio-demo .heading{justify-content:flex-end}body.studio-demo aside select,body.studio-demo aside input{opacity:.6}button,select{font-size:13px!important}#scene{max-height:66vh}.stats div{padding:10px 15px}.stats b{font-size:24px}.viewport{min-height:440px}body.studio-present .view #scene{height:calc(100dvh - 245px)}body.studio-present .layout:has(.view){display:block}body.studio-present .layout:has(.view) aside,body.studio-present .lower,body.studio-present .report,body.studio-present .stats{display:none}
 @media(max-width:650px){body main{padding:10px!important}.stats b{font-size:19px}.viewport{min-height:340px}}
 #demo{display:none}main>.heading{width:100%}main>.heading #run{min-width:88px}
+
+/* Apply the new mission skin while leaving other labs independent. */
+html:has(#healthGrid),body:has(#healthGrid){background:#101112!important;color:#edf0ee}
+body:has(#healthGrid) main{padding:10px 14px 22px!important}
+body:has(#healthGrid) .heading{margin-bottom:7px!important}

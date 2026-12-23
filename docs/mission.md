@@ -21,3 +21,7 @@ Success requires the final half-second continuously within 8.8 mm of target at l
 ## Mission Control 1.1
 
 The refreshed dashboard preserves the original simulation and benchmark data. It shows live target error, ball speed and the current settling condition, network status, the feedback pipeline, a tile-level diagnostic map and a scripted-event timeline. The map distinguishes diagnosed faults, injected jams and held zones; injected faults and ball truth remain display-only. Playback speed changes wall-clock pacing, not the fixed simulation step. Present mode hides experiment controls and plots; press Escape to leave it. Reset view restores the default orbit and zoom. The reserved benchmark comparison is read from the recorded summary. To exercise the standalone dashboard on macOS run `swift tools/verify_mission_ui.swift Nexus-Mission.html`.
+
+## Mission Control 1.2
+
+The workstation skin uses graphite panels, green status cues, a larger neutral-metal 3D model and a tabbed inspector. Diagnostics lets the operator select a tile to inspect its simulated stroke, diagnosis, injected fault and zone status. Telemetry preserves the original filter metrics. The new material finish and enclosure accents are illustrative render geometry and have no influence on the simulation or physical validation. The shared renderer retains its default appearance for other labs.

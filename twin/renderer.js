@@ -47,38 +47,44 @@ class Mesh {
  }
 }
 class Renderer {
- constructor(canvas){
-  this.canvas=canvas;let gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false});
+ constructor(canvas,appearance='default'){
+  this.workstation=appearance==='workstation';this.canvas=canvas;let gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false});
   if(!gl)throw Error('WebGL is unavailable');
   function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
   const vs=`attribute vec3 pos,nor,col; attribute float metal;uniform mat4 vp;
  varying vec3 p,n,c;varying float m;void main(){p=pos;n=nor;c=col;m=metal;gl_Position=vp*vec4(pos,1.);}`;
   const fs=`precision mediump float;
- varying vec3 p,n,c;varying float m;uniform vec3 eye;
+ varying vec3 p,n,c;varying float m;uniform vec3 eye;uniform float studio;
  void main(){vec3 N=normalize(n);vec3 L=normalize(vec3(-.55,1.,.38));vec3 B=normalize(vec3(.8,.45,-.8));vec3 H=normalize(L+normalize(eye-p));
  float d=max(dot(N,L),0.);float b=max(dot(N,B),0.);
  float s=pow(max(dot(N,H),0.),mix(28.,84.,min(m,1.)));
  vec3 base=c;if(m>1.5){vec2 g=abs(fract(p.xz+.5)-.5);float line=step(.47,max(g.x,g.y));base=mix(base,vec3(.22,.30,.34),line*.4);}
  vec3 color=base*(.45+.62*d+.18*b)+vec3(1.,.96,.87)*s*(.18+.6*min(m,1.));
- float fog=smoothstep(14.,60.,length(eye-p));gl_FragColor=vec4(mix(color,vec3(.065,.095,.125),fog*.65),1.);}`;
+ if(studio>.5&&m>1.5){float vignette=smoothstep(4.,23.,length(p.xz));float shadow=(1.-smoothstep(4.5,7.2,max(abs(p.x),abs(p.z))))*.44;color=mix(vec3(.16,.175,.174)*(1.-shadow),vec3(.068,.075,.075),vignette);}
+ float fog=smoothstep(14.,60.,length(eye-p));vec3 fogColor=studio>.5?vec3(.085,.093,.092):vec3(.065,.095,.125);gl_FragColor=vec4(mix(color,fogColor,fog*.65),1.);}`;
   let pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));this.pr=pr;
-  gl.useProgram(pr);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
+  gl.useProgram(pr);gl.uniform1f(gl.getUniformLocation(pr,'studio'),this.workstation?1:0);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
   for(let [name,n,off] of [['pos',3,0],['nor',3,12],['col',3,24],['metal',1,36]]){
    let i=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,off);}
   this.vpLoc=gl.getUniformLocation(pr,'vp');this.eyeLoc=gl.getUniformLocation(pr,'eye');
   this.yaw=.70;this.pitch=.68;this.zoom=1;this.hits=[];
-  gl.enable(gl.DEPTH_TEST);gl.clearColor(.055,.083,.112,1);
+  gl.enable(gl.DEPTH_TEST);this.workstation?gl.clearColor(.065,.071,.071,1):gl.clearColor(.055,.083,.112,1);
  }
  draw(t,shape,view='assembled',grid=true){
   const gl=this.gl,canvas=this.canvas,ratio=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   const side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
   const eye=[Math.sin(this.yaw)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.yaw)*Math.cos(this.pitch)*dist];
-  this.vp=camera(eye,w/h);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
-  const m=new Mesh(),Y=mm=>mm/40-.92;
+  this.vp=camera(eye,w/h);if(this.workstation){const shift=view==='exploded'?.015:.12;for(let j=0;j<16;j+=4)this.vp[j+1]+=shift*this.vp[j+3];}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
+  const m=new Mesh(),Y=mm=>mm/40-.92,industrial=this.workstation;
   m.box(0,Y(-3),0,120,.02,120,C.floor,grid?2:0);
-  m.box(0,Y(1.5),0,side,3/40,side,C.dark,.5);
+  m.box(0,Y(1.5),0,side,3/40,side,industrial?[.15,.17,.18]:C.dark,.5);
+  if(industrial){
+   // Representative base enclosure and hardware finish; visual only.
+   m.box(0,Y(-.8),0,side+.13,.13,side+.13,[.21,.23,.24],.75);
+   for(let i of [-1,1]){m.box(i*(side/2-.02),Y(3.5),0,.035,.055,side-.24,[.45,.56,.24],.2);m.box(0,Y(3.5),i*(side/2-.02),side-.24,.055,.035,[.45,.56,.24],.2);}
+  }
   // Rail frame and supporting posts.
   for(let i of [-1,1]){m.box(i*(side/2-.07),Y(25),0,.14,1.1,side,C.dark,.4);
    for(let j of [-1,1]){m.rod([i*(side/2-.12),Y(3),j*(side/2-.12)],[i*(side/2-.12),Y(50),j*(side/2-.12)],.075,C.silver,.72);
@@ -90,9 +96,10 @@ class Renderer {
   this.hits=[];
   for(const c of t.cells){
    let x=c.x,z=c.y,a=linkage(c.h),lift=view==='exploded'?.85:0,top=Y(a.pivotZ+32)+lift;
-   let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):C.teal.map(v=>v*(.78+.3*c.h));
+   let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):industrial?[.48,.53,.54].map(v=>v*(.88+.23*c.h)):C.teal.map(v=>v*(.78+.3*c.h));
+   if(industrial&&view==='signals'&&!c.bad)cap=[.40,.62,.22].map(v=>v*(.55+.85*c.flash));
    // Generic servo block, shaft, crank and exact 20 mm linkage.
-   m.box(x-.1375,Y(16),z+.25,.575,.65,.30,C.blue,.32);
+   m.box(x-.1375,Y(16),z+.25,.575,.65,.30,industrial?[.12,.14,.15]:C.blue,.32);
    m.box(x-.138,Y(6),z+.25,.67,.09,.36,C.black,.22);
    m.rod([x-.2,Y(21),z+.1],[x-.2,Y(21),z-.12],.075,C.silver,.7);
    m.rod([x-.2,Y(21),z-.02],[x+a.x/40,Y(a.tipZ),z-.02],.044,C.ivory,.1);
@@ -100,15 +107,15 @@ class Renderer {
    m.rod([x,Y(a.pivotZ),z-.13],[x,Y(a.pivotZ),z+.04],.035,C.gold,.6);
    m.box(x,Y(a.pivotZ+12.5),z,.175,31/40,.175,C.silver,.72);
    if(view==='exploded')m.rod([x,Y(a.pivotZ+27),z],[x,top-.10,z],.009,C.wire,0);
-   m.box(x,top-.055,z,.90,.11,.90,cap,.38);
-   m.box(x,top-.013,z,.86,.026,.86,cap.map(v=>v*1.08),.33);
+   m.box(x,industrial?top-.082:top-.055,z,.90,.11,.90,industrial?cap.map(v=>v*.70):cap,.38);
+   m.box(x,top-.013,z,.86,.026,.86,cap.map(v=>v*1.08),industrial?.66:.33);
    if(c.flash>.22&&view==='signals')m.box(x,top+.006,z,.10,.012,.10,C.cyan,.1);
    if(c.bad)m.box(x,top+.008,z,.15,.016,.09,C.gold,.1);
    this.hits.push({id:c.id,point:[x,top+.02,z]});
   }
   if(shape==='transport'&&view!=='exploded'){
    const base=(x,z)=>Y(LOW+STROKE_MM*t.field(x,z).h+32);
-   m.ring(t.tx,base(t.tx,t.ty)+.08,t.ty,.36,C.white,.035);
+   m.ring(t.tx,base(t.tx,t.ty)+.08,t.ty,.36,industrial?[.68,.95,.35]:C.white,.035);
    let route=[[t.x,t.y],...t.goals];
    if(view==='signals'||t.mode==='adaptive')for(let i=1;i<route.length;i++){
     const [x,z]=route[i-1],[a,b]=route[i];let n=Math.ceil(hypot(a-x,b-z)*3);

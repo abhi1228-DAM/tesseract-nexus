@@ -7,9 +7,25 @@
 @media(max-width:1110px){.layout{grid-template-columns:minmax(0,1fr) 276px}.subgrid{grid-template-columns:1fr}.metric b{font-size:23px}.camera-body{grid-template-columns:88px 1fr}}
 @media(max-width:800px){main{padding:12px}.layout{grid-template-columns:1fr}.right{display:block}.subgrid{grid-template-columns:1fr 1fr}.viewport{height:420px}.metrics{gap:8px}.metric{padding:10px}.metric label{font-size:10px}}
 @media(max-width:550px){.metrics,.subgrid,.bench-cards{grid-template-columns:1fr 1fr}.subgrid{grid-template-columns:1fr}.viewport{height:360px}.bottom small:first-child{max-width:72%}.milestones{grid-template-columns:1fr 1fr}.heading{margin:12px 0}.brand{font-size:16px}.metric b{font-size:21px}.scene-toolbar{gap:8px}}
+
+/* Workstation skin. Graphite enclosure, neutral materials, restrained positive-state green. */
+:root{--page:#101112;--panel:#191b1d;--raised:#222526;--line:#383c3c;--ink:#f0f2f0;--mute:#a9b0ad;--aqua:#b2e66a;--blue:#a3b0b4;--amber:#ffbd75;--red:#f6786e}
+body{background:var(--page);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+main{padding:14px 22px 24px;max-width:1800px}
+header{padding:2px 0 12px}.brand-mark{background:#9bc76a;border-color:#b2e66a;box-shadow:inset 0 0 0 4px #101112}.brand em{color:var(--ink)}
+.pill{background:#252b21;border-color:#414d37;color:var(--aqua);border-radius:4px}.heading{margin:14px 0}.heading h1{font-size:29px;letter-spacing:-.035em}.heading p{font-size:12px}.heading .eyebrow:empty{display:none}
+button,select{background:#272b2c;border-color:#484e4e;border-radius:4px}button:hover,select:hover{background:#333a34;border-color:var(--aqua)}button.primary{background:#b2e66a;color:#16200d;border-color:#b2e66a}button.on{background:#313a26;border-color:#779a4b;color:#d8ffad}
+.metrics{gap:0;border:1px solid var(--line);background:#1b1d1e;border-radius:5px;margin-bottom:12px}.metrics .metric{border:0;border-right:1px solid var(--line);background:transparent;border-radius:0;padding:9px 14px}.metrics .metric:last-child{border-right:0}.metrics .metric b{font-size:23px;margin:3px 0}.metrics .metric>small{font-size:10px}
+.layout{gap:12px;grid-template-columns:minmax(0,1fr) 294px}.panel,.right,.result,.scene-card{border-radius:5px;background:var(--panel);border-color:var(--line)}.scene-card{background:#191b1d}.scene-head{padding:9px 12px}.scene-head h2{font-size:14px}.scene-head small{font-size:10px}.viewport{height:clamp(420px,61vh,740px);background:#161819}.overlay small,.bottom small{border-color:#4b5251;background:#191c1ae0;border-radius:4px;color:#d9dfdc}.overlay #status{color:#b2e66a}.overlay #status.statehold{color:var(--amber);border-color:#86603d}.scene-toolbar,.timeline{padding:8px 12px}.scene-meta small{font-size:10px}.time-track{height:3px;background:#484d4b}.time-track div{background:var(--aqua)}.milestones div{border-color:#606663}.milestones div.done{border-color:var(--aqua)}.timeline .foot{margin-top:5px}
+.right{padding:0}.inspector-title{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}.inspector-title h2{margin:0;font-size:17px}.inspector-title small{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.1em}.inspector-tabs{display:flex;border-bottom:1px solid var(--line);background:#202324}.inspector-tabs button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:11px 3px;font-size:11px;color:var(--mute)}.inspector-tabs button[aria-pressed="true"]{color:var(--aqua);border-bottom-color:var(--aqua);background:#292e26}.right [data-pane]{padding:13px 14px;min-height:370px}.right [data-pane][hidden]{display:none}.right h2{font-size:14px;margin-bottom:8px}.right .group{margin:9px 0}.right hr{margin:12px 0}.right .brief{font-size:11px}.inspector-footer{padding:0 14px 12px}.steps{gap:5px}.steps div{padding:7px;background:#222626;border-color:#3b4140;border-radius:4px}.steps b{font-size:12px}.steps .warning b{color:var(--amber)}#links button{border-color:#475544;background:#29382b;color:#c9e7b1;border-radius:3px}#links .lost{background:#423129;border-color:#885b3e;color:#ffbd75}
+.health-grid{gap:4px}.health-grid span{aspect-ratio:1;background:#29312f;border-color:#46514a;color:#cdd6d0;cursor:pointer}.health-grid .flagged{background:#87413e;border-color:#dc7770}.health-grid .held{background:#4b3729}.health-grid span.selected{outline:2px solid #b2e66a;outline-offset:1px}.inspector-summary{margin-top:15px;border-left:2px solid var(--aqua);padding:8px 10px;background:#222724}.inspector-summary strong{display:block;font-size:17px}.inspector-summary p{font-size:11px;margin-top:5px}.stat .metric{background:#232627;border-color:#393e3d;border-radius:4px}.subgrid{grid-template-columns:1fr 1fr 1fr;margin-top:12px;gap:10px}.subgrid .panel{padding:12px}.subgrid .panel h2{font-size:13px;margin-bottom:8px}.camera-body{grid-template-columns:72px 1fr;gap:8px}.camera-stats{grid-template-columns:1fr;gap:4px}.camera-stats b{font-size:12px}.camera-stats small{font-size:10px}.plot{height:102px}#log{height:120px;font-size:10px}.bench-card{background:#232627;border-color:var(--line);border-radius:4px}.bar{background:#3f4641}.bar i{background:var(--aqua)}
+body.present .viewport,body.studio-present .viewport{height:calc(100dvh - 200px);min-height:320px}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 260px}.subgrid{grid-template-columns:1fr 1fr}.subgrid .panel:last-of-type{grid-column:1/-1}.metrics .metric b{font-size:20px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.right [data-pane]{min-height:0}.viewport{height:440px}main{padding:12px}}
+@media(max-width:550px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metrics .metric:nth-child(2){border-right:0}.subgrid{grid-template-columns:1fr}.viewport{height:360px}}
 </style></head><body><main>
-<header><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tesseract <em>Nexus</em></div><span class="pill">SIMULATION ONLY · V1.1</span></header>
-<div class="heading flex"><div><span class="eyebrow">Physical AI laboratory</span><h1>Mission control</h1><p>Programmable surface · closed-loop object transport</p></div><div class="toolbar"><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tesseract <em>Nexus</em></div><span class="pill">SIMULATION ONLY · V1.2</span></header>
+<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
 <section class="metrics" aria-label="Live mission metrics">
 <div class="metric"><label>Target error · truth</label><b><span id="error">—</span> <small>mm</small></b><small>Goal radius 8.8 mm</small></div>
 <div class="metric"><label>Ball speed · truth</label><b><span id="ballSpeed">—</span> <small>mm/s</small></b><small id="settleState">Awaiting motion</small></div>
@@ -17,20 +33,23 @@
 <div class="metric"><label>Diagnosis / injected</label><b id="faults">0 / 0</b><small id="route">Awaiting vision</small></div></section>
 <div class="layout"><div>
 <section class="scene-card">
-<div class="scene-head flex"><div><h2>Digital twin</h2><small>9 × 9 array · 40 mm pitch</small></div><div class="seg" id="views"><button data-view="assembled" class="on">Assembled</button><button data-view="exploded">Exploded</button><button data-view="signals">Activity</button></div></div>
-<div class="viewport"><canvas id="scene" aria-label="Interactive simulated 3D programmable surface"></canvas><div class="overlay"><small id="status">AWAITING CAMERA</small><small>81 simulated actuators</small></div><div class="bottom"><small>Drag to orbit · Scroll to zoom · Click tile to target</small><small id="simTime">0.00 s</small></div><div id="err"><h2>3D renderer unavailable</h2><p id="errorText"></p></div></div>
+<div class="scene-head flex"><div><h2>Hardware digital twin</h2><small>9 × 9 array · 360 × 360 mm nominal footprint</small></div><div class="seg" id="views"><button data-view="assembled" class="on">Assembled</button><button data-view="exploded">Exploded</button><button data-view="signals">Activity</button></div></div>
+<div class="viewport"><canvas id="scene" aria-label="Interactive simulated 3D programmable surface"></canvas><div class="overlay"><small id="status">AWAITING CAMERA</small><small>CAD-derived geometry · simulated</small></div><div class="bottom"><small>Drag to orbit · Scroll to zoom · Click tile to target</small><small id="simTime">0.00 s</small></div><div id="err"><h2>3D renderer unavailable</h2><p id="errorText"></p></div></div>
 <div class="scene-toolbar"><div class="scene-meta"><small>120 Hz physics</small><small>30 Hz control</small><small>20 Hz camera</small></div><div class="seg"><select id="speed-select" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="homeView">Reset view</button><button id="present">Present</button></div></div>
 <div class="timeline"><div class="flex"><h3>Scripted mission timeline</h3><small id="clockLabel">0.0 / 36 s</small></div><div class="time-track"><div id="missionProgress"></div></div><div class="milestones" id="milestones"><div data-time="3"><b>03 s</b>Jam tile 41</div><div data-time="6"><b>06 s</b>Camera covered</div><div data-time="12"><b>12 s</b>Zone 3 offline</div><div data-time="16"><b>16 s</b>Fixture releases jam</div></div><p class="foot" id="timelineNote"></p></div>
 </section>
 <div class="subgrid"><section class="panel"><h2>Overhead camera</h2><div class="camera-body"><canvas id="camera" width="80" height="80" aria-label="Synthetic RGB camera frame"></canvas><div class="camera-stats"><div><small>Frame age</small><b id="age">—</b></div><div><small>Accepted / received</small><b id="frames">0 / 0</b></div><div><small>Estimated position</small><b id="estimate">—</b></div><div><small>Detection</small><b id="blob">—</b></div></div></div></section>
 <section class="panel"><h2>Position tracking</h2><canvas id="plot" class="plot" width="540" height="230" aria-label="True and estimated X position over time"></canvas><div class="legend"><span>● True X</span><span>● Estimated X</span></div></section>
-<section class="panel"><h2>Mission events</h2><div id="log"></div></section><section class="panel"><h2>Estimator telemetry</h2><div class="stat"><div class="metric"><label>Tracking error</label><b id="tracking">—</b><small>mm · truth</small></div><div class="metric"><label>Guard time</label><b id="guard">0.0</b><small>seconds</small></div><div class="metric"><label>95% model radius</label><b id="radius">—</b><small>mm · nominal</small></div><div class="metric"><label>Estimated noise σ</label><b id="noise">—</b><small>mm</small></div><div class="metric"><label>Rejected updates</label><b id="rejected">0</b></div><div class="metric"><label>Coverage</label><b id="coverage">—</b><small>accepted poses</small></div></div></section></div>
+<section class="panel"><h2>Mission events</h2><div id="log"></div></section><section class="panel" id="telemetrySource"><h2>Estimator telemetry</h2><div class="stat" id="telemetryStats"><div class="metric"><label>Tracking error</label><b id="tracking">—</b><small>mm · truth</small></div><div class="metric"><label>Guard time</label><b id="guard">0.0</b><small>seconds</small></div><div class="metric"><label>95% model radius</label><b id="radius">—</b><small>mm · nominal</small></div><div class="metric"><label>Estimated noise σ</label><b id="noise">—</b><small>mm</small></div><div class="metric"><label>Rejected updates</label><b id="rejected">0</b></div><div class="metric"><label>Coverage</label><b id="coverage">—</b><small>accepted poses</small></div></div></section></div>
 </div>
 <aside class="right">
-<h2>Experiment controls</h2><div class="group"><label for="scenario">Mission profile · change resets run</label><select id="scenario"><option>Compound</option><option>Noisy</option><option>Noisy baseline</option><option>Reference</option></select></div><p id="brief" class="brief"></p>
+<div class="inspector-title"><h2>Inspector</h2><small>MISSION</small></div>
+<nav class="inspector-tabs" aria-label="Inspector tabs"><button data-tab="control" aria-pressed="true">Control</button><button data-tab="diagnostics" aria-pressed="false">Diagnostics</button><button data-tab="telemetry" aria-pressed="false">Telemetry</button></nav>
+<section data-pane="control"><h2>Experiment controls</h2><div class="group"><label for="scenario">Mission profile · change resets run</label><select id="scenario"><option>Compound</option><option>Noisy</option><option>Noisy baseline</option><option>Reference</option></select></div><p id="brief" class="brief"></p>
 <hr><h2>Feedback pipeline</h2><div class="steps"><div><small>Camera</small><b id="sensor"></b></div><div><small>Estimator</small><b id="filterState"></b></div><div><small>Diagnosis</small><b id="diagnostic"></b></div><div><small>Link state</small><b id="linkState"></b></div></div>
-<hr><h2>Fault injection <small> / simulation</small></h2><div class="group seg"><button id="cover">Cover camera</button><button id="jam">Jam tile 41</button></div><label>Zone links · click to toggle</label><div id="links"></div><label>Tile status · view only</label><div id="healthGrid" class="health-grid" aria-label="81 tile diagnostic status"></div><div class="health-legend"><span><i></i>Flagged</span><span><i class="actual"></i>Injected jam</span><span><i class="held"></i>Zone hold</span></div>
-<hr><h2>Experiment data</h2><div class="seg"><button id="export">Run CSV</button><button id="results">Benchmark CSV</button></div><p class="foot">Synthetic inputs only. A neutral command can still allow ball drift. Physical hardware validation is pending.</p>
+<hr><h2>Fault injection <small> / simulation</small></h2><div class="group seg"><button id="cover">Cover camera</button><button id="jam">Jam tile 41</button></div><label>Zone links · click to toggle</label><div id="links"></div><p class="foot">Inspect the mechanical assembly with the Exploded view, or switch to Diagnostics for cell-level status.</p></section>
+<section data-pane="diagnostics" hidden><h2>Cell diagnostics</h2><p class="brief">All 81 tiles, row-major order. The outline identifies injected faults and the fill indicates learned diagnosis.</p><label>Tile status · view only</label><div id="healthGrid" class="health-grid" aria-label="81 tile diagnostic status"></div><div class="health-legend"><span><i></i>Flagged</span><span><i class="actual"></i>Injected jam</span><span><i class="held"></i>Zone hold</span></div>
+<div class="inspector-summary"><small>Selected tile status</small><strong id="selectedCell">Tile 41</strong><p id="selectedDetail"></p></div></section><section data-pane="telemetry" hidden><h2>Estimator telemetry</h2><div id="telemetryMount"></div></section><div class="inspector-footer"><hr><h2>Experiment data</h2><div class="seg"><button id="export">Run CSV</button><button id="results">Benchmark CSV</button></div><p class="foot">Synthetic inputs only. A neutral command can still allow ball drift. Physical hardware validation is pending.</p></div>
 </aside></div>
 <section class="result"><div class="flex"><h2>Transport benchmark</h2><span class="pill">72 recorded simulations</span></div><p>36 seconds per run · 12 directions per profile · reserved seeds and directions</p><div class="bench-cards" id="comparison"></div>
 <div class="tablewrap"><table><thead><tr><th>Profile</th><th>Settled</th><th>Mean final error</th><th>Jam detected</th><th>Diagnosis cleared</th><th>Transport resumed</th><th>False flags</th></tr></thead><tbody id="bench"></tbody></table></div><p class="foot">Settling requires final error below 8.8 mm and speed below 6 mm/s continuously for at least 0.5 s. Resumption means transport restarted after an outage. The fixture releases the jam. All measurements are synthetic.</p></section>
@@ -869,38 +888,44 @@ class Mesh {
  }
 }
 class Renderer {
- constructor(canvas){
-  this.canvas=canvas;let gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false});
+ constructor(canvas,appearance='default'){
+  this.workstation=appearance==='workstation';this.canvas=canvas;let gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false});
   if(!gl)throw Error('WebGL is unavailable');
   function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
   const vs=`attribute vec3 pos,nor,col; attribute float metal;uniform mat4 vp;
  varying vec3 p,n,c;varying float m;void main(){p=pos;n=nor;c=col;m=metal;gl_Position=vp*vec4(pos,1.);}`;
   const fs=`precision mediump float;
- varying vec3 p,n,c;varying float m;uniform vec3 eye;
+ varying vec3 p,n,c;varying float m;uniform vec3 eye;uniform float studio;
  void main(){vec3 N=normalize(n);vec3 L=normalize(vec3(-.55,1.,.38));vec3 B=normalize(vec3(.8,.45,-.8));vec3 H=normalize(L+normalize(eye-p));
  float d=max(dot(N,L),0.);float b=max(dot(N,B),0.);
  float s=pow(max(dot(N,H),0.),mix(28.,84.,min(m,1.)));
  vec3 base=c;if(m>1.5){vec2 g=abs(fract(p.xz+.5)-.5);float line=step(.47,max(g.x,g.y));base=mix(base,vec3(.22,.30,.34),line*.4);}
  vec3 color=base*(.45+.62*d+.18*b)+vec3(1.,.96,.87)*s*(.18+.6*min(m,1.));
- float fog=smoothstep(14.,60.,length(eye-p));gl_FragColor=vec4(mix(color,vec3(.065,.095,.125),fog*.65),1.);}`;
+ if(studio>.5&&m>1.5){float vignette=smoothstep(4.,23.,length(p.xz));float shadow=(1.-smoothstep(4.5,7.2,max(abs(p.x),abs(p.z))))*.44;color=mix(vec3(.16,.175,.174)*(1.-shadow),vec3(.068,.075,.075),vignette);}
+ float fog=smoothstep(14.,60.,length(eye-p));vec3 fogColor=studio>.5?vec3(.085,.093,.092):vec3(.065,.095,.125);gl_FragColor=vec4(mix(color,fogColor,fog*.65),1.);}`;
   let pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));this.pr=pr;
-  gl.useProgram(pr);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
+  gl.useProgram(pr);gl.uniform1f(gl.getUniformLocation(pr,'studio'),this.workstation?1:0);this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);
   for(let [name,n,off] of [['pos',3,0],['nor',3,12],['col',3,24],['metal',1,36]]){
    let i=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,off);}
   this.vpLoc=gl.getUniformLocation(pr,'vp');this.eyeLoc=gl.getUniformLocation(pr,'eye');
   this.yaw=.70;this.pitch=.68;this.zoom=1;this.hits=[];
-  gl.enable(gl.DEPTH_TEST);gl.clearColor(.055,.083,.112,1);
+  gl.enable(gl.DEPTH_TEST);this.workstation?gl.clearColor(.065,.071,.071,1):gl.clearColor(.055,.083,.112,1);
  }
  draw(t,shape,view='assembled',grid=true){
   const gl=this.gl,canvas=this.canvas,ratio=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   const side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
   const eye=[Math.sin(this.yaw)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.yaw)*Math.cos(this.pitch)*dist];
-  this.vp=camera(eye,w/h);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
-  const m=new Mesh(),Y=mm=>mm/40-.92;
+  this.vp=camera(eye,w/h);if(this.workstation){const shift=view==='exploded'?.015:.12;for(let j=0;j<16;j+=4)this.vp[j+1]+=shift*this.vp[j+3];}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
+  const m=new Mesh(),Y=mm=>mm/40-.92,industrial=this.workstation;
   m.box(0,Y(-3),0,120,.02,120,C.floor,grid?2:0);
-  m.box(0,Y(1.5),0,side,3/40,side,C.dark,.5);
+  m.box(0,Y(1.5),0,side,3/40,side,industrial?[.15,.17,.18]:C.dark,.5);
+  if(industrial){
+   // Representative base enclosure and hardware finish; visual only.
+   m.box(0,Y(-.8),0,side+.13,.13,side+.13,[.21,.23,.24],.75);
+   for(let i of [-1,1]){m.box(i*(side/2-.02),Y(3.5),0,.035,.055,side-.24,[.45,.56,.24],.2);m.box(0,Y(3.5),i*(side/2-.02),side-.24,.055,.035,[.45,.56,.24],.2);}
+  }
   // Rail frame and supporting posts.
   for(let i of [-1,1]){m.box(i*(side/2-.07),Y(25),0,.14,1.1,side,C.dark,.4);
    for(let j of [-1,1]){m.rod([i*(side/2-.12),Y(3),j*(side/2-.12)],[i*(side/2-.12),Y(50),j*(side/2-.12)],.075,C.silver,.72);
@@ -912,9 +937,10 @@ class Renderer {
   this.hits=[];
   for(const c of t.cells){
    let x=c.x,z=c.y,a=linkage(c.h),lift=view==='exploded'?.85:0,top=Y(a.pivotZ+32)+lift;
-   let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):C.teal.map(v=>v*(.78+.3*c.h));
+   let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):industrial?[.48,.53,.54].map(v=>v*(.88+.23*c.h)):C.teal.map(v=>v*(.78+.3*c.h));
+   if(industrial&&view==='signals'&&!c.bad)cap=[.40,.62,.22].map(v=>v*(.55+.85*c.flash));
    // Generic servo block, shaft, crank and exact 20 mm linkage.
-   m.box(x-.1375,Y(16),z+.25,.575,.65,.30,C.blue,.32);
+   m.box(x-.1375,Y(16),z+.25,.575,.65,.30,industrial?[.12,.14,.15]:C.blue,.32);
    m.box(x-.138,Y(6),z+.25,.67,.09,.36,C.black,.22);
    m.rod([x-.2,Y(21),z+.1],[x-.2,Y(21),z-.12],.075,C.silver,.7);
    m.rod([x-.2,Y(21),z-.02],[x+a.x/40,Y(a.tipZ),z-.02],.044,C.ivory,.1);
@@ -922,15 +948,15 @@ class Renderer {
    m.rod([x,Y(a.pivotZ),z-.13],[x,Y(a.pivotZ),z+.04],.035,C.gold,.6);
    m.box(x,Y(a.pivotZ+12.5),z,.175,31/40,.175,C.silver,.72);
    if(view==='exploded')m.rod([x,Y(a.pivotZ+27),z],[x,top-.10,z],.009,C.wire,0);
-   m.box(x,top-.055,z,.90,.11,.90,cap,.38);
-   m.box(x,top-.013,z,.86,.026,.86,cap.map(v=>v*1.08),.33);
+   m.box(x,industrial?top-.082:top-.055,z,.90,.11,.90,industrial?cap.map(v=>v*.70):cap,.38);
+   m.box(x,top-.013,z,.86,.026,.86,cap.map(v=>v*1.08),industrial?.66:.33);
    if(c.flash>.22&&view==='signals')m.box(x,top+.006,z,.10,.012,.10,C.cyan,.1);
    if(c.bad)m.box(x,top+.008,z,.15,.016,.09,C.gold,.1);
    this.hits.push({id:c.id,point:[x,top+.02,z]});
   }
   if(shape==='transport'&&view!=='exploded'){
    const base=(x,z)=>Y(LOW+STROKE_MM*t.field(x,z).h+32);
-   m.ring(t.tx,base(t.tx,t.ty)+.08,t.ty,.36,C.white,.035);
+   m.ring(t.tx,base(t.tx,t.ty)+.08,t.ty,.36,industrial?[.68,.95,.35]:C.white,.035);
    let route=[[t.x,t.y],...t.goals];
    if(view==='signals'||t.mode==='adaptive')for(let i=1;i<route.length;i++){
     const [x,z]=route[i-1],[a,b]=route[i];let n=Math.ceil(hypot(a-x,b-z)*3);
@@ -1024,15 +1050,18 @@ const vSummary=[
   }
 ],vCsv="profile,seed,settled,final_mm,track_mm,detected_s,clear_s,vision_hold,link_hold,resumed,scans,false_flags\nReference,0,true,4.751,1.602,,,false,false,false,4,0\nReference,1,true,2.83,1.603,,,false,false,false,4,0\nReference,2,true,2.871,1.696,,,false,false,false,4,0\nReference,3,true,2.606,1.593,,,false,false,false,4,0\nReference,4,true,2.001,1.64,,,false,false,false,4,0\nReference,5,true,3.436,1.684,,,false,false,false,4,0\nReference,6,true,3.393,1.716,,,false,false,false,4,0\nReference,7,true,1.874,1.579,,,false,false,false,4,0\nReference,8,true,3.417,1.777,,,false,false,false,4,0\nReference,9,true,1.687,1.773,,,false,false,false,4,0\nReference,10,true,2.372,1.596,,,false,false,false,4,0\nReference,11,true,3.351,1.59,,,false,false,false,4,0\nCompound,0,true,3.632,1.71,8.267,4.867,true,true,true,4,0\nCompound,1,true,2.136,1.724,8.267,4.867,true,true,true,4,0\nCompound,2,true,4.662,1.623,8.267,4.867,true,true,true,4,0\nCompound,3,true,2.684,1.694,8.233,4.833,true,true,true,4,0\nCompound,4,true,0.974,1.718,8.267,4.867,true,true,true,4,0\nCompound,5,true,3.403,1.66,8.233,4.833,true,true,true,4,0\nCompound,6,true,3.232,1.603,8.233,4.833,true,true,true,4,0\nCompound,7,true,3.323,1.581,8.233,4.833,true,true,true,4,0\nCompound,8,true,2.761,1.659,8.233,4.833,true,true,true,4,0\nCompound,9,true,2.231,1.551,8.233,4.833,true,true,true,4,0\nCompound,10,true,0.587,1.697,8.233,4.833,true,true,true,4,0\nCompound,11,true,1.783,1.722,8.233,4.833,true,true,true,4,0\nNoisy baseline,0,false,3.839,4.299,7.333,4.233,true,true,true,4,0\nNoisy baseline,1,false,6.32,4.074,8.767,5.367,true,true,true,4,0\nNoisy baseline,2,false,0.277,4.212,6.333,2.933,true,true,true,4,0\nNoisy baseline,3,false,7.845,4.646,6.333,2.933,true,true,true,4,0\nNoisy baseline,4,false,13.541,4.34,12.667,9.267,true,true,true,4,0\nNoisy baseline,5,false,3.491,4.321,6.333,2.933,true,true,true,4,0\nNoisy baseline,6,false,14.831,5.097,6.333,2.933,true,true,true,4,0\nNoisy baseline,7,false,7.636,4.581,8.633,5.233,true,true,true,4,0\nNoisy baseline,8,false,2.749,4.419,6.333,5.567,true,true,true,4,0\nNoisy baseline,9,false,8.146,4.507,6.333,2.933,true,true,true,4,0\nNoisy baseline,10,false,7.824,4.333,8.433,5.067,true,true,true,4,0\nNoisy baseline,11,false,7.785,4.668,12.667,9.267,true,true,true,4,0\nNoisy,0,true,2.722,4.184,7.333,4.233,true,true,true,4,0\nNoisy,1,true,1.858,3.982,8.767,5.367,true,true,true,4,0\nNoisy,2,true,1.19,4.083,6.333,2.933,true,true,true,4,0\nNoisy,3,true,2.924,4.178,6.333,2.933,true,true,true,4,0\nNoisy,4,true,2.074,4.344,12.667,9.267,true,true,true,4,0\nNoisy,5,true,1.989,4.296,6.333,2.933,true,true,true,4,0\nNoisy,6,false,4.298,4.521,6.333,2.933,true,true,true,4,0\nNoisy,7,true,3.305,4.488,8.633,5.233,true,true,true,4,0\nNoisy,8,false,9.67,4.252,6.333,5.567,true,true,true,4,0\nNoisy,9,true,4.864,4.238,6.333,2.933,true,true,true,4,0\nNoisy,10,true,3.655,4.202,8.433,5.067,true,true,true,4,0\nNoisy,11,true,4.42,4.661,12.667,9.267,true,true,true,4,0\nReserved baseline,0,false,17.585,4.441,,,true,true,true,3,1\nReserved baseline,1,false,10.766,4.683,6.333,2.933,true,true,true,4,0\nReserved baseline,2,false,8.29,4.853,6.333,2.933,true,true,true,5,0\nReserved baseline,3,false,8.976,4.659,8.433,5.033,true,true,true,4,0\nReserved baseline,4,false,14.813,4.328,6.333,2.933,true,true,true,4,0\nReserved baseline,5,false,13.155,4.787,6.333,2.933,true,true,true,4,0\nReserved baseline,6,false,10.432,4.496,6.333,2.933,true,true,true,4,0\nReserved baseline,7,false,1.631,4.696,12.833,8.9,true,true,true,4,0\nReserved baseline,8,false,4.357,4.429,8.433,5.033,true,true,true,4,0\nReserved baseline,9,false,16.055,4.718,8.433,5.033,true,true,true,4,0\nReserved baseline,10,false,0.983,4.828,12.667,5.267,true,true,true,4,0\nReserved baseline,11,false,10.902,4.479,8.433,5.033,true,true,true,4,0\nReserved,0,false,10.457,4.443,,,true,true,true,3,1\nReserved,1,true,2.508,4.413,6.333,2.933,true,true,true,4,0\nReserved,2,false,1.472,4.551,6.333,2.933,true,true,true,4,0\nReserved,3,true,4.746,4.451,8.433,5.033,true,true,true,4,0\nReserved,4,true,4.78,4.045,6.333,2.933,true,true,true,4,0\nReserved,5,false,8.763,4.289,6.333,2.933,true,true,true,4,0\nReserved,6,false,3.542,4.378,6.333,2.933,true,true,true,4,0\nReserved,7,true,0.533,4.676,12.833,8.9,true,true,true,4,0\nReserved,8,true,3.328,4.342,8.433,5.033,true,true,true,4,0\nReserved,9,true,5.563,4.525,8.433,5.033,true,true,true,4,0\nReserved,10,true,3.742,4.765,12.667,5.267,true,true,true,4,0\nReserved,11,true,2.935,4.303,8.433,5.033,true,true,true,4,0\n";
 const $=id=>document.getElementById(id),vLabels={filtered:'V0.4 α–β',fixed:'Fixed Kalman',adaptive:'Adaptive Kalman'};
-let twin,renderer,playing=true,view='assembled',lastSeq=-1,playback=1;
+let twin,renderer,playing=true,view='assembled',lastSeq=-1,playback=1,inspectedCell=40;
 const pixel=$('camera').getContext('2d'),plot=$('plot').getContext('2d');
 const zoneButtons=Array.from({length:9},(_,i)=>{
  const b=document.createElement('button');$('links').append(b);
  b.onclick=()=>{twin.link(i,!twin.zones[i].down);metrics();};return b;
 });
-const healthCells=Array.from({length:81},(_,i)=>{const e=document.createElement('span');e.textContent=i+1;$('healthGrid').append(e);return e;});
+const healthCells=Array.from({length:81},(_,i)=>{const e=document.createElement('span');e.textContent=i+1;e.tabIndex=0;e.setAttribute('role','button');e.onclick=()=>{inspectedCell=i;metrics();};e.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();e.click();}};$('healthGrid').append(e);return e;});
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const q of document.querySelectorAll('[data-tab]'))q.setAttribute('aria-pressed',String(q===b));for(const e of document.querySelectorAll('[data-pane]'))e.hidden=e.dataset.pane!==b.dataset.tab;};
+$('telemetryMount').append($('telemetryStats'));$('telemetrySource').remove();
+function setHomeView(){if(renderer){renderer.yaw=.65;renderer.pitch=.76;renderer.zoom=.80;}}
 $('speed-select').onchange=()=>{playback=Number($('speed-select').value);};
-$('homeView').onclick=()=>{if(renderer){renderer.yaw=.70;renderer.pitch=.68;renderer.zoom=1;}};
+$('homeView').onclick=setHomeView;
 $('present').onclick=()=>{const on=document.body.classList.toggle('present');$('present').textContent=on?'Exit presentation':'Present';};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('present'))$('present').click();});
 function fresh(){
@@ -1041,7 +1070,7 @@ function fresh(){
  $('brief').textContent=twin.scripted?'3 s · jam cell 41 / 6–7.5 s · camera covered / 12–14 s · zone 3 offline / 16 s · jam released. Manual changes can affect the run.':'No scheduled faults. Select a cell on the surface to change destination.';
  lastSeq=-1;pixel.clearRect(0,0,80,80);metrics();
 }
-try{renderer=new Renderer($('scene'));}catch(e){$('errorText').textContent=e.message;$('err').style.display='block';}
+try{renderer=new Renderer($('scene'),'workstation');setHomeView();}catch(e){$('errorText').textContent=e.message;$('err').style.display='block';}
 $('scenario').onchange=$('reset').onclick=fresh;
 $('run').onclick=()=>{playing=!playing;metrics();};
 $('cover').onclick=()=>{twin.manualOcclusion=!twin.manualOcclusion;metrics();};
@@ -1069,7 +1098,10 @@ function metrics(){
  $('timelineNote').textContent=twin.scripted?'Scheduled events · manual controls can change this run.':'Reference run · no scheduled faults.';
  for(const e of $('milestones').children)e.classList.toggle('done',twin.time>=Number(e.dataset.time));
  $('jam').textContent=twin.actual.has(40)?'Release tile 41':'Jam tile 41';
- healthCells.forEach((e,i)=>{const zone=3*Math.floor(i/27)+Math.floor(i%9/3),f=twin.diagnosed.has(i),a=twin.actual.has(i),h=twin.zones[zone].held;e.className=[h?'held':'',f?'flagged':'',a?'jammed':''].join(' ');const title='Tile '+(i+1)+' · zone '+(zone+1)+(f?' · flagged':'')+(a?' · injected jam':'')+(h?' · held':'');if(e.title!==title)e.title=title;});
+ healthCells.forEach((e,i)=>{const zone=3*Math.floor(i/27)+Math.floor(i%9/3),f=twin.diagnosed.has(i),a=twin.actual.has(i),h=twin.zones[zone].held;e.className=[h?'held':'',f?'flagged':'',a?'jammed':'',i===inspectedCell?'selected':''].join(' ');const title='Tile '+(i+1)+' · zone '+(zone+1)+(f?' · flagged':'')+(a?' · injected jam':'')+(h?' · held':'');if(e.title!==title)e.title=title;});
+ const c=twin.cells[inspectedCell],zone=3*Math.floor(inspectedCell/27)+Math.floor(inspectedCell%9/3);
+ $('selectedCell').textContent='Tile '+(inspectedCell+1)+' · Zone '+(zone+1);
+ $('selectedDetail').textContent='Height '+(c.h*8).toFixed(2)+' mm of nominal stroke · '+(twin.diagnosed.has(inspectedCell)?'Flagged':'No diagnosis')+' · '+(twin.actual.has(inspectedCell)?'Injected jam':'No injected jam')+' · '+(twin.zones[zone].held?'Zone held':'Zone online');
  $('sensor').textContent=twin.measurement?'Marker visible':'No marker';
  $('filterState').textContent=twin.pose()?'Tracking':'Hold';$('filterState').parentElement.classList.toggle('warning',!twin.pose());$('linkState').parentElement.classList.toggle('warning',twin.online<9);$('sensor').parentElement.classList.toggle('warning',!twin.measurement);
  $('diagnostic').textContent=twin.phase==='Scan'?'Probe '+twin.scanIndex+'/48':twin.diagnosed.size+' flagged';
