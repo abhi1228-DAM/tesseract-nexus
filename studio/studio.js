@@ -1,6 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const labs=[
+ ['mission','Mission control','INTEGRATED','M3 5H21V17H3Z M8 21H16 M12 17V21 M6 11H9L11 8 14 14 16 11H18'],
  ['surface','Surface control','COORDINATION','M2 8 12 3 22 8 12 13Z M2 12 12 17 22 12 M2 16 12 21 22 16'],
  ['diagnosis','Fault diagnosis','COORDINATION','M2 12H7L10 4 14 20 17 12H22'],
  ['vision','Vision tracking','PERCEPTION','M2 12Q12 -3 22 12Q12 27 2 12Z M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'],
@@ -25,7 +26,7 @@ function snapshot(reason){
  if(reason==='manual')feedback('Snapshot saved in this session');
 }
 function navigate(id){
- if(!buttons.has(id))id='surface';
+ if(!buttons.has(id))id='mission';
  if(id!=='surface')launch=false;
  if(current&&current!==id){
   if(tour)finish(false);
@@ -60,7 +61,7 @@ function begin(){
 }
 function finish(complete){
  snapshot(complete?'demo complete':'demo stopped');api('surface')?.guide(false);
- tour=false;el('tour').hidden=true;el('guide').disabled=false;el('guide').textContent='Run fault demo';
+ tour=false;el('tour').hidden=true;el('guide').disabled=false;el('guide').textContent='Surface demo';
  feedback(complete?'Demo complete · snapshots saved':'Demo stopped');
 }
 let stageIndex=-1;
@@ -86,7 +87,7 @@ el('guide').onclick=()=>{stageIndex=-1;begin();};
 el('end').onclick=()=>finish(false);
 el('capture').onclick=()=>snapshot('manual');
 el('download').onclick=()=>{
- const a=document.createElement('a');a.download='nexus-session.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'0.9',records},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ const a=document.createElement('a');a.download='nexus-session.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'1.0',records},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
 el('focus').onclick=()=>{present=document.body.classList.toggle('present');el('focus').textContent=present?'Exit presentation':'Present';api()?.present(present);};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&present)el('focus').click();});

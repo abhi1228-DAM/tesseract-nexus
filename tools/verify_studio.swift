@@ -13,7 +13,7 @@ final class StudioTest: NSObject, WKNavigationDelegate {
         window.contentView=view
         view.navigationDelegate=self
         window.orderFrontRegardless()
-        view.load(URLRequest(url:URL(string:"http://127.0.0.1:8879/")!))
+        view.load(URLRequest(url:URL(string:"http://127.0.0.1:8880/")!))
         DispatchQueue.main.asyncAfter(deadline:.now()+65){print("Timeout");exit(1)}
         app.run()
     }
@@ -23,6 +23,20 @@ final class StudioTest: NSObject, WKNavigationDelegate {
         (async()=>{
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const check=(v,m)=>{if(!v)throw Error(m)};
+          check(current==='mission','default mission');
+          for(let i=0;i<60&&!api();i++)await sleep(100);
+          check(api(),'no mission bridge');
+          await sleep(1500);
+          const m=api().snapshot(),doc=frames.get('mission').contentDocument;
+          check(m.updates>0&&m.online===9&&doc.querySelectorAll('#links button').length===9&&doc.querySelectorAll('#bench tr').length===6,'missing mission data '+JSON.stringify(m));
+          check(!doc.getElementById('errorText').textContent,'WebGL error');
+          doc.querySelector('#links button').click();
+          await sleep(850);
+          check(api().snapshot().online===8,'link timeout');
+          doc.querySelector('#links button').click();
+          await sleep(650);
+          check(api().snapshot().online===9,'link recovery');
+          el('capture').click();
           for(const key of ['surface','diagnosis','vision','adaptive','cell','camera']){
             navigate(key);
             for(let i=0;i<50&&!api();i++)await sleep(100);
@@ -35,7 +49,7 @@ final class StudioTest: NSObject, WKNavigationDelegate {
             el('capture').click();
             window.checkState='loaded '+key;
           }
-          check(records.length===6,'capture');
+          check(records.length===7,'capture');
           el('guide').click();
           check(current==='surface'&&tour,'tour start');
           el('focus').click();check(present,'present');
@@ -49,7 +63,7 @@ final class StudioTest: NSObject, WKNavigationDelegate {
             if(!tour)break;
           }
           check(milestones.size===3&&!tour,'tour '+Array.from(milestones).join(' '));
-          check(records.length>=12,'timeline records');
+          check(records.length>=13,'timeline records');
           el('focus').click();
           check(document.documentElement.scrollWidth<=innerWidth,'horizontal overflow');
           window.checkState='PASS '+records.length+' snapshots';

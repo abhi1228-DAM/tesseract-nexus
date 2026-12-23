@@ -1,0 +1,73 @@
+profile,seed,settled,final_mm,track_mm,detected_s,clear_s,vision_hold,link_hold,resumed,scans,false_flags
+Reference,0,true,4.751,1.602,,,false,false,false,4,0
+Reference,1,true,2.83,1.603,,,false,false,false,4,0
+Reference,2,true,2.871,1.696,,,false,false,false,4,0
+Reference,3,true,2.606,1.593,,,false,false,false,4,0
+Reference,4,true,2.001,1.64,,,false,false,false,4,0
+Reference,5,true,3.436,1.684,,,false,false,false,4,0
+Reference,6,true,3.393,1.716,,,false,false,false,4,0
+Reference,7,true,1.874,1.579,,,false,false,false,4,0
+Reference,8,true,3.417,1.777,,,false,false,false,4,0
+Reference,9,true,1.687,1.773,,,false,false,false,4,0
+Reference,10,true,2.372,1.596,,,false,false,false,4,0
+Reference,11,true,3.351,1.59,,,false,false,false,4,0
+Compound,0,true,3.632,1.71,8.267,4.867,true,true,true,4,0
+Compound,1,true,2.136,1.724,8.267,4.867,true,true,true,4,0
+Compound,2,true,4.662,1.623,8.267,4.867,true,true,true,4,0
+Compound,3,true,2.684,1.694,8.233,4.833,true,true,true,4,0
+Compound,4,true,0.974,1.718,8.267,4.867,true,true,true,4,0
+Compound,5,true,3.403,1.66,8.233,4.833,true,true,true,4,0
+Compound,6,true,3.232,1.603,8.233,4.833,true,true,true,4,0
+Compound,7,true,3.323,1.581,8.233,4.833,true,true,true,4,0
+Compound,8,true,2.761,1.659,8.233,4.833,true,true,true,4,0
+Compound,9,true,2.231,1.551,8.233,4.833,true,true,true,4,0
+Compound,10,true,0.587,1.697,8.233,4.833,true,true,true,4,0
+Compound,11,true,1.783,1.722,8.233,4.833,true,true,true,4,0
+Noisy baseline,0,false,3.839,4.299,7.333,4.233,true,true,true,4,0
+Noisy baseline,1,false,6.32,4.074,8.767,5.367,true,true,true,4,0
+Noisy baseline,2,false,0.277,4.212,6.333,2.933,true,true,true,4,0
+Noisy baseline,3,false,7.845,4.646,6.333,2.933,true,true,true,4,0
+Noisy baseline,4,false,13.541,4.34,12.667,9.267,true,true,true,4,0
+Noisy baseline,5,false,3.491,4.321,6.333,2.933,true,true,true,4,0
+Noisy baseline,6,false,14.831,5.097,6.333,2.933,true,true,true,4,0
+Noisy baseline,7,false,7.636,4.581,8.633,5.233,true,true,true,4,0
+Noisy baseline,8,false,2.749,4.419,6.333,5.567,true,true,true,4,0
+Noisy baseline,9,false,8.146,4.507,6.333,2.933,true,true,true,4,0
+Noisy baseline,10,false,7.824,4.333,8.433,5.067,true,true,true,4,0
+Noisy baseline,11,false,7.785,4.668,12.667,9.267,true,true,true,4,0
+Noisy,0,true,2.722,4.184,7.333,4.233,true,true,true,4,0
+Noisy,1,true,1.858,3.982,8.767,5.367,true,true,true,4,0
+Noisy,2,true,1.19,4.083,6.333,2.933,true,true,true,4,0
+Noisy,3,true,2.924,4.178,6.333,2.933,true,true,true,4,0
+Noisy,4,true,2.074,4.344,12.667,9.267,true,true,true,4,0
+Noisy,5,true,1.989,4.296,6.333,2.933,true,true,true,4,0
+Noisy,6,false,4.298,4.521,6.333,2.933,true,true,true,4,0
+Noisy,7,true,3.305,4.488,8.633,5.233,true,true,true,4,0
+Noisy,8,false,9.67,4.252,6.333,5.567,true,true,true,4,0
+Noisy,9,true,4.864,4.238,6.333,2.933,true,true,true,4,0
+Noisy,10,true,3.655,4.202,8.433,5.067,true,true,true,4,0
+Noisy,11,true,4.42,4.661,12.667,9.267,true,true,true,4,0
+Reserved baseline,0,false,17.585,4.441,,,true,true,true,3,1
+Reserved baseline,1,false,10.766,4.683,6.333,2.933,true,true,true,4,0
+Reserved baseline,2,false,8.29,4.853,6.333,2.933,true,true,true,5,0
+Reserved baseline,3,false,8.976,4.659,8.433,5.033,true,true,true,4,0
+Reserved baseline,4,false,14.813,4.328,6.333,2.933,true,true,true,4,0
+Reserved baseline,5,false,13.155,4.787,6.333,2.933,true,true,true,4,0
+Reserved baseline,6,false,10.432,4.496,6.333,2.933,true,true,true,4,0
+Reserved baseline,7,false,1.631,4.696,12.833,8.9,true,true,true,4,0
+Reserved baseline,8,false,4.357,4.429,8.433,5.033,true,true,true,4,0
+Reserved baseline,9,false,16.055,4.718,8.433,5.033,true,true,true,4,0
+Reserved baseline,10,false,0.983,4.828,12.667,5.267,true,true,true,4,0
+Reserved baseline,11,false,10.902,4.479,8.433,5.033,true,true,true,4,0
+Reserved,0,false,10.457,4.443,,,true,true,true,3,1
+Reserved,1,true,2.508,4.413,6.333,2.933,true,true,true,4,0
+Reserved,2,false,1.472,4.551,6.333,2.933,true,true,true,4,0
+Reserved,3,true,4.746,4.451,8.433,5.033,true,true,true,4,0
+Reserved,4,true,4.78,4.045,6.333,2.933,true,true,true,4,0
+Reserved,5,false,8.763,4.289,6.333,2.933,true,true,true,4,0
+Reserved,6,false,3.542,4.378,6.333,2.933,true,true,true,4,0
+Reserved,7,true,0.533,4.676,12.833,8.9,true,true,true,4,0
+Reserved,8,true,3.328,4.342,8.433,5.033,true,true,true,4,0
+Reserved,9,true,5.563,4.525,8.433,5.033,true,true,true,4,0
+Reserved,10,true,3.742,4.765,12.667,5.267,true,true,true,4,0
+Reserved,11,true,2.935,4.303,8.433,5.033,true,true,true,4,0

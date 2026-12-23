@@ -1,5 +1,9 @@
 # Tesseract Nexus
 
+## V1.0 — Mission control
+
+Launch `python3 studio/serve.py --open` at http://127.0.0.1:8880/ or open `Nexus-Mission.html` offline. One virtual plant integrates synthetic vision, adaptive estimation, learned pin diagnosis and nine-zone transport. The Compound run includes a jam, camera blackout, link outage and scripted release. In the reserved noisy trials, 8/12 runs settled, 11/12 jams were detected before release, and one false flag occurred. [Experiment methods and limitations](docs/mission.md).
+
 **Title.** The long-term goal is a 3 × 3 surface that can roll a lightweight ball towards a target. This checkpoint connects the existing wave simulation to a single guarded servo command. No physical board, motor or ball has been tested.
 
 ## Project ownership and development
@@ -91,4 +95,4 @@ Open `Nexus-Surface.html` and select **Run fault demo**. Inspect 81 simulated ce
 
 ## V0.9 — Nexus Studio
 
-Run `python3 studio/serve.py --open` to launch the unified dashboard at http://127.0.0.1:8879/. Switch among six labs, run a guided surface fault demonstration and export cross-lab snapshots. Each lab retains its own independent experiment. [Studio guide and verification](docs/studio.md).
+Run `python3 studio/serve.py --open` to launch the unified dashboard at http://127.0.0.1:8880/. Switch among six labs, run a guided surface fault demonstration and export cross-lab snapshots. Each lab retains its own independent experiment. [Studio guide and verification](docs/studio.md).

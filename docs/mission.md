@@ -1,0 +1,19 @@
+# Nexus Studio 1.0 • Mission control
+
+Launch with `python3 studio/serve.py --open` (loopback port 8880). Alternatively open Nexus-Mission.html directly. Mission control starts the Compound profile automatically. Reset restarts it. The six earlier labs remain independent comparison tools. The Surface demo button opens the earlier ripple experiment. Use Mission control for the integrated run.
+
+## One simulated plant
+
+A 20 Hz synthetic raster camera observes one rolling object. Pixel segmentation and the adaptive Kalman filter estimate pose and covariance. The planner uses the estimate and diagnosed fault map to allocate height commands across 81 pins. Nine virtual zones accept commands at 30 Hz with 6% packet loss and one or two ticks of delay. A shared two-tick playback deadline aligns deliveries. Missing packets retain the most recent command until its age exceeds six ticks. Any expired zone or invalid pose requests neutral across all pins and invalidates queued motion. The simulation replans on recovery. Neutral can still allow drift.
+
+The same actuator heights shape the rolling dynamics at 120 Hz. Noisy pin readings feed the recurrent spiking encoder and trained readout. Synchronized 48-sample probes run locally after a shared start, with periodic checks after eight seconds and earlier residual triggers. Interrupted scans restart. The coordinator assumes ideal clock alignment, direct sensor telemetry and a common hold signal. The simulation uses the earlier models with a new transport packet scheduler. The previous ripple generator does not drive the object. The actual jam map and true ball pose are used by the fixture, simulator and evaluator. The planner sees estimated pose and diagnosed faults.
+
+The default run jams cell 41 at 3 s, covers the camera from 6 to 7.5 s, disconnects zone 3 from 12 to 14 s, then mechanically releases the simulated jam at 16 s. Recovery means the controller resumes transport and later revises its fault map. The release itself is scripted. Controls allow further link outages, camera occlusion, centre jam and target changes. After the script the loop continues. Export up to 6000 recent samples at 10 Hz or save a Studio snapshot. All inputs are synthetic. No USB, physical motion or camera permissions are used in Mission control.
+
+## Experiment
+
+Run `node unified/benchmark.js`, `python3 unified/build.py`, `node tests/mission.js` and `python3 tests/studio.py`. With the server running, `swift tools/verify_studio.swift` checks the integrated dashboard and previous labs on macOS.
+
+Each of six profiles uses 12 directions and 36 simulated seconds. Reference omits scheduled failures. Compound combines the three failures. Noisy adds variable jitter, clutter and 180 ms camera latency. Baselines disable a settling rule that smooths estimated position and requests neutral inside 0.105 pitches until outward drift reaches 0.19 pitches, provided no cells are flagged. This rule was developed after inspecting the initial runs. Reserved profiles change all seeds by 500 and angular offset from 0.18 to 0.39 radians. They are a small synthetic follow-up with the same dynamics. Dashboard runs are interactive examples with their own seeds.
+
+Success requires the final half-second continuously within 8.8 mm of target at less than 6 mm/s. Resumption measures return to transport after the outage. Diagnosis is counted only before release. False flags count predicted cells absent from the fixture at scan completion. The reserved adaptive run settled in 8/12 cases versus 0/12 without the settling rule, with 11/12 jams identified before release and one false flag. Baseline and reserved profile names refer to controller settings and evaluation splits. Trial CSV seed column is the direction index used to derive seeds in the benchmark script. No physical performance is established.

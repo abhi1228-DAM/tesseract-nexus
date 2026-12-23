@@ -1,0 +1,68 @@
+[
+  {
+    "profile": "Reference",
+    "settled": 12,
+    "detected": 0,
+    "cleared": 0,
+    "resumed": 0,
+    "vision": 0,
+    "link": 0,
+    "falseFlags": 0,
+    "error": 2.88
+  },
+  {
+    "profile": "Compound",
+    "settled": 12,
+    "detected": 12,
+    "cleared": 12,
+    "resumed": 12,
+    "vision": 12,
+    "link": 12,
+    "falseFlags": 0,
+    "error": 2.62
+  },
+  {
+    "profile": "Noisy baseline",
+    "settled": 0,
+    "detected": 12,
+    "cleared": 12,
+    "resumed": 12,
+    "vision": 12,
+    "link": 12,
+    "falseFlags": 0,
+    "error": 7.02
+  },
+  {
+    "profile": "Noisy",
+    "settled": 10,
+    "detected": 12,
+    "cleared": 12,
+    "resumed": 12,
+    "vision": 12,
+    "link": 12,
+    "falseFlags": 0,
+    "error": 3.58
+  },
+  {
+    "profile": "Reserved baseline",
+    "settled": 0,
+    "detected": 11,
+    "cleared": 11,
+    "resumed": 12,
+    "vision": 12,
+    "link": 12,
+    "falseFlags": 1,
+    "error": 9.83
+  },
+  {
+    "profile": "Reserved",
+    "settled": 8,
+    "detected": 11,
+    "cleared": 11,
+    "resumed": 12,
+    "vision": 12,
+    "link": 12,
+    "falseFlags": 1,
+    "error": 4.36
+  }
+]

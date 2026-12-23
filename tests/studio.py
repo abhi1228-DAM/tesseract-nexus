@@ -40,7 +40,7 @@ class LocalStudio(unittest.TestCase):
                 if path not in ('/','/camera/'):
                     self.assertIn('camera=()',res.getheader('Permissions-Policy'))
 
-    def test_six_embedded_labs(self):
+    def test_embedded_labs(self):
         for path in ['/camera/']+['/lab/'+k for k in LABS]:
             res,data=self.request(path)
             self.assertEqual(data.count(b'src="/bridge.js"'),1)

@@ -5,7 +5,7 @@ from pathlib import Path
 import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
-LABS = dict(surface='Surface', vision='Vision', adaptive='Adaptive',
+LABS = dict(mission='Mission', surface='Surface', vision='Vision', adaptive='Adaptive',
             diagnosis='Intelligence', cell='Cell')
 ASSETS = {'/': 'studio/index.html', '/studio.js': 'studio/studio.js',
           '/bridge.js': 'studio/bridge.js', '/style.css': 'studio/style.css',
@@ -46,7 +46,7 @@ class Studio(BaseHTTPRequestHandler):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--port',type=int,default=8879)
+    parser.add_argument('--port',type=int,default=8880)
     parser.add_argument('--open',action='store_true')
     args=parser.parse_args()
     with ThreadingHTTPServer(('127.0.0.1',args.port),Studio) as http:
