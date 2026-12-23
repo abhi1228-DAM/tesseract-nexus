@@ -23,7 +23,16 @@ final class StudioTest: NSObject, WKNavigationDelegate {
         (async()=>{
           const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const check=(v,m)=>{if(!v)throw Error(m)};
-          check(current==='mission','default mission');
+          check(current==='surface','default surface');
+          for(let i=0;i<60&&!api();i++)await sleep(100);
+          const surf=frames.get('surface').contentDocument;
+          surf.getElementById('orbit3d').click();
+          surf.getElementById('cut').click();
+          check(surf.getElementById('cut').getAttribute('aria-pressed')==='true','exploded');
+          surf.getElementById('top').click();
+          check(surf.getElementById('orbit3d').getAttribute('aria-pressed')==='false','orbit stop');
+          surf.getElementById('iso').click();
+          navigate('mission');
           for(let i=0;i<60&&!api();i++)await sleep(100);
           check(api(),'no mission bridge');
           await sleep(1500);

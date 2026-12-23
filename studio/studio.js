@@ -11,6 +11,7 @@ const labs=[
 ];
 const frames=new Map(),buttons=new Map(),records=[];
 let current='',tour=false,launch=false,present=false,lastCategory='',feedbackTimer;
+labs.push(labs.shift());
 for(const [id,name,category,path] of labs){
  if(lastCategory!==category){const l=document.createElement('label');l.textContent=category;el('labs').append(l);lastCategory=category;}
  const b=document.createElement('button');
@@ -26,7 +27,7 @@ function snapshot(reason){
  if(reason==='manual')feedback('Snapshot saved in this session');
 }
 function navigate(id){
- if(!buttons.has(id))id='mission';
+ if(!buttons.has(id))id='surface';
  if(id!=='surface')launch=false;
  if(current&&current!==id){
   if(tour)finish(false);
@@ -61,7 +62,7 @@ function begin(){
 }
 function finish(complete){
  snapshot(complete?'demo complete':'demo stopped');api('surface')?.guide(false);
- tour=false;el('tour').hidden=true;el('guide').disabled=false;el('guide').textContent='Surface demo';
+ tour=false;el('tour').hidden=true;el('guide').disabled=false;el('guide').textContent='Run fault demo';
  feedback(complete?'Demo complete · snapshots saved':'Demo stopped');
 }
 let stageIndex=-1;
@@ -87,7 +88,7 @@ el('guide').onclick=()=>{stageIndex=-1;begin();};
 el('end').onclick=()=>finish(false);
 el('capture').onclick=()=>snapshot('manual');
 el('download').onclick=()=>{
- const a=document.createElement('a');a.download='nexus-session.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'1.0',records},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ const a=document.createElement('a');a.download='nexus-session.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'1.4',records},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
 el('focus').onclick=()=>{present=document.body.classList.toggle('present');el('focus').textContent=present?'Exit presentation':'Present';api()?.present(present);};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&present)el('focus').click();});
