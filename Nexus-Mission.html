@@ -23,9 +23,33 @@ body.present .viewport,body.studio-present .viewport{height:calc(100dvh - 200px)
 @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 260px}.subgrid{grid-template-columns:1fr 1fr}.subgrid .panel:last-of-type{grid-column:1/-1}.metrics .metric b{font-size:20px}}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.right [data-pane]{min-height:0}.viewport{height:440px}main{padding:12px}}
 @media(max-width:550px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metrics .metric:nth-child(2){border-right:0}.subgrid{grid-template-columns:1fr}.viewport{height:360px}}
+
+#launchField,#impact{background:#c4fa79;color:#14220a;border-color:#c4fa79;font-weight:650}
+#kinetic{display:none}
+body.field{overflow:hidden}
+body.field .viewport{position:fixed;inset:0;width:100%;height:100dvh!important;z-index:999;min-height:0}
+.field .overlay,.field .bottom{display:none}
+.field #kinetic{display:block;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,#03090e88 100%);color:#f2f9f5}
+#kinetic button,#kinetic label{pointer-events:auto}
+#kinetic button:not(#impact){background:#172122d9;border-color:#435153;border-radius:6px}
+#kinetic button[aria-pressed=true]{background:#304238;color:#dbffa1;border-color:#93c872}
+#kinetic small{font:11px ui-monospace,monospace;letter-spacing:.13em;color:#bcf189}
+.kh,.kt,.probe,.kd{position:absolute}
+.kh{top:4%;left:3%;right:3%;display:flex;align-items:start;justify-content:space-between}
+.kh h2{font-size:clamp(29px,3.8vw,58px);letter-spacing:-.055em;font-weight:550}
+.probe,.kt{top:36%;padding:15px;border-left:1px solid #638276;background:#0d1517b8;border-radius:4px;font:12px/1.6 ui-monospace,monospace;color:#acbfba}
+.probe{left:3%;width:164px}.kt{right:3%;text-align:right;border:0;border-right:1px solid #638276}
+#probeH,#waveTime{font:500 30px/1.6 system-ui;color:white;font-variant-numeric:tabular-nums}
+#kinetic #scope{position:static;width:100%;height:auto;display:block;margin:7px 0;cursor:default}
+#kinetic button{font-size:13px;padding:9px 13px}.probe button,.kt button{margin-top:10px}
+.kd{bottom:3%;width:100%;text-align:center}.khint{margin-bottom:12px;font-size:12px;color:#c3d4d0;text-shadow:0 1px 4px black}
+.controls,.modes,.controls label{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px}
+.controls{padding:9px;background:#10191bed;border:1px solid #3c494b;border-radius:12px;max-width:96%}
+.controls label{padding:0 10px;color:#dce4df;font-size:12px}.controls input{width:90px;accent-color:#bcf189}
+@media(max-width:950px){.kt{top:12%;right:2%;padding:6px}.kt small,#waveTime{display:none}.probe{top:12%;padding:5px;width:auto}.probe #scope,.probe #slice,.probe #locked{display:none}.probe button,.kt button{margin:0}#probeH{font-size:18px}#kinetic button{font-size:11px!important;padding:7px}.khint{font-size:10px;padding:0 12px}}
 </style></head><body><main>
-<header><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tesseract <em>Nexus</em></div><span class="pill">SIMULATION ONLY · V1.2</span></header>
-<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Tesseract <em>Nexus</em></div><span class="pill">SIMULATION ONLY · V1.3</span></header>
+<div class="heading flex"><div><span class="eyebrow"></span><h1>Surface workstation</h1><p>Programmable robotics · closed-loop manipulation</p></div><div class="toolbar"><button id="launchField">◈ Kinetic lab</button><button id="reset">Reset mission</button><button id="run" class="primary">Pause</button></div></div>
 <section class="metrics" aria-label="Live mission metrics">
 <div class="metric"><label>Target error · truth</label><b><span id="error">—</span> <small>mm</small></b><small>Goal radius 8.8 mm</small></div>
 <div class="metric"><label>Ball speed · truth</label><b><span id="ballSpeed">—</span> <small>mm/s</small></b><small id="settleState">Awaiting motion</small></div>
@@ -34,7 +58,14 @@ body.present .viewport,body.studio-present .viewport{height:calc(100dvh - 200px)
 <div class="layout"><div>
 <section class="scene-card">
 <div class="scene-head flex"><div><h2>Hardware digital twin</h2><small>9 × 9 array · 360 × 360 mm nominal footprint</small></div><div class="seg" id="views"><button data-view="assembled" class="on">Assembled</button><button data-view="exploded">Exploded</button><button data-view="signals">Activity</button></div></div>
-<div class="viewport"><canvas id="scene" aria-label="Interactive simulated 3D programmable surface"></canvas><div class="overlay"><small id="status">AWAITING CAMERA</small><small>CAD-derived geometry · simulated</small></div><div class="bottom"><small>Drag to orbit · Scroll to zoom · Click tile to target</small><small id="simTime">0.00 s</small></div><div id="err"><h2>3D renderer unavailable</h2><p id="errorText"></p></div></div>
+<div class="viewport"><canvas id="scene" aria-label="Interactive simulated 3D programmable surface"></canvas><div class="overlay"><small id="status">AWAITING CAMERA</small><small>CAD-derived geometry · simulated</small></div><div class="bottom"><small>Drag to orbit · Scroll to zoom · Click tile to target</small><small id="simTime">0.00 s</small></div><div id="kinetic">
+<div class="kh"><div><small>TESSERACT &nbsp; / &nbsp; NEXUS</small><h2>Kinetic lab</h2></div><button id="leaveField">Exit lab &nbsp; ↗</button></div>
+<div class="probe"><small>PROBE &nbsp; / &nbsp; TILE <span id="probeId">41</span></small><div><b id="probeH">4.00</b> mm</div><span id="slice">Row 5</span><canvas id="scope" width="270" height="96"></canvas><div id="locked"></div><button id="pin">Lock tile</button></div>
+<div class="kt"><small>SIMULATION &nbsp; / &nbsp; 120 Hz</small><div id="waveTime"></div><button id="orbit">Orbit on</button></div>
+<div class="kd"><div class="khint">Tap a tile to send a wave · Drag to orbit · Height amplified 8× · Mission suspended</div>
+<div class="controls"><div class="modes"><button data-wave="Ripple" aria-pressed="true">Ripple</button><button data-wave="Vortex">Vortex</button><button data-wave="Interference">Interference</button><button data-wave="Impulse">Impulse</button></div>
+<label>Drive <input type="range" min="0" max="100" value="85" id="drive"> <output id="driveLabel">85%</output></label><button id="impact">Pulse</button><button id="clearField">Reset</button></div></div></div>
+<div id="err"><h2>3D renderer unavailable</h2><p id="errorText"></p></div></div>
 <div class="scene-toolbar"><div class="scene-meta"><small>120 Hz physics</small><small>30 Hz control</small><small>20 Hz camera</small></div><div class="seg"><select id="speed-select" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="homeView">Reset view</button><button id="present">Present</button></div></div>
 <div class="timeline"><div class="flex"><h3>Scripted mission timeline</h3><small id="clockLabel">0.0 / 36 s</small></div><div class="time-track"><div id="missionProgress"></div></div><div class="milestones" id="milestones"><div data-time="3"><b>03 s</b>Jam tile 41</div><div data-time="6"><b>06 s</b>Camera covered</div><div data-time="12"><b>12 s</b>Zone 3 offline</div><div data-time="16"><b>16 s</b>Fixture releases jam</div></div><p class="foot" id="timelineNote"></p></div>
 </section>
@@ -915,9 +946,9 @@ class Renderer {
  draw(t,shape,view='assembled',grid=true){
   const gl=this.gl,canvas=this.canvas,ratio=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-  const side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
+  const field=view==='field',side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
   const eye=[Math.sin(this.yaw)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.yaw)*Math.cos(this.pitch)*dist];
-  this.vp=camera(eye,w/h);if(this.workstation){const shift=view==='exploded'?.015:.12;for(let j=0;j<16;j+=4)this.vp[j+1]+=shift*this.vp[j+3];}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
+  this.vp=camera(eye,w/h);if(this.workstation){const shift=field?.13:view==='exploded'?.015:.12;for(let j=0;j<16;j+=4)this.vp[j+1]+=shift*this.vp[j+3];}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
   const m=new Mesh(),Y=mm=>mm/40-.92,industrial=this.workstation;
   m.box(0,Y(-3),0,120,.02,120,C.floor,grid?2:0);
   m.box(0,Y(1.5),0,side,3/40,side,industrial?[.15,.17,.18]:C.dark,.5);
@@ -925,6 +956,17 @@ class Renderer {
    // Representative base enclosure and hardware finish; visual only.
    m.box(0,Y(-.8),0,side+.13,.13,side+.13,[.21,.23,.24],.75);
    for(let i of [-1,1]){m.box(i*(side/2-.02),Y(3.5),0,.035,.055,side-.24,[.45,.56,.24],.2);m.box(0,Y(3.5),i*(side/2-.02),side-.24,.055,.035,[.45,.56,.24],.2);}
+  }
+  if(field){
+   for(const sign of [-1,1]){
+    m.box(0,-.82,sign*4.73,9.42,.12,.04,[.39,.81,.69]);
+    m.box(sign*4.73,-.82,0,.04,.12,9.42,[.39,.81,.69]);
+   }
+   for(const radius of [6.9,7.05,8.6])m.ring(0,-.975,0,radius,[.25,.39,.38],.018);
+   for(let k=0;k<60;k++){
+    const a=k*Math.PI/30;
+    m.box(Math.cos(a)*7.26,-.97,Math.sin(a)*7.26,.045,.02,.045,k%5?[.34,.45,.46]:[.65,.93,.55]);
+   }
   }
   // Rail frame and supporting posts.
   for(let i of [-1,1]){m.box(i*(side/2-.07),Y(25),0,.14,1.1,side,C.dark,.4);
@@ -937,6 +979,16 @@ class Renderer {
   this.hits=[];
   for(const c of t.cells){
    let x=c.x,z=c.y,a=linkage(c.h),lift=view==='exploded'?.85:0,top=Y(a.pivotZ+32)+lift;
+   if(field){
+    const h=c.h,y=.03+1.6*h;
+    const rgb=c.bad?[1,.27,.17]:[.09+.73*h*h,.34+.61*h,.48+.35*Math.sin(h*3.9)];
+    m.box(x,(y-.95)/2,z,.91,y+.65,.91,[.12,.17,.20],.8);
+    m.box(x,y-.15,z,.9,.10,.9,rgb,.25);
+    m.box(x,y-.077,z,.94,.086,.94,[.26,.34,.36],.65);
+    m.box(x,y-.02,z,.89,.04,.89,rgb,.44);
+    if(c.id===t.selected){m.ring(x,y+.025,z,.34,[1,1,.93],.045);m.ring(x,y+.026,z,.125,[1,1,.93],.125);}
+    this.hits.push({id:c.id,point:[x,y,z]});continue;
+   }
    let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):industrial?[.48,.53,.54].map(v=>v*(.88+.23*c.h)):C.teal.map(v=>v*(.78+.3*c.h));
    if(industrial&&view==='signals'&&!c.bad)cap=[.40,.62,.22].map(v=>v*(.55+.85*c.flash));
    // Generic servo block, shaft, crank and exact 20 mm linkage.
@@ -1078,8 +1130,8 @@ $('jam').onclick=()=>{twin.toggle(40);metrics();};
 for(const b of $('views').querySelectorAll('button'))b.onclick=()=>{view=b.dataset.view;for(const q of $('views').querySelectorAll('button'))q.classList.toggle('on',q===b);};
 let down,canvas=$('scene');
 canvas.onpointerdown=e=>{if(!renderer)return;canvas.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,yaw:renderer.yaw,pitch:renderer.pitch};};
-canvas.onpointermove=e=>{if(down&&renderer){renderer.yaw=down.yaw+(e.clientX-down.x)*.009;renderer.pitch=clamp(down.pitch+(e.clientY-down.y)*.006,.16,1.45);}};
-canvas.onpointerup=e=>{if(down&&renderer&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){const id=renderer.pick(e.offsetX,e.offsetY);if(id!==null)twin.setTarget(twin.cells[id].x,twin.cells[id].y);}down=null;};
+canvas.onpointermove=e=>{if(down&&renderer){if(activeField&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)orbitMode(false);renderer.yaw=down.yaw+(e.clientX-down.x)*.009;renderer.pitch=clamp(down.pitch+(e.clientY-down.y)*.006,.16,1.45);}};
+canvas.onpointerup=e=>{if(down&&renderer&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){const id=renderer.pick(e.offsetX,e.offsetY);if(activeField&&id!==null){selected=id;wave.pulse(id);}else if(id!==null)twin.setTarget(twin.cells[id].x,twin.cells[id].y);}down=null;};
 canvas.onpointercancel=()=>down=null;
 canvas.addEventListener('wheel',e=>{if(renderer){e.preventDefault();renderer.zoom=clamp(renderer.zoom*Math.exp(e.deltaY*.001),.42,2.5);}},{passive:false});
 function download(name,csv){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
@@ -1124,7 +1176,97 @@ function metrics(){
  for(const [k,color] of [[1,'#ffc578'],[3,'#70e8cc']]){plot.strokeStyle=color;plot.lineWidth=2.5;plot.beginPath();let open=false;data.forEach((r,i)=>{if(r[k]===''){open=false;return;}const x=i*540/119,y=115-25*r[k];if(open)plot.lineTo(x,y);else plot.moveTo(x,y);open=true;});plot.stroke();}
 }
 fresh();let prev=performance.now(),acc=0,lastRender=-Infinity;
-function loop(now){acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
+function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now);lastRender=now;}requestAnimationFrame(loop);return;}acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
+
+</script><script>
+// A separate damped spring lattice for the interactive mode. No device output.
+class WaveField {
+ constructor(){
+  this.size=9;this.cells=Array.from({length:81},(_,id)=>({id,x:id%9-4,y:Math.floor(id/9)-4,h:.5,v:0,bad:false}));
+  this.acc=new Float64Array(81);this.time=0;this.mode='Ripple';this.strength=.85;
+ }
+ pulse(id){
+  const o=this.cells[id];if(!o)return;
+  for(const c of this.cells)if(!c.bad)c.v+=this.strength*6*Math.exp(-((c.x-o.x)**2+(c.y-o.y)**2)/1.4);
+ }
+ tick(){
+  this.time+=1/120;
+  for(const c of this.cells){
+   const {id,x,y,h,v}=c,r=Math.hypot(x,y),t=this.time;
+   let lap=0;
+   for(const j of [x>-4?id-1:-1,x<4?id+1:-1,y>-4?id-9:-1,y<4?id+9:-1])if(j>=0)lap+=this.cells[j].h-h;
+   let drive=0;
+   if(this.mode==='Ripple')drive=48*Math.cos(1.24*r-4*t);
+   if(this.mode==='Vortex')drive=45*Math.sin(2*Math.atan2(y,x)+.72*r-3*t)*Math.min(1,r);
+   if(this.mode==='Interference')drive=24*(Math.cos(1.3*Math.hypot(x+3,y)-4*t)+Math.cos(1.3*Math.hypot(x-3,y)-4.5*t));
+   this.acc[id]=52*lap-38*(h-.5)-4.4*v+this.strength*drive;
+  }
+  for(const c of this.cells){
+   if(c.bad){c.v=0;continue;}
+   c.v+=this.acc[c.id]/120;c.h+=c.v/120;
+   if(c.h<0||c.h>1){c.h=Math.min(1,Math.max(0,c.h));c.v=0;}
+  }
+ }
+}
+if(typeof module!=='undefined')module.exports=WaveField;
+
+</script><script>
+const wave=new WaveField();
+let activeField=false,orbit=true,selected=40,fieldTime=0,fieldAccum=0,previousCamera;
+const scope=$('scope').getContext('2d');
+function toggleField(on){
+ if(on===activeField||!renderer)return;
+ activeField=on;document.body.classList.toggle('field',on);
+ if(on){
+  previousCamera=[renderer.yaw,renderer.pitch,renderer.zoom];
+  renderer.yaw=.6;renderer.pitch=.62;renderer.zoom=.87;
+  fieldTime=performance.now();fieldAccum=0;
+  $('leaveField').focus({preventScroll:true});
+ }else{
+  [renderer.yaw,renderer.pitch,renderer.zoom]=previousCamera;
+  $('launchField').focus({preventScroll:true});
+ }
+ lastRender=-Infinity;prev=performance.now();
+}
+$('launchField').onclick=()=>toggleField(true);
+$('leaveField').onclick=()=>toggleField(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeField)toggleField(false);});
+function orbitMode(on){orbit=on;$('orbit').setAttribute('aria-pressed',String(on));$('orbit').textContent=on?'Orbit on':'Orbit off';}
+orbitMode(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+$('orbit').onclick=()=>orbitMode(!orbit);
+$('drive').oninput=()=>{wave.strength=+$('drive').value/100;$('driveLabel').textContent=$('drive').value+'%';};
+$('impact').onclick=()=>wave.pulse(selected);
+$('pin').onclick=()=>{const c=wave.cells[selected];c.bad=!c.bad;c.v=0;};
+$('clearField').onclick=()=>{for(const c of wave.cells){c.h=.5;c.v=0;c.bad=false;}wave.time=0;selected=40;};
+for(const b of document.querySelectorAll('[data-wave]'))b.onclick=()=>{
+ wave.mode=b.dataset.wave;
+ for(const a of document.querySelectorAll('[data-wave]'))a.setAttribute('aria-pressed',String(a===b));
+ if(wave.mode==='Impulse')wave.pulse(selected);
+};
+function drawField(now){
+ const elapsed=Math.max(0,Math.min(.15,(now-fieldTime)/1000));fieldTime=now;
+ if(!document.hidden&&(!window.nexusLab||!window.frameElement?.hidden)){
+  fieldAccum+=elapsed;
+  while(fieldAccum>=1/120){wave.tick();fieldAccum-=1/120;}
+  if(orbit&&!down)renderer.yaw+=elapsed*.105;
+ }
+ wave.selected=selected;renderer.draw(wave,'wave','field');
+ const cell=wave.cells[selected];
+ $('probeId').textContent=String(selected+1).padStart(2,'0');
+ $('probeH').textContent=(8*cell.h).toFixed(2);
+ $('pin').textContent=cell.bad?'Release tile':'Lock tile';
+ $('locked').textContent=wave.cells.filter(c=>c.bad).length+' locked';
+ $('waveTime').textContent=wave.time.toFixed(1)+' s';
+ const row=Math.floor(selected/9);
+ $('slice').textContent='Row '+(row+1)+' · height';
+ scope.clearRect(0,0,270,96);
+ for(let i=0;i<9;i++){
+  const c=wave.cells[9*row+i],h=84*c.h;
+  scope.fillStyle='#384448';scope.fillRect(i*30+3,5,23,85);
+  scope.fillStyle=c.bad?'#ff7661':c.id===selected?'#e2ff96':'#4ec9b6';scope.fillRect(i*30+3,90-h,23,h);
+ }
+}
+if(location.hash==='#kinetic')toggleField(true);
 
 </script></body></html>

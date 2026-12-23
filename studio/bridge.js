@@ -15,6 +15,7 @@
  }
  function snapshot(){
   const common={lab:id,source:'simulation'};
+  if(id==='mission'&&activeField)return {...common,state:'Kinetic lab',detail:wave.mode+' · '+wave.time.toFixed(1)+' s · tile '+(selected+1)+' · transport suspended',mode:wave.mode,time_s:wave.time,drive:wave.strength,locked:wave.cells.filter(c=>c.bad).map(c=>c.id+1),heights_mm:wave.cells.map(c=>8*c.h)};
   if(id==='mission')return {...common,state:playing?twin.stage:'Paused',detail:twin.time.toFixed(1)+' s · '+twin.online+'/9 zones · '+twin.diagnosed.size+' flagged · '+(40*twin.error).toFixed(1)+' mm error',time_s:twin.time,profile:get('scenario').value,online:twin.online,probes:twin.probeCount,diagnosed:[...twin.diagnosed].map(i=>i+1),target_error_mm:40*twin.error,guard_s:twin.guardTime,link_hold_s:twin.linkHold,valid_frames:twin.validFrames,updates:twin.filter.updates};
   if(id==='surface'){
    const s=net.stats;

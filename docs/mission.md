@@ -25,3 +25,9 @@ The refreshed dashboard preserves the original simulation and benchmark data. It
 ## Mission Control 1.2
 
 The workstation skin uses graphite panels, green status cues, a larger neutral-metal 3D model and a tabbed inspector. Diagnostics lets the operator select a tile to inspect its simulated stroke, diagnosis, injected fault and zone status. Telemetry preserves the original filter metrics. The new material finish and enclosure accents are illustrative render geometry and have no influence on the simulation or physical validation. The shared renderer retains its default appearance for other labs.
+
+## Kinetic lab 1.3
+
+Select Kinetic lab in Mission Control. Use Ripple, Vortex or Interference for continuous drive, or Impulse to observe decay. Tap a tile to excite the lattice and select its row. Lock tile holds the selected height until release. Drag to orbit manually. Exit lab resumes transport. Studio snapshots include all 81 simulated heights.
+
+The lab uses a separate damped spring lattice with four-neighbour coupling, 120 Hz integration and bounded stroke. Vertical motion is magnified eightfold for visibility. The model is illustrative and independent of the transport benchmark. Run node tests/field.js for regression checks.

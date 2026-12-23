@@ -29,8 +29,8 @@ $('jam').onclick=()=>{twin.toggle(40);metrics();};
 for(const b of $('views').querySelectorAll('button'))b.onclick=()=>{view=b.dataset.view;for(const q of $('views').querySelectorAll('button'))q.classList.toggle('on',q===b);};
 let down,canvas=$('scene');
 canvas.onpointerdown=e=>{if(!renderer)return;canvas.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,yaw:renderer.yaw,pitch:renderer.pitch};};
-canvas.onpointermove=e=>{if(down&&renderer){renderer.yaw=down.yaw+(e.clientX-down.x)*.009;renderer.pitch=clamp(down.pitch+(e.clientY-down.y)*.006,.16,1.45);}};
-canvas.onpointerup=e=>{if(down&&renderer&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){const id=renderer.pick(e.offsetX,e.offsetY);if(id!==null)twin.setTarget(twin.cells[id].x,twin.cells[id].y);}down=null;};
+canvas.onpointermove=e=>{if(down&&renderer){if(activeField&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)orbitMode(false);renderer.yaw=down.yaw+(e.clientX-down.x)*.009;renderer.pitch=clamp(down.pitch+(e.clientY-down.y)*.006,.16,1.45);}};
+canvas.onpointerup=e=>{if(down&&renderer&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){const id=renderer.pick(e.offsetX,e.offsetY);if(activeField&&id!==null){selected=id;wave.pulse(id);}else if(id!==null)twin.setTarget(twin.cells[id].x,twin.cells[id].y);}down=null;};
 canvas.onpointercancel=()=>down=null;
 canvas.addEventListener('wheel',e=>{if(renderer){e.preventDefault();renderer.zoom=clamp(renderer.zoom*Math.exp(e.deltaY*.001),.42,2.5);}},{passive:false});
 function download(name,csv){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
@@ -75,5 +75,5 @@ function metrics(){
  for(const [k,color] of [[1,'#ffc578'],[3,'#70e8cc']]){plot.strokeStyle=color;plot.lineWidth=2.5;plot.beginPath();let open=false;data.forEach((r,i)=>{if(r[k]===''){open=false;return;}const x=i*540/119,y=115-25*r[k];if(open)plot.lineTo(x,y);else plot.moveTo(x,y);open=true;});plot.stroke();}
 }
 fresh();let prev=performance.now(),acc=0,lastRender=-Infinity;
-function loop(now){acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
+function loop(now){if(activeField){prev=now;if(now-lastRender>=32){drawField(now);lastRender=now;}requestAnimationFrame(loop);return;}acc+=Math.max(0,Math.min(.2,(now-prev)/1000))*playback;prev=now;while(acc>=DT){acc-=DT;if(playing){twin.tick();}}if(now-lastRender>=33){if(renderer)renderer.draw(twin,'transport',view);metrics();lastRender=now;}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);

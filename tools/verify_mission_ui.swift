@@ -48,7 +48,15 @@ final class Test: NSObject, WKNavigationDelegate {
               check(document.documentElement.scrollWidth<=innerWidth,'overflow');
               document.querySelector('[data-view="assembled"]').click();
               renderer.draw(twin,'transport',view);metrics();
-              return 'PASS tile grid, WebGL, zone hold, timeline, speed, view, presentation and benchmark';
+              const before=twin.steps;
+              el('launchField').click();check(activeField,'lab');
+              document.querySelector('[data-wave="Vortex"]').click();
+              for(let i=0;i<360;i++)wave.tick();
+              el('pin').click();check(wave.cells[40].bad,'pin');
+              drawField(performance.now());check(renderer.hits.length===81&&renderer.gl.getError()===0,'field rendering');
+              el('leaveField').click();check(!activeField&&twin.steps===before,'resume');
+              el('launchField').click();drawField(performance.now());
+              return 'PASS kinetic lab and tile grid, WebGL, zone hold, timeline, speed, view, presentation and benchmark';
             })()
             """){out,err in
                 guard err==nil, let result=out as? String,result.hasPrefix("PASS") else {print(err as Any);exit(1)}

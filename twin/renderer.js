@@ -74,9 +74,9 @@ class Renderer {
  draw(t,shape,view='assembled',grid=true){
   const gl=this.gl,canvas=this.canvas,ratio=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-  const side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
+  const field=view==='field',side=t.size+.45,dist=(t.size*1.55+4)*this.zoom*Math.max(1,1.15/(w/h));
   const eye=[Math.sin(this.yaw)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.yaw)*Math.cos(this.pitch)*dist];
-  this.vp=camera(eye,w/h);if(this.workstation){const shift=view==='exploded'?.015:.12;for(let j=0;j<16;j+=4)this.vp[j+1]+=shift*this.vp[j+3];}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
+  this.vp=camera(eye,w/h);if(this.workstation){const shift=field?.13:view==='exploded'?.015:.12;for(let j=0;j<16;j+=4)this.vp[j+1]+=shift*this.vp[j+3];}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(this.vpLoc,false,this.vp);gl.uniform3fv(this.eyeLoc,eye);
   const m=new Mesh(),Y=mm=>mm/40-.92,industrial=this.workstation;
   m.box(0,Y(-3),0,120,.02,120,C.floor,grid?2:0);
   m.box(0,Y(1.5),0,side,3/40,side,industrial?[.15,.17,.18]:C.dark,.5);
@@ -84,6 +84,17 @@ class Renderer {
    // Representative base enclosure and hardware finish; visual only.
    m.box(0,Y(-.8),0,side+.13,.13,side+.13,[.21,.23,.24],.75);
    for(let i of [-1,1]){m.box(i*(side/2-.02),Y(3.5),0,.035,.055,side-.24,[.45,.56,.24],.2);m.box(0,Y(3.5),i*(side/2-.02),side-.24,.055,.035,[.45,.56,.24],.2);}
+  }
+  if(field){
+   for(const sign of [-1,1]){
+    m.box(0,-.82,sign*4.73,9.42,.12,.04,[.39,.81,.69]);
+    m.box(sign*4.73,-.82,0,.04,.12,9.42,[.39,.81,.69]);
+   }
+   for(const radius of [6.9,7.05,8.6])m.ring(0,-.975,0,radius,[.25,.39,.38],.018);
+   for(let k=0;k<60;k++){
+    const a=k*Math.PI/30;
+    m.box(Math.cos(a)*7.26,-.97,Math.sin(a)*7.26,.045,.02,.045,k%5?[.34,.45,.46]:[.65,.93,.55]);
+   }
   }
   // Rail frame and supporting posts.
   for(let i of [-1,1]){m.box(i*(side/2-.07),Y(25),0,.14,1.1,side,C.dark,.4);
@@ -96,6 +107,16 @@ class Renderer {
   this.hits=[];
   for(const c of t.cells){
    let x=c.x,z=c.y,a=linkage(c.h),lift=view==='exploded'?.85:0,top=Y(a.pivotZ+32)+lift;
+   if(field){
+    const h=c.h,y=.03+1.6*h;
+    const rgb=c.bad?[1,.27,.17]:[.09+.73*h*h,.34+.61*h,.48+.35*Math.sin(h*3.9)];
+    m.box(x,(y-.95)/2,z,.91,y+.65,.91,[.12,.17,.20],.8);
+    m.box(x,y-.15,z,.9,.10,.9,rgb,.25);
+    m.box(x,y-.077,z,.94,.086,.94,[.26,.34,.36],.65);
+    m.box(x,y-.02,z,.89,.04,.89,rgb,.44);
+    if(c.id===t.selected){m.ring(x,y+.025,z,.34,[1,1,.93],.045);m.ring(x,y+.026,z,.125,[1,1,.93],.125);}
+    this.hits.push({id:c.id,point:[x,y,z]});continue;
+   }
    let cap=c.bad?C.fault:view==='signals'?C.teal.map((v,i)=>v*(.4+.8*c.flash)+.12*c.flash):industrial?[.48,.53,.54].map(v=>v*(.88+.23*c.h)):C.teal.map(v=>v*(.78+.3*c.h));
    if(industrial&&view==='signals'&&!c.bad)cap=[.40,.62,.22].map(v=>v*(.55+.85*c.flash));
    // Generic servo block, shaft, crank and exact 20 mm linkage.
