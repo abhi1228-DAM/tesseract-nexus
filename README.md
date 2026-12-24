@@ -1,4 +1,5 @@
 # Tesseract Nexus
+http://127.0.0.1:8880/lab/mission#
 
 ## V1.0 — Mission control
 
